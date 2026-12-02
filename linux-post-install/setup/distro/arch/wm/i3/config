@@ -3,7 +3,7 @@
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
 set $mod Mod4
 set $alt Mod1
-set $term wezterm
+set $term alacritty
 set $ws1 "1"
 set $ws2 "2"
 set $ws3 "3"
@@ -15,6 +15,7 @@ set $ws8 "8"
 set $ws9 "9"
 set $ws10 "10"
 floating_modifier $mod
+
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
 #                                        Autostart
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
@@ -25,15 +26,12 @@ exec feh --bg-fill /home/mkc/Pictures/wallpapers/moments_before_desk.png
 
 exec --no-startup-id dunst
 exec --no-startup-id picom
-exec --no-startup-id redshift
-exec --no-startup-id copyq &
 exec --no-startup-id dex -a -s /etc/xdg/autostart/:~/.config/autostart/
-exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent0
-exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets,ssh,gpg
-exec --no-startup-id /usr/lib/xdg-desktop-portal &
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec --no-startup-id flameshot &
-exec --no-startup-id nm-applet &
 exec --no-startup-id udiskie &
+exec --no-startup-id vicinae server
+exec --no-startup-id /home/mkc/dot-files/dot-files/scripts/battery-monitor
 
 # exec --no-startup-id i3-msg "workspace 1; exec firefox"
 # exec --no-startup-id i3-msg "workspace 2; exec wezterm"
@@ -41,69 +39,67 @@ exec --no-startup-id udiskie &
 
 exec_always mkfifo /tmp/xobpipe && tail -f /tmp/xobpipe | xob -t 2170 & disown
 exec_always --no-startup-id setxkbmap -layout "us,ru" -option "grp:win_space_toggle"
+exec_always --no-startup-id autotiling
+
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
 #                                        Styling
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
-font pango:Hack 9
-gaps inner 8px
-
 default_border pixel 2
 default_floating_border pixel 2
+gaps inner 5
+gaps outer 10
 
-bar {
-    status_command i3blocks
-    position top
-    font pango: JetBrainsMono Nerd Font 12
-    workspace_buttons yes
-}
+font pango:Hack 9
+
+focus_follows_mouse no
+
+# bar {
+#     status_command i3blocks
+#     position top
+#     font pango: JetBrainsMono Nerd Font 12
+#     workspace_buttons yes
+# }
 
 # class                 border      background  text        indicator   child_border
-client.focused          #dddd00     #dddd00     #1b1b1b     #dddd00     #dddd00
-client.focused_inactive #cccccc     #eaeaea     #555555     #cccccc     #cccccc
-client.unfocused        #dddddd     #f5f5f5     #777777     #dddddd     #dddddd
+client.focused          #59c2ff     #59c2ff     #ffffff     #FEDE6F     #59c2ff
+client.focused_inactive #3C3959     #3C3959     #ffffff     #3C3959     #3C3959
+client.unfocused        #3C3959     #3C3959     #888888     #3C3959     #3C3959
 client.urgent           #ff4500     #ff4500     #ffffff     #ff4500     #ff4500
 client.placeholder      #cccccc     #eaeaea     #555555     #cccccc     #cccccc
 client.background       #fffdf8
+
+
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
 #                                        Window Rules
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
-for_window [class="google-chrome"] move to workspace $ws1
-for_window [class="Google-chrome"] move to workspace $ws1
-for_window [class="firefox"] move to workspace $ws1
+assign [class="(?i)^TelegramDesktop$"]   number 10
+assign [class="(?i)^Spotify$"]           number 9
+assign [class="(?i)^obs$"]               number 8
+assign [class="(?i)^krita$"]             number 7
+assign [class="(?i)^btop$"]              number 5
 
-for_window [class="dev.zed.Zed"] move to workspace $ws2
-
-for_window [class="org.wezfurlong.wezterm"] move to workspace $ws3
-
-for_window [class="keepassxc"] move to workspace $ws6
-for_window [class="KeePassXC"] move to workspace $ws6
-
-for_window [class="vlc"] move to workspace $ws7
-
-for_window [class="obs"] move to workspace $ws8
-
-for_window [class="Telegram"] move to workspace $ws10
-for_window [class="TelegramDesktop"] move to workspace $ws10
-
-# for_window [class="Blueman-manager"] floating enable, resize set 800 600, move position center
-
-for_window [class="Cachyos-hello"] floating enable
-for_window [class="CachyOSHello"] floating enable
-
+for_window [class="(?i)^(vicinae|thunar|overskride|nmrs|keepassxc|waypaper|qBittorrent)$"] floating enable, resize set 1100 650, move position center
+for_window [class="vicinae"] focus
+# for_window [class="(?i)^Spotify$"] move to workspace number 9 # in case assign doesnt work
 # for_window [class="^.*"] border none
+
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
 #                                        Shortcuts
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
+bindsym $mod+c kill
+bindsym $mod+q exec $term
+
 bindsym $mod+comma workspace prev
 bindsym $mod+period workspace next
 
-bindsym $mod+Return exec $term
+bindsym Shift+$mod+period move container to workspace next
+bindsym Shift+$mod+comma move container to workspace prev
 
-bindsym $mod+q kill
+bindsym $mod+F7 exec redshift -O 3000
+bindsym $mod+F8 exec redshift -x
 
-# bindsym ctrl+space exec "rofi -show combi -modi window,run,combi -combi-modi window,run"
-# bindsym ctrl+space exec /home/mkc/dot-files/linux-post-install/setup/launchers/rofi/launchers/type-4/launcher.sh
-bindsym $alt+space exec /home/mkc/dot-files/linux-post-install/setup/distro/arch/wm/i3/scripts/rofi_toggle.sh
+bindsym $alt+space exec vicinae toggle
+bindsym $mod+e exec --no-startup-id thunar
 
 bindsym $mod+1 workspace number $ws1
 bindsym $mod+2 workspace number $ws2
@@ -116,9 +112,6 @@ bindsym $mod+8 workspace number $ws8
 bindsym $mod+9 workspace number $ws9
 bindsym $mod+0 workspace number $ws10
 
-bindsym Shift+$mod+period move container to workspace next
-bindsym Shift+$mod+comma move container to workspace prev
-
 bindsym Shift+$mod+1 move container to workspace number $ws1; workspace $ws1
 bindsym Shift+$mod+2 move container to workspace number $ws2; workspace $ws2
 bindsym Shift+$mod+3 move container to workspace number $ws3; workspace $ws3
@@ -130,17 +123,28 @@ bindsym Shift+$mod+8 move container to workspace number $ws8; workspace $ws8
 bindsym Shift+$mod+9 move container to workspace number $ws9; workspace $ws9
 bindsym Shift+$mod+0 move container to workspace number $ws10; workspace $ws10
 
-bindsym $mod+Delete exec "sleep 0.1 && i3lock --blur 5"
+bindsym $mod+w scratchpad show
+bindsym $mod+Shift+w move scratchpad
+bindsym $mod+x floating disable; floating enable
 
-bindsym XF86AudioRaiseVolume exec "pamixer -ui 3 && pamixer --get-volume > /tmp/xobpipe"
-bindsym XF86AudioLowerVolume exec "pamixer -ud 3 && pamixer --get-volume > /tmp/xobpipe"
-bindsym XF86AudioMute exec "amixer sset Master toggle | sed -En '/\[on\]/ s/.*\[([0-9]+)%\].*/\1/ p; /\[off\]/ s/.*/0/p' | head -1 > /tmp/xobpipe"
+bindsym $mod+t move position center
 
-bindsym XF86MonBrightnessUp exec brightnessctl set +10%
-bindsym XF86MonBrightnessDown exec brightnessctl set 10%-
+bindsym $mod+BackSpace exec --no-startup-id sh -c 'sleep 0.1 && i3lock -e -k -i /home/mkc/Pictures/wallpapers/aurora_borealis.png'
+
+bindsym XF86AudioNext  exec --no-startup-id playerctl next
+bindsym XF86AudioPause exec --no-startup-id playerctl play-pause
+bindsym XF86AudioPlay  exec --no-startup-id playerctl play-pause
+
+bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioMicMute exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+bindsym XF86MonBrightnessUp   exec --no-startup-id brightnessctl -e4 -n2 set 5%+
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl -e4 -n2 set 5%-
 
 bindsym Print exec flameshot gui
-bindsym $mod+c exec --no-startup-id xcolor | xclip -selection clipboard
+bindsym $mod+p exec --no-startup-id xcolor | xclip -selection clipboard
 
 bindsym $mod+f mode "focus_windows_mode"
 bindsym $mod+r mode "resize_windows_mode"
@@ -149,42 +153,33 @@ bindsym $mod+i mode "config_actions_mode"
 bindsym $mod+l mode "layout_change_mode"
 bindsym $mod+Shift+backslash mode "music_actions_mode"
 
-
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
 #                                        Shortcut modes
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
-mode "config_actions_mode" {
-    bindsym r reload
-    bindsym c restart
-    bindsym x exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'"
-    
-    bindsym Return mode "default"
-    bindsym Escape mode "default"
-    bindsym $mod+i mode "default"
-}
 mode "focus_windows_mode" {
     bindsym h focus left
-    bindsym l focus right
-    bindsym j focus down
-    bindsym k focus up
-    bindsym $mod+h focus left
-    bindsym $mod+l focus right
-    bindsym $mod+j focus down
-    bindsym $mod+k focus up
+        bindsym h focus left
+        bindsym l focus right
+        bindsym j focus down
+        bindsym k focus up
+        bindsym $mod+h focus left
+        bindsym $mod+l focus right
+        bindsym $mod+j focus down
+        bindsym $mod+k focus up
 
-    bindsym Return mode "default"
-    bindsym Escape mode "default"
-    bindsym $mod+f mode "default"
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+f mode "default"
 }
 mode "resize_windows_mode" {
-    bindsym h resize shrink width 5 px or 5 ppt
-    bindsym l resize grow width 5 px or 5 ppt
-    bindsym j resize grow height 5 px or 5 ppt
-    bindsym k resize shrink height 5 px or 5 ppt
-    bindsym $mod+h resize shrink width 5 px or 5 ppt
-    bindsym $mod+l resize grow width 5 px or 5 ppt
-    bindsym $mod+j resize grow height 5 px or 5 ppt
-    bindsym $mod+k resize shrink height 5 px or 5 ppt
+    bindsym h resize shrink width 30 px or 5 ppt
+    bindsym l resize grow width 30 px or 5 ppt
+    bindsym j resize grow height 30 px or 5 ppt
+    bindsym k resize shrink height 30 px or 5 ppt
+    bindsym $mod+h resize shrink width 30 px or 5 ppt
+    bindsym $mod+l resize grow width 30 px or 5 ppt
+    bindsym $mod+j resize grow height 30 px or 5 ppt
+    bindsym $mod+k resize shrink height 30 px or 5 ppt
 
     bindsym Return mode "default"
     bindsym Escape mode "default"
@@ -203,6 +198,15 @@ mode "move_windows_mode" {
     bindsym Return mode "default"
     bindsym Escape mode "default"
     bindsym $mod+m mode "default"
+}
+mode "config_actions_mode" {
+    bindsym r reload
+    bindsym c restart
+    bindsym x exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'"
+    
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+i mode "default"
 }
 mode "layout_change_mode" {
     # bindsym h split h
@@ -229,7 +233,7 @@ mode "layout_change_mode" {
     bindsym $mod+l mode "default"
 }
 mode "music_actions_mode" {
-    bindsym k exec playerctl play-pause
+    bindsym space exec playerctl play-pause
     bindsym l exec playerctl next
     bindsym h exec playerctl previous
     bindsym $mod+k exec playerctl play-pause

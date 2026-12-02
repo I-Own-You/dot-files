@@ -1,5 +1,5 @@
 # i3
-sudo pacman -S btop udiskie udisks2 playerctl polkit-gnome-authentication-agent gnome-keyring xdg-desktop-portal xdg-desktop-portal-gtk xcolor
+sudo pacman -S btop udiskie udisks2 playerctl polkit-gnome gnome-keyring xdg-desktop-portal xdg-desktop-portal-gtk xcolor
 # styling
 sudo pacman -S nwg-look qt5ct qt6ct kvantum kvantum-qt5 mint-themes cachyos/ant-dracula-kvantum-theme-git # styles
 # dots
