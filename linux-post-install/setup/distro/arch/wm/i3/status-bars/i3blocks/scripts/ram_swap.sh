@@ -1,24 +1,34 @@
 #!/bin/bash
 
-# Get swap info in kB
-read -r _ swap_total_kb _ < <(grep SwapTotal /proc/meminfo)
-read -r _ swap_free_kb _ < <(grep SwapFree /proc/meminfo)
+while read -r key val _; do
+    case $key in
+        SwapTotal:) total=$val ;;
+        SwapFree:)  free=$val; break ;;
+    esac
+done < /proc/meminfo
 
-# If no swap is configured
-if [ "$swap_total_kb" -eq 0 ]; then
+if [ "${total:-0}" -eq 0 ]; then
     echo "No Swap"
+    echo "No Swap"
+    echo "#A0A0A0"
     exit 0
 fi
 
-# Calculate used swap
-swap_used_kb=$((swap_total_kb - swap_free_kb))
+used=$((total - free))
+percent=$((100 * used / total))
 
-# Convert to GiB (rounded to 1 decimal)
-swap_total_gib=$(awk "BEGIN {printf \"%.1f\", $swap_total_kb/1024/1024}")
-swap_used_gib=$(awk "BEGIN {printf \"%.1f\", $swap_used_kb/1024/1024}")
+# kB -> десятые доли GiB с округлением
+t_used=$(( (used  * 10 + 524288) / 1048576 ))
+t_total=$(( (total * 10 + 524288) / 1048576 ))
 
-# Calculate percentage used
-percent=$(awk "BEGIN {printf \"%d\", ($swap_used_kb/$swap_total_kb)*100}")
+printf -v text '%d.%dG / %d.%dG (%d%%)' \
+    $((t_used/10)) $((t_used%10)) $((t_total/10)) $((t_total%10)) "$percent"
 
-# Output
-echo "${swap_used_gib}G / ${swap_total_gib}G (${percent}%)"
+if   [ "$percent" -ge 80 ]; then color="#BF616A"
+elif [ "$percent" -ge 50 ]; then color="#EBCB8B"
+else color="#A3BE8C"
+fi
+
+echo "$text"
+echo "${percent}%"
+echo "$color"

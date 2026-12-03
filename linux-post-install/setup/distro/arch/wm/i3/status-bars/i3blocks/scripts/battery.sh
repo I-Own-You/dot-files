@@ -1,20 +1,30 @@
-capacity=$(cat /sys/class/power_supply/BAT*/capacity)
-status=$(cat /sys/class/power_supply/BAT*/status)
+#!/bin/bash
 
-if [ "$status" = "Charging" ]; then
-    icon=""
-else
-    if [ "$capacity" -ge 80 ]; then icon="";
-    elif [ "$capacity" -ge 60 ]; then icon="";
-    elif [ "$capacity" -ge 40 ]; then icon="";
-    elif [ "$capacity" -ge 20 ]; then icon="";
-    else icon=""; fi
+bat=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n1)
+[ -z "$bat" ] && exit 0
+
+capacity=$(<"$bat/capacity")
+status=$(<"$bat/status")
+
+case "$status" in
+    Charging|Full|"Not charging") plugged=1 ;;
+    *) plugged=0 ;;
+esac
+
+if [ "$plugged" = 1 ]; then
+    icon="󰂄"
+elif [ "$capacity" -ge 80 ]; then icon="󰂊"
+elif [ "$capacity" -ge 60 ]; then icon="󰢞"
+elif [ "$capacity" -ge 40 ]; then icon="󰢝"
+elif [ "$capacity" -ge 20 ]; then icon="󰂆"
+else icon="󰢟"
 fi
 
-# Color based on level
-if [ "$capacity" -le 20 ]; then
+if [ "$plugged" = 1 ]; then
+    color="#a6e3a1"
+elif [ "$capacity" -le 10 ]; then
     color="#f38ba8"
-elif [ "$capacity" -le 40 ]; then
+elif [ "$capacity" -le 20 ]; then
     color="#fab387"
 else
     color="#A0A0A0"

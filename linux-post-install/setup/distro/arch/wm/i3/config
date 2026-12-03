@@ -53,12 +53,12 @@ font pango:Hack 9
 
 focus_follows_mouse no
 
-# bar {
-#     status_command i3blocks
-#     position top
-#     font pango: JetBrainsMono Nerd Font 12
-#     workspace_buttons yes
-# }
+bar {
+    status_command i3blocks
+    position top
+    font pango: JetBrainsMono Nerd Font 12
+    workspace_buttons yes
+}
 
 # class                 border      background  text        indicator   child_border
 client.focused          #59c2ff     #59c2ff     #ffffff     #FEDE6F     #59c2ff
@@ -78,10 +78,11 @@ assign [class="(?i)^obs$"]               number 8
 assign [class="(?i)^krita$"]             number 7
 assign [class="(?i)^btop$"]              number 5
 
-for_window [class="(?i)^(vicinae|thunar|overskride|nmrs|keepassxc|waypaper|qBittorrent)$"] floating enable, resize set 1100 650, move position center
+for_window [class="(?i)^(vicinae|thunar|overskride|nmrs|keepassxc|waypaper|qBittorrent|pavucontrol)$"] floating enable, resize set 1100 650, move position center
 for_window [class="vicinae"] focus
 # for_window [class="(?i)^Spotify$"] move to workspace number 9 # in case assign doesnt work
 # for_window [class="^.*"] border none
+# for_window [class="^.*"] border pixel 2
 
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
 #                                        Shortcuts

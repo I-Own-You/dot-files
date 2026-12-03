@@ -1,18 +1,25 @@
 #!/bin/bash
 
-# Get memory info in kB
-read -r _ total_kb _ < <(grep MemTotal /proc/meminfo)
-read -r _ available_kb _ < <(grep MemAvailable /proc/meminfo)
+while read -r key val _; do
+    case $key in
+        MemTotal:)     total=$val ;;
+        MemAvailable:) avail=$val; break ;;
+    esac
+done < /proc/meminfo
 
-# Calculate used memory in kB
-used_kb=$((total_kb - available_kb))
+used=$((total - avail))
+percent=$((100 * used / total))
 
-# Convert to GiB (rounded to 1 decimal)
-total_gib=$(awk "BEGIN {printf \"%.1f\", $total_kb/1024/1024}")
-used_gib=$(awk "BEGIN {printf \"%.1f\", $used_kb/1024/1024}")
+t_used=$(( (used  * 10 + 524288) / 1048576 ))
+t_total=$(( (total * 10 + 524288) / 1048576 ))
 
-# Calculate percentage used
-percent=$(awk "BEGIN {printf \"%d\", ($used_kb/$total_kb)*100}")
+text="${t_used%?}.${t_used: -1}G / ${t_total%?}.${t_total: -1}G (${percent}%)"
 
-# Output
-echo "${used_gib}G / ${total_gib}G (${percent}%)"
+if   [ "$percent" -ge 90 ]; then color="#BF616A"
+elif [ "$percent" -ge 75 ]; then color="#EBCB8B"
+else color="#A3BE8C"
+fi
+
+echo "$text"
+echo "${percent}%"
+echo "$color"
