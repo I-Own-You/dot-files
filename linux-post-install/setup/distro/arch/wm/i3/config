@@ -55,9 +55,10 @@ focus_follows_mouse no
 
 bar {
     status_command i3blocks
-    position top
+    position bottom
     font pango: JetBrainsMono Nerd Font 12
     workspace_buttons yes
+    tray_output none
 }
 
 # class                 border      background  text        indicator   child_border

@@ -42,6 +42,6 @@ interval=persist
 markup=pango
 
 [time]
-command=date '+%e %B / %I:%M:%S %p'
+command=date '+%e %B / %I:%M:%S %p '
 interval=1
 color=#A0A0A0
