@@ -22,12 +22,12 @@ warn=70
 crit=90
 
 if [ "$flag" = "[MUTED]" ]; then
-    icon=""
+    icon=" "
     color="#7B6FA4"
 else
-    if   [ "$vol" -ge 60 ]; then icon=""
-    elif [ "$vol" -ge 20 ]; then icon=""
-    else icon=""
+    if   [ "$vol" -ge 60 ]; then icon=" "
+    elif [ "$vol" -ge 20 ]; then icon=" "
+    else icon=" "
     fi
 
     if   [ "$vol" -ge "$crit" ]; then color="#E06C75"
