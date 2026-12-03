@@ -17,7 +17,6 @@ fi
 used=$((total - free))
 percent=$((100 * used / total))
 
-# kB -> десятые доли GiB с округлением
 t_used=$(( (used  * 10 + 524288) / 1048576 ))
 t_total=$(( (total * 10 + 524288) / 1048576 ))
 
