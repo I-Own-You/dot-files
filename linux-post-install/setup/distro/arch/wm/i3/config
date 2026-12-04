@@ -156,7 +156,7 @@ bindsym $mod+r mode "resize_windows_mode"
 bindsym $mod+m mode "move_windows_mode"
 bindsym $mod+i mode "config_actions_mode"
 bindsym $mod+l mode "layout_change_mode"
-bindsym $mod+Shift+backslash mode "music_actions_mode"
+bindsym $mod+backslash mode "music_actions_mode"
 
 # ─────────────────────────────────────────────────────────────────────────────────────────────── #
 #                                        Shortcut modes
@@ -247,5 +247,5 @@ mode "music_actions_mode" {
     
     bindsym Return mode "default"
     bindsym Escape mode "default"
-    bindsym $mod+Shift+backslash mode "default"
+    bindsym $mod+backslash mode "default"
 }
