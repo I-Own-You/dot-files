@@ -1,5 +1,6 @@
 # i3
-sudo pacman -S btop udiskie udisks2 playerctl polkit-gnome gnome-keyring xdg-desktop-portal xdg-desktop-portal-gtk xcolor i3blocks i3lock picom xkb-switch
+sudo pacman -S btop udiskie udisks2 playerctl polkit-gnome gnome-keyring xdg-desktop-portal xdg-desktop-portal-gtk xcolor i3blocks i3lock picom
+paru kbdd-git
 # styling
 sudo pacman -S nwg-look qt5ct qt6ct kvantum kvantum-qt5 mint-themes cachyos/ant-dracula-kvantum-theme-git # styles
 # dots
