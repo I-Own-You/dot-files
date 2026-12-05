@@ -13,3 +13,4 @@ yt-dlp --flat-playlist --print "https://www.youtube.com/watch?v=%(id)s" URL > fi
 # -playlist is needed to give the .txt file which contains the youtube links
 mpv --shuffle --no-video --cache-secs=60 -playlist filename 
 mpv --no-video --ytdl-format=bestaudio --cache=yes --demuxer-max-bytes=20MiB --demuxer-max-back-bytes=5MiB "playlist-link"
+mpv --no-video --vo=null --audio-display=no --no-osc --sub-auto=no --demuxer-max-bytes=5MiB --demuxer-max-back-bytes=1MiB --cache-secs=30 --ytdl-format=bestaudio "PLAYLIST_URL"
