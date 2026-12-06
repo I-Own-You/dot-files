@@ -167,12 +167,13 @@ mode "focus_windows_mode" {
         bindsym l focus right
         bindsym j focus down
         bindsym k focus up
-        bindsym $mod+h focus left
-        bindsym $mod+l focus right
-        bindsym $mod+j focus down
-        bindsym $mod+k focus up
 
-        bindsym Return mode "default"
+        bindsym $mod+r mode "resize_windows_mode"
+        bindsym $mod+m mode "move_windows_mode"
+        bindsym $mod+i mode "config_actions_mode"
+        bindsym $mod+l mode "layout_change_mode"
+        bindsym $mod+backslash mode "music_actions_mode"
+
         bindsym Escape mode "default"
         bindsym $mod+f mode "default"
 }
@@ -181,12 +182,13 @@ mode "resize_windows_mode" {
     bindsym l resize grow width 30 px or 5 ppt
     bindsym j resize grow height 30 px or 5 ppt
     bindsym k resize shrink height 30 px or 5 ppt
-    bindsym $mod+h resize shrink width 30 px or 5 ppt
-    bindsym $mod+l resize grow width 30 px or 5 ppt
-    bindsym $mod+j resize grow height 30 px or 5 ppt
-    bindsym $mod+k resize shrink height 30 px or 5 ppt
 
-    bindsym Return mode "default"
+    bindsym $mod+f mode "focus_windows_mode"
+    bindsym $mod+m mode "move_windows_mode"
+    bindsym $mod+i mode "config_actions_mode"
+    bindsym $mod+l mode "layout_change_mode"
+    bindsym $mod+backslash mode "music_actions_mode"
+
     bindsym Escape mode "default"
     bindsym $mod+r mode "default"
 }
@@ -195,12 +197,13 @@ mode "move_windows_mode" {
     bindsym l move right
     bindsym j move down
     bindsym k move up
-    bindsym $mod+h move left
-    bindsym $mod+l move right
-    bindsym $mod+j move down
-    bindsym $mod+k move up
 
-    bindsym Return mode "default"
+    bindsym $mod+f mode "focus_windows_mode"
+    bindsym $mod+r mode "resize_windows_mode"
+    bindsym $mod+i mode "config_actions_mode"
+    bindsym $mod+l mode "layout_change_mode"
+    bindsym $mod+backslash mode "music_actions_mode"
+
     bindsym Escape mode "default"
     bindsym $mod+m mode "default"
 }
@@ -208,32 +211,39 @@ mode "config_actions_mode" {
     bindsym r reload
     bindsym c restart
     bindsym x exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'"
+
+    bindsym $mod+f mode "focus_windows_mode"
+    bindsym $mod+r mode "resize_windows_mode"
+    bindsym $mod+m mode "move_windows_mode"
+    bindsym $mod+l mode "layout_change_mode"
+    bindsym $mod+backslash mode "music_actions_mode"
     
-    bindsym Return mode "default"
     bindsym Escape mode "default"
     bindsym $mod+i mode "default"
 }
 mode "layout_change_mode" {
     # bindsym h split h
     # bindsym v split v
-    bindsym t split toggle
-    bindsym $mod+t split toggle
+    bindsym d split toggle
 
-    bindsym x layout stacking
-    bindsym v layout tabbed
-    bindsym s layout toggle split
-    bindsym $mod+x layout stacking
-    bindsym $mod+v layout tabbed
-    bindsym $mod+s layout toggle split
+    bindsym s layout stacking
+    bindsym t layout tabbed
+    bindsym shift+d layout toggle split
 
-    bindsym $mod+f floating toggle
+    bindsym k floating toggle
     bindsym Shift+f focus mode_toggle
 
     bindsym f fullscreen toggle
     bindsym p sticky toggle
     bindsym a focus parent
+    bindsym shift+a focus child
 
-    bindsym Return mode "default"
+    bindsym $mod+f mode "focus_windows_mode"
+    bindsym $mod+r mode "resize_windows_mode"
+    bindsym $mod+m mode "move_windows_mode"
+    bindsym $mod+i mode "config_actions_mode"
+    bindsym $mod+backslash mode "music_actions_mode"
+    
     bindsym Escape mode "default"
     bindsym $mod+l mode "default"
 }
@@ -241,11 +251,16 @@ mode "music_actions_mode" {
     bindsym space exec playerctl play-pause
     bindsym l exec playerctl next
     bindsym h exec playerctl previous
-    bindsym $mod+k exec playerctl play-pause
-    bindsym $mod+l exec playerctl next
-    bindsym $mod+h exec playerctl previous
+    bindsym k exec --no-startup-id wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && pkill -RTMIN+10 i3blocks
+    bindsym j exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && pkill -RTMIN+10 i3blocks
+    bindsym m exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && pkill -RTMIN+10 i3blocks
     
-    bindsym Return mode "default"
+    bindsym $mod+f mode "focus_windows_mode"
+    bindsym $mod+r mode "resize_windows_mode"
+    bindsym $mod+m mode "move_windows_mode"
+    bindsym $mod+i mode "config_actions_mode"
+    bindsym $mod+l mode "layout_change_mode"
+    
     bindsym Escape mode "default"
     bindsym $mod+backslash mode "default"
 }
