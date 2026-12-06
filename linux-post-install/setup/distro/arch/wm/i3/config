@@ -224,11 +224,11 @@ mode "config_actions_mode" {
 mode "layout_change_mode" {
     # bindsym h split h
     # bindsym v split v
-    bindsym d split toggle
+    bindsym shift+d split toggle
 
     bindsym s layout stacking
     bindsym t layout tabbed
-    bindsym shift+d layout toggle split
+    bindsym d layout toggle split
 
     bindsym k floating toggle
     bindsym Shift+f focus mode_toggle
