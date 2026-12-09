@@ -15,7 +15,7 @@ keybinds clear-defaults=true {
         //
         bind "Ctrl j" { NewPane "down"; SwitchToMode "normal"; }
         bind "Ctrl k" { NewPane "up"; SwitchToMode "normal"; }
-        bind "Ctrl h" { NewPane "left"; SwitchToMode "normal"; }
+        bind "Ctrl m" { NewPane "left"; SwitchToMode "normal"; }
         bind "Ctrl l" { NewPane "right"; SwitchToMode "normal"; }
         //
         bind "r" { SwitchToMode "renamepane"; PaneNameInput 0; }
@@ -24,7 +24,7 @@ keybinds clear-defaults=true {
         bind "f" { ToggleFocusFullscreen; SwitchToMode "normal"; }
         bind "i" { TogglePanePinned; SwitchToMode "normal"; }
         //
-        bind "Ctrl p" { SwitchToMode "normal"; }
+        bind "Ctrl w" { SwitchToMode "normal"; }
         bind "s" { NewPane "stacked"; SwitchToMode "normal"; }
         bind "w" { ToggleFloatingPanes; SwitchToMode "normal"; }
         bind "z" { TogglePaneFrames; SwitchToMode "normal"; }
@@ -69,10 +69,10 @@ keybinds clear-defaults=true {
         bind "k" { Resize "Increase up"; }
         bind "l" { Resize "Increase right"; }
         //
-        bind "Ctrl n" { SwitchToMode "normal"; }
+        bind "Ctrl h" { SwitchToMode "normal"; }
     }
     move {
-        bind "Ctrl h" { SwitchToMode "normal"; }
+        bind "Ctrl m" { SwitchToMode "normal"; }
         //
         bind "h" { MovePane "left"; }
         bind "j" { MovePane "down"; }
@@ -162,7 +162,7 @@ keybinds clear-defaults=true {
         bind "Ctrl q" { Quit; }
     }
     shared_except "locked" "move" {
-        bind "Ctrl h" { SwitchToMode "move"; }
+        bind "Ctrl m" { SwitchToMode "move"; }
     }
     shared_except "locked" "session" {
         bind "Ctrl o" { SwitchToMode "session"; }
@@ -174,10 +174,10 @@ keybinds clear-defaults=true {
         bind "Ctrl t" { SwitchToMode "tab"; }
     }
     shared_except "locked" "pane" {
-        bind "Ctrl p" { SwitchToMode "pane"; }
+        bind "Ctrl w" { SwitchToMode "pane"; }
     }
     shared_except "locked" "resize" {
-        bind "Ctrl n" { SwitchToMode "resize"; }
+        bind "Ctrl h" { SwitchToMode "resize"; }
     }
     shared_except "normal" "locked" "entersearch" {
         bind "enter" { SwitchToMode "normal"; }
