@@ -2,97 +2,103 @@ keybinds clear-defaults=true {
     locked {
         bind "Ctrl g" { SwitchToMode "normal"; }
     }
-    normal {
-        
+    normal { bind "p" { SwitchToMode "Pane"; }
+        bind "t" { SwitchToMode "Tab"; }
+        bind "r" { SwitchToMode "Resize"; }
+        bind "m" { SwitchToMode "Move"; }
+        bind "s" { SwitchToMode "Scroll"; }
+        bind "o" { SwitchToMode "Session"; }
     }
     pane {
-        bind "tab" { SwitchFocus; }
+        bind "n" { NewPane; }
         //
         bind "j" { MoveFocus "down"; }
         bind "k" { MoveFocus "up"; }
         bind "h" { MoveFocus "left"; }
         bind "l" { MoveFocus "right"; }
         //
-        bind "Ctrl j" { NewPane "down"; SwitchToMode "normal"; }
-        bind "Ctrl k" { NewPane "up"; SwitchToMode "normal"; }
-        bind "Ctrl m" { NewPane "left"; SwitchToMode "normal"; }
-        bind "Ctrl l" { NewPane "right"; SwitchToMode "normal"; }
+        bind "Alt j" { NewPane "down"; }
+        bind "Alt k" { NewPane "up"; }
+        bind "Alt h" { NewPane "left"; }
+        bind "Alt l" { NewPane "right"; }
+        //
+        bind "Shift h" { MovePane "left"; }
+        bind "Shift j" { MovePane "down"; }
+        bind "Shift k" { MovePane "up"; }
+        bind "Shift l" { MovePane "right"; }
+        //
+        bind "Alt Shift h" { Resize "Increase left"; }
+        bind "Alt Shift j" { Resize "Increase down"; }
+        bind "Alt Shift k" { Resize "Increase up"; }
+        bind "Alt Shift l" { Resize "Increase right"; }
         //
         bind "r" { SwitchToMode "renamepane"; PaneNameInput 0; }
         //
-        bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
-        bind "f" { ToggleFocusFullscreen; SwitchToMode "normal"; }
-        bind "i" { TogglePanePinned; SwitchToMode "normal"; }
+        bind "e" { TogglePaneEmbedOrFloating; }
+        bind "f" { ToggleFocusFullscreen; }
+        bind "i" { TogglePanePinned; }
         //
-        bind "Ctrl w" { SwitchToMode "normal"; }
-        bind "s" { NewPane "stacked"; SwitchToMode "normal"; }
-        bind "w" { ToggleFloatingPanes; SwitchToMode "normal"; }
-        bind "z" { TogglePaneFrames; SwitchToMode "normal"; }
-        bind "Z" { ToggleBars; SwitchToMode "normal"; }
-        //
-        bind ";" { FocusLastPane; }
+        bind "s" { NewPane "stacked"; SwitchToMode "Locked"; }
+        bind "w" { ToggleFloatingPanes; SwitchToMode "Locked"; }
+        bind "z" { TogglePaneFrames; }
+        bind "Z" { ToggleBars; }
+        bind "x" { CloseFocus; SwitchToMode "Locked"; }
     }
     tab {
-        bind "h" { MoveTab "left"; }
-        bind "l" { MoveTab "right"; }
+        bind "Shift h" { MoveTab "left"; }
+        bind "Shift l" { MoveTab "right"; }
         //
-        bind "1" { GoToTab 1; SwitchToMode "normal"; }
-        bind "2" { GoToTab 2; SwitchToMode "normal"; }
-        bind "3" { GoToTab 3; SwitchToMode "normal"; }
-        bind "4" { GoToTab 4; SwitchToMode "normal"; }
-        bind "5" { GoToTab 5; SwitchToMode "normal"; }
-        bind "6" { GoToTab 6; SwitchToMode "normal"; }
-        bind "7" { GoToTab 7; SwitchToMode "normal"; }
-        bind "8" { GoToTab 8; SwitchToMode "normal"; }
-        bind "9" { GoToTab 9; SwitchToMode "normal"; }
-        bind "0" { GoToTab 10; SwitchToMode "normal"; }
+        bind "h" { GoToPreviousTab; }
+        bind "l" { GoToNextTab; }
         //
-        bind "[" { BreakPaneLeft; SwitchToMode "normal"; }
-        bind "]" { BreakPaneRight; SwitchToMode "normal"; }
-        bind "b" { BreakPane; SwitchToMode "normal"; }
+        bind "1" { GoToTab 1; SwitchToMode "Locked"; }
+        bind "2" { GoToTab 2; SwitchToMode "Locked"; }
+        bind "3" { GoToTab 3; SwitchToMode "Locked"; }
+        bind "4" { GoToTab 4; SwitchToMode "Locked"; }
+        bind "5" { GoToTab 5; SwitchToMode "Locked"; }
+        bind "6" { GoToTab 6; SwitchToMode "Locked"; }
+        bind "7" { GoToTab 7; SwitchToMode "Locked"; }
+        bind "8" { GoToTab 8; SwitchToMode "Locked"; }
+        bind "9" { GoToTab 9; SwitchToMode "Locked"; }
+        bind "0" { GoToTab 10; SwitchToMode "Locked"; }
         //
-        bind "n" { NewTab; SwitchToMode "normal"; }
+        bind "[" { BreakPaneLeft; SwitchToMode "Locked"; }
+        bind "]" { BreakPaneRight; SwitchToMode "Locked"; }
+        bind "b" { BreakPane; SwitchToMode "Locked"; }
+        //
+        bind "n" { NewTab; SwitchToMode "Locked"; }
         //
         bind "r" { SwitchToMode "renametab"; TabNameInput 0; }
         //
-        bind "s" { ToggleActiveSyncTab; SwitchToMode "normal"; }
+        bind "s" { ToggleActiveSyncTab; SwitchToMode "Locked"; }
         //
-        bind "Ctrl t" { SwitchToMode "normal"; }
-        //
-        bind "x" { CloseTab; SwitchToMode "normal"; }
-        //
-        bind "tab" { ToggleTab; }
+        bind "x" { CloseTab; SwitchToMode "Locked"; }
     }
     resize {
         bind "h" { Resize "Increase left"; }
         bind "j" { Resize "Increase down"; }
         bind "k" { Resize "Increase up"; }
         bind "l" { Resize "Increase right"; }
-        //
-        bind "Ctrl h" { SwitchToMode "normal"; }
     }
     move {
-        bind "Ctrl m" { SwitchToMode "normal"; }
-        //
         bind "h" { MovePane "left"; }
         bind "j" { MovePane "down"; }
         bind "k" { MovePane "up"; }
         bind "l" { MovePane "right"; }
-        //
-        bind "tab" { MovePane; }
-        bind "Shift tab" { MovePaneBackwards; }
     }
     scroll {
-        bind "e" { EditScrollback; SwitchToMode "normal"; }
+        bind "e" { EditScrollback; SwitchToMode "Locked"; }
         bind "s" { SwitchToMode "entersearch"; SearchInput 0; }
     }
     search {
         bind "n" { Search "down"; }
-        bind "p" { Search "up"; }
+        bind "N" { Search "up"; }
         //
         bind "c" { SearchToggleOption "CaseSensitivity"; }
         bind "o" { SearchToggleOption "WholeWord"; }
         bind "w" { SearchToggleOption "Wrap"; }
+        //
+        bind "Esc" { SwitchToMode "Scroll"; }
     }
     session {
         bind "a" {
@@ -100,99 +106,48 @@ keybinds clear-defaults=true {
                 floating true
                 move_to_focused_tab true
             }
-            SwitchToMode "normal"
+            SwitchToMode "Locked"
         }
         bind "c" {
             LaunchOrFocusPlugin "configuration" {
                 floating true
                 move_to_focused_tab true
             }
-            SwitchToMode "normal"
+            SwitchToMode "Locked"
         }
         bind "l" {
             LaunchOrFocusPlugin "zellij:layout-manager" {
                 floating true
                 move_to_focused_tab true
             }
-            SwitchToMode "normal"
+            SwitchToMode "Locked"
         }
-        bind "Ctrl o" { SwitchToMode "normal"; }
         bind "p" {
             LaunchOrFocusPlugin "plugin-manager" {
                 floating true
                 move_to_focused_tab true
             }
-            SwitchToMode "normal"
+            SwitchToMode "Locked"
         }
         bind "s" {
             LaunchOrFocusPlugin "zellij:share" {
                 floating true
                 move_to_focused_tab true
             }
-            SwitchToMode "normal"
+            SwitchToMode "Locked"
         }
         bind "w" {
             LaunchOrFocusPlugin "session-manager" {
                 floating true
                 move_to_focused_tab true
             }
-            SwitchToMode "normal"
+            SwitchToMode "Locked"
         }
-    }
-    shared_except "locked" {
-        bind "Alt [" { PreviousSwapLayout; }
-        bind "Alt ]" { NextSwapLayout; }
-        bind "Ctrl g" { SwitchToMode "locked"; }
-        //
-        bind "Alt h" { MoveFocus "left"; }
-        bind "Alt l" { MoveFocus "right"; }
-        bind "Alt j" { MoveFocus "down"; }
-        bind "Alt k" { MoveFocus "up"; }
-        // 
-        bind "Shift h" { GoToPreviousTab; }
-        bind "Shift l" { GoToNextTab; }
-        //
-        bind "Alt n" { NewPane; }
-        //
-        bind "Alt p" { TogglePaneInGroup; }
-        bind "Alt Shift p" { ToggleGroupMarking; }
-        //
-        bind "Alt \\" { FocusLastPane; }
-        //
-        bind "Ctrl q" { Quit; }
-    }
-    shared_except "locked" "move" {
-        bind "Ctrl m" { SwitchToMode "move"; }
-    }
-    shared_except "locked" "session" {
-        bind "Ctrl o" { SwitchToMode "session"; }
-    }
-    shared_except "locked" "scroll" "search" {
-        bind "Ctrl s" { SwitchToMode "scroll"; }
-    }
-    shared_except "locked" "tab" {
-        bind "Ctrl t" { SwitchToMode "tab"; }
-    }
-    shared_except "locked" "pane" {
-        bind "Ctrl w" { SwitchToMode "pane"; }
-    }
-    shared_except "locked" "resize" {
-        bind "Ctrl h" { SwitchToMode "resize"; }
-    }
-    shared_except "normal" "locked" "entersearch" {
-        bind "enter" { SwitchToMode "normal"; }
-    }
-    shared_except "normal" "locked" "entersearch" "renametab" "renamepane" {
-        bind "esc" { SwitchToMode "normal"; }
-    }
-    shared_among "pane" "tmux" {
-        bind "x" { CloseFocus; SwitchToMode "normal"; }
+        bind "d" { Detach; }
     }
     shared_among "scroll" "search" {
-        bind "Ctrl s" { SwitchToMode "normal"; }
-        //
-        bind "Ctrl f" { PageScrollDown; }
-        bind "Ctrl b" { PageScrollUp; }
+        bind "f" { PageScrollDown; }
+        bind "b" { PageScrollUp; }
         //
         bind "j" { ScrollDown; }
         bind "k" { ScrollUp; }
@@ -213,21 +168,34 @@ keybinds clear-defaults=true {
         bind "c" { CopyLastCommandOutput; }
     }
     entersearch {
-        bind "Ctrl c" { SwitchToMode "scroll"; }
         bind "esc" { SwitchToMode "scroll"; }
         bind "enter" { SwitchToMode "search"; }
     }
     renametab {
         bind "esc" { UndoRenameTab; SwitchToMode "tab"; }
-    }
-    shared_among "renametab" "renamepane" {
-        bind "Ctrl c" { SwitchToMode "normal"; }
+        bind "Enter" { SwitchToMode "Locked"; }
     }
     renamepane {
         bind "esc" { UndoRenamePane; SwitchToMode "pane"; }
+        bind "Enter" { SwitchToMode "Locked"; }
     }
-    shared_among "session" "tmux" {
-        bind "d" { Detach; }
+    shared_except "locked" "entersearch" "renametab" "renamepane" "search" {
+        bind "Esc" "Ctrl g" { SwitchToMode "Locked"; }
+        //
+        bind "Alt [" { PreviousSwapLayout; }
+        bind "Alt ]" { NextSwapLayout; }
+        //
+        bind "Alt h" { MoveFocus "left"; }
+        bind "Alt l" { MoveFocus "right"; }
+        bind "Alt j" { MoveFocus "down"; }
+        bind "Alt k" { MoveFocus "up"; }
+        // 
+        bind "Alt n" { NewPane; }
+        //
+        bind "Alt p" { TogglePaneInGroup; }
+        bind "Alt Shift p" { ToggleGroupMarking; }
+        //
+        bind "Ctrl q" { Quit; }
     }
 }
 
@@ -309,10 +277,7 @@ theme_light "gruber-darker"
 // 
 // theme_light "solarized-light"
  
-// Choose the base input mode of zellij.
-// Default: normal
-// 
-// default_mode "locked"
+default_mode "locked"
  
 // Choose the path to the default shell that zellij will use for opening new panes
 // Default: $SHELL
