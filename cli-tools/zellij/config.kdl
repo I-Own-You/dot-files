@@ -42,7 +42,7 @@ keybinds clear-defaults=true {
         bind "w" { ToggleFloatingPanes; SwitchToMode "Locked"; }
         bind "z" { TogglePaneFrames; }
         bind "Z" { ToggleBars; }
-        bind "x" { CloseFocus; SwitchToMode "Locked"; }
+        bind "x" { CloseFocus; }
     }
     tab {
         bind "Shift h" { MoveTab "left"; }
