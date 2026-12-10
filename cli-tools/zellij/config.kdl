@@ -10,7 +10,7 @@ keybinds clear-defaults=true {
         bind "o" { SwitchToMode "Session"; }
     }
     pane {
-        bind "n" { NewPane; }
+        bind "n" { NewPane; SwitchToMode "Locked"; }
         //
         bind "j" { MoveFocus "down"; }
         bind "k" { MoveFocus "up"; }
