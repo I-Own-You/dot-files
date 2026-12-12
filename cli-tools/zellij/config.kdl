@@ -189,6 +189,9 @@ keybinds clear-defaults=true {
         bind "Alt l" { MoveFocus "right"; }
         bind "Alt j" { MoveFocus "down"; }
         bind "Alt k" { MoveFocus "up"; }
+        //
+        bind "Shift h" { GoToPreviousTab; }
+        bind "Shift l" { GoToNextTab; }
         // 
         bind "Alt n" { NewPane; }
         //
