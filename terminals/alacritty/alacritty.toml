@@ -29,16 +29,10 @@ cursor = { text = "CellBackground", cursor = "#50fa7b" }
 
 # alacritty fork with cursor smoothness
 [cursor]
-# Set to false to disable completely
-smooth_motion = true
-# 0.0 = cursor is not moving, 1.0 = cursor moves instantly
-smooth_motion_factor = 0.2
-# 0.0 = broken, 1.0 = cursor shape is unaffected by movement
-smooth_motion_spring = 1.0
-# Limits how the cursor size may change
-smooth_motion_max_stretch_x = 3.0
-smooth_motion_max_stretch_y = 3.0
-# Supposed to help with flickering in some TUIs, keep it low (`man alacritty.5`)
-smooth_motion_antijitter_ms = 50
-# Override "block" cursor if you don't like how it looks in this fork
-# block_replace_shape = "underline"
+smooth_motion = true # Set to false to disable completely
+smooth_motion_factor = 0.5 # 0.0 = cursor is not moving, 1.0 = cursor moves instantly
+smooth_motion_spring = 0.8 # 0.0 = broken, 1.0 = cursor shape is unaffected by movement
+smooth_motion_max_stretch_x = 3.0 # Limits how the cursor size may change
+smooth_motion_max_stretch_y = 3.0 # Limits how the cursor size may change
+smooth_motion_antijitter_ms = 50 # Supposed to help with flickering in some TUIs, keep it low (`man alacritty.5`)
+# block_replace_shape = "underline" # Override "block" cursor if you don't like how it looks in this fork
