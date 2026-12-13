@@ -2,7 +2,8 @@ keybinds clear-defaults=true {
     locked {
         bind "Ctrl g" { SwitchToMode "normal"; }
     }
-    normal { bind "p" { SwitchToMode "Pane"; }
+    normal { 
+        bind "p" { SwitchToMode "Pane"; }
         bind "t" { SwitchToMode "Tab"; }
         bind "r" { SwitchToMode "Resize"; }
         bind "m" { SwitchToMode "Move"; }
@@ -10,6 +11,8 @@ keybinds clear-defaults=true {
         bind "o" { SwitchToMode "Session"; }
     }
     pane {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "n" { NewPane; SwitchToMode "Locked"; }
         //
         bind "j" { MoveFocus "down"; }
@@ -45,6 +48,8 @@ keybinds clear-defaults=true {
         bind "x" { CloseFocus; }
     }
     tab {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "Shift h" { MoveTab "left"; }
         bind "Shift l" { MoveTab "right"; }
         //
@@ -75,22 +80,30 @@ keybinds clear-defaults=true {
         bind "x" { CloseTab; SwitchToMode "Locked"; }
     }
     resize {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "h" { Resize "Increase left"; }
         bind "j" { Resize "Increase down"; }
         bind "k" { Resize "Increase up"; }
         bind "l" { Resize "Increase right"; }
     }
     move {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "h" { MovePane "left"; }
         bind "j" { MovePane "down"; }
         bind "k" { MovePane "up"; }
         bind "l" { MovePane "right"; }
     }
     scroll {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "e" { EditScrollback; SwitchToMode "Locked"; }
         bind "/" { SwitchToMode "entersearch"; SearchInput 0; }
     }
     search {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "n" { Search "down"; }
         bind "N" { Search "up"; }
         //
@@ -101,6 +114,8 @@ keybinds clear-defaults=true {
         bind "Esc" { SwitchToMode "Scroll"; }
     }
     session {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "a" {
             LaunchOrFocusPlugin "zellij:about" {
                 floating true
@@ -146,6 +161,8 @@ keybinds clear-defaults=true {
         bind "d" { Detach; }
     }
     shared_among "scroll" "search" {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "f" { PageScrollDown; }
         bind "b" { PageScrollUp; }
         //
@@ -168,19 +185,25 @@ keybinds clear-defaults=true {
         bind "c" { CopyLastCommandOutput; }
     }
     entersearch {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "esc" { SwitchToMode "scroll"; }
         bind "enter" { SwitchToMode "search"; }
     }
     renametab {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "esc" { UndoRenameTab; SwitchToMode "tab"; }
         bind "Enter" { SwitchToMode "Locked"; }
     }
     renamepane {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        //
         bind "esc" { UndoRenamePane; SwitchToMode "pane"; }
         bind "Enter" { SwitchToMode "Locked"; }
     }
     shared_except "locked" "entersearch" "renametab" "renamepane" "search" {
-        bind "Esc" "Ctrl g" { SwitchToMode "Locked"; }
+        bind "Esc" { SwitchToMode "Locked"; }
         //
         bind "Alt [" { PreviousSwapLayout; }
         bind "Alt ]" { NextSwapLayout; }
