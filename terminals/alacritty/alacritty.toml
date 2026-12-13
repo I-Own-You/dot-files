@@ -25,7 +25,7 @@ offset = { x = 0, y = 1 }
 save_to_clipboard = true
 
 [colors]
-cursor = { text = "CellBackground", cursor = "#50fa7b" }
+cursor = { text = "CellBackground", cursor = "#ffdd33" }
 
 # TODO: bring this back on when you get stronger PC since now it uses 10% idle (mainly because of btop i suppose since i open it inside alacritty and cursor is constantly redrawn)
 # alacritty fork with cursor smoothness
