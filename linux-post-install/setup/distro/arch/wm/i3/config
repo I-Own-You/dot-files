@@ -32,6 +32,7 @@ exec --no-startup-id flameshot &
 exec --no-startup-id udiskie &
 exec --no-startup-id vicinae server
 exec --no-startup-id /home/mkc/dot-files/dot-files/scripts/battery-monitor
+exec --no-startup-id xset s off -dpms # lets see if this disable blank screen
 
 # exec --no-startup-id i3-msg "workspace 1; exec firefox"
 # exec --no-startup-id i3-msg "workspace 2; exec wezterm"
