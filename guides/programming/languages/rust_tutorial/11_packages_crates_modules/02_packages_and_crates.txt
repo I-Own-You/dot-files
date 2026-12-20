@@ -3,24 +3,24 @@
 
 2. crate comes in 2 forms:
    1. binary crate - 
-                     1. an executable file which you can run as a singly program;
+                     1. an executable file which you can run as a single program;
                      2. each binary crate must have a main() function which defines what happens
                         when the binary is executed.
    
    2. library crate - 
                       1. dont have main() and they dont compile to an executable
                       2. they define functionality which shuld be shared with multiple projects
-                         (for example "rand" create we used, its a library crate)
+                         (for example "rand" crate we used, its a library crate)
 
-   3. crate root -
-                   1. source file from which Rust compiler starts from and makes the root module
-                      of the crate (so its the main.rs for an executable or lib.rs for a library
-                      inside src/ folder), crate root is not the crate, its the starting point of crate
+3. crate root -
+                1. source file from which Rust compiler starts from and makes the root module
+                   of the crate (so its the main.rs for an executable or lib.rs for a library
+                   inside src/ folder), crate root is not the crate, its the starting point of crate
 
-                      "crate root" itself isnt some magic, it does nothing, its for to just know that,
-                      its the entry point for constructing the hierarchy tree of a crate and modules
+                   "crate root" itself isnt some magic, it does nothing, its for to just know that,
+                   its the entry point for constructing the hierarchy tree of a crate and modules
 
-3. package -
+4. package -
              1. bundle of 1 or more crates that provide functionality
              2. it contains a Cargo.toml which describes how to build crates
              3. can contain any amount of binary crates
@@ -56,7 +56,7 @@
    in the same "src/bin/" folder where binary crates rely or you will end up confused)
 ---
 1. by default, when you do "cargo run", the "crate root" is executed: cargo run main.rs
-2. to execute other binary crates, you do "cargo run --bin binary_name": "cargo run --bin secon_binary"
+2. to execute other binary crates, you do "cargo run --bin binary_name"
 ---
 1. project folder you created with "cargo new project_name" will be automatically the crate name for both
    library and binary, but this can be changed inside Cargo.toml

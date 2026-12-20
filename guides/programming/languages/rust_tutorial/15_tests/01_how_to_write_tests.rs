@@ -6,7 +6,7 @@
 //    all crates inside the package, or even inside a separate package dedicated to tests since they
 //    dont need main() function
 // 3.1 you will run tests with the command: "cargo test" there are other options and new arguemnts
-//   to this command which can fileter names of functioin to tests, .etc
+//   to this command which can filter names of function of tests, .etc
 
 // 4. rust also has benchmark tests, consult the docs for them since they are not out yet
 
@@ -122,7 +122,7 @@ mod tests {
             height: 1,
         };
 
-        // notice, in this function we alter the return value, since it this case it will return
+        // notice, in this function we alter the return value, since in this case it will return
         // false, this smeans we do !false and obtain true, for assert! true means success, so it passed
         //
         // if we alter the logic of .can_hold() so that it returns true, !true will become false, not passed
@@ -192,9 +192,16 @@ mod tests {
         // we basically implement our assert_eq! macro, this is kind of flexible for custom logic
         // and also allows us to use "?" shortcut
         //
-        // 1. you cannot use #[should_panic] on tests which use Result<T, E>
-        // 2. to return Err for a failed test do not use "?" on the Result<T, E> value but instead
-        //    you can use assert!(value.is_err()) and not value?
+        // 1. you cannot use #[should_panic] on tests that use Result<T, E>, but you can return Err
+        // 2. If you EXPECT an error, do not use "?" on the Result<T, E> value.
+        //    "?" returns the error from the test, so the test FAILS even though the function behaved correctly
+        //          (this basically means you will have a FAILED test even though the point of the test
+        //           was to be failed anyway but with your specifc Error which would mean success
+        //           since you wanted to pass a test because it panicked)
+        //    instead, keep the Result and check it:
+        //      - assert!(result.is_err());                            // any error
+        //      - assert!(matches!(result, Err(MyError::Invalid(_)))); // specific error variant
+        //      - assert_eq!(result.unwrap_err(), MyError::Invalid);   // exact error (needs PartialEq + Debug)
         if result == 4 {
             // invoke Ok(()) if it passed
             Ok(())
@@ -216,7 +223,7 @@ mod tests {
     // being tested, this means those values must implement "PartialEq" and "Debug" traits.
     //
     // for structs and enums defined yourself, you will need to implement "PartialEq" for equality
-    // assertion an "Debug" when assertion fails and data value is needed for printing
+    // assertion and "Debug" when assertion fails and data value is needed for printing
     //
     // but since both traits are derivable you can just add #[derive(PartialEq, Debug)] annotation
     // above structs and enums and youre done.

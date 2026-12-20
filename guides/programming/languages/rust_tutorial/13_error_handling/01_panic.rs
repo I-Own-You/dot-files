@@ -16,11 +16,14 @@
 //      2. "abort" the program which means stop now and let the system clean memory you took from it
 //
 //    if you want your program to be less in size, you could choose "abort" by specifying this
-//    inside "Cargo.toml" under [profile.releae] this: panic = "abort", its for release builds
+//    inside "Cargo.toml" under [profile.release] this: panic = "abort", its for release builds
 //
 //    the default way is chosen to be "unwinding the stack" where program can correctly terminate
 //    proccesses and execute Drop() for the data, and anything custom you made that will work when
-//    unwinding will happen which "abort" way wont do.
+//    unwinding will happen which "abort" will not do.
+//
+//    unwinding: walk back through the callers, from the panicking function
+//               towards main, dropping each function's values along the way
 
 // 3. rust can use an env RUST_BACKTRACE=[number] to get more specific info about which function calls
 //    produced the panic, its useful if panic is happening because some code from a library or a lot

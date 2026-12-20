@@ -9,7 +9,7 @@
     2. inside "add" we create "Cargo.toml" which will have the setting for entire workspace
     3. inside "Cargo.toml" we wont have [packages] but [workspace] section which will allow us
        to add more members to the workspace
-    4. inside "Cargo.toml" we should add " resolver = "3" " setting under [workspace], this is
+    4. inside "Cargo.toml" we should add " resolver = "3" " settings under [workspace], this is
        the latest algorithm version of rust to resolve paths, .etc for workspace content
     5. "cargo new adder", this will create a new binary crate named "adder" inside "add" folder;
        after "cargo new adder", the "cargo new" if executed inside a workspace (which it is in our case)
@@ -39,8 +39,8 @@
        │       └── main.rs
        └── target
    
-       notice that "target/" folder is at the top, inside the workspace folder and not inside the
-       "adder/", binary crates inside a workspace dont how compiled code, only the worksapce has it
+       notice that "target/" folder is at the root, inside the workspace folder and not inside the
+       "adder/", binary crates inside a workspace dont have compiled code, only the worksapce has it
     
     6. "cargo new add_one --lib", this will add a new library crate (package) to our workspace
 
@@ -87,11 +87,11 @@
     7.3 now, we can specify which binary crate will run by specifying which package from workspace will run:
         "cargo run -p adder", this will invoke "add/adder/src/main.rs"
     
-    8. "Cargo.lock" is signle for entire workspace, if you want to use a specific package inside
+    8. "Cargo.lock" is single for entire workspace, if you want to use a specific package inside
        a crate and not in others, you add it under [dependencies] inside "crate_name/Cargo.toml",
        this adds the package to the project but only that specific crate can use. For other crates,
        to use the package you added, you must add the package under [dependencies] in "Cargo.toml"
-       as well, the version can be the same (in which it will not make a copy and re download, it 
+       as well in their crate, the version can be the same (in which it will not make a copy and re-download, it 
        will reuse the downloaded one from the crate which downloaded it the first time), or specify
        another version and then another version of that package will be added and used.
         

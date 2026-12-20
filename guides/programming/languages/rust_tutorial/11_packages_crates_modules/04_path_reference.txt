@@ -2,7 +2,7 @@
 
    1. absolute path, starting from the "crate root" with 2 rules:
       1. inside current crate: "crate::"
-      2. in external crate: "project_name" or if you changed the name look inside Cargo.toml
+      2. in external crate: "project_name::" or if you changed the name look inside Cargo.toml
    
    2. relative path, starts from the current module and uses: "self", "super", "module_name" in current module
        1. "super": goes up one level to access code, what does it mean ?

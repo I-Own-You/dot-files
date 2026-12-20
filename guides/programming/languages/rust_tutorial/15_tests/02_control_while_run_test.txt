@@ -23,7 +23,7 @@
 7.1 you cannot run multiple tests by giving multiple names with a space between them, but there
     is a way to run multiple tests by name:
         cargo test add          // where add is a substring from all test functions we have and also
-                                // the module name, so you can run entire functions within a module as well
+                                // the module name, so you can run entire functions within a module/submodule
 
 8. to run tests which we specified as ignored after #[test] inside code file, we can do this:
         cargo test -- --ignored    // any test taht is ignored will be run

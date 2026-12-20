@@ -1,7 +1,7 @@
 // 1. even though rust is considered memory safe, we still can leak memory.
 
-// 2. its easy to crate memory leaks when references dependo on each other and the counting of the
-//    reference will never exhaus, using Rc<T> and RefCell<T> especially.
+// 2. its easy to crate memory leaks when references depend on each other and the counting of the
+//    reference will never exhaust, using Rc<T> and RefCell<T> especially.
 
 use crate::List::{Cons, Nil};
 use std::cell::RefCell;
@@ -16,6 +16,20 @@ enum List {
 impl List {
     fn tail(&self) -> Option<&RefCell<Rc<List>>> {
         match self {
+            // here is actully someting important, we have Cons(_, item), item doesnt have "&" in
+            // front of it, it will "move" right ? NO, because rust uses a shorthand which makes it
+            // a reference since our method "tail" takes a references: fn tail(&self), we cannot
+            // move "item" out of &List, rust forbids that, so instead rust marks everything in our
+            // match pattern as references.
+            //
+            // in old code this would not compile and you would need to write something like this:
+            //      &Cons(_, ref item) => Some(item)
+            //      &Nil => None
+            //
+            // the rules are:
+            //          1. if method has &self, self becomes &self, &self becomes &&self (& on &
+            //             does nothing, its just peeled and &self remains)
+            //          2. if method has self, self stays self, &self becomes &self
             Cons(_, item) => Some(item),
             Nil => None,
         }
@@ -25,13 +39,13 @@ impl List {
 fn main() {
     let a = Rc::new(Cons(5, RefCell::new(Rc::new(Nil))));
 
-    println!("a initial rc count = {}", Rc::strong_count(&a));
+    println!("a initial rc count = {}", Rc::strong_count(&a)); // a=1
     println!("a next item = {:?}", a.tail());
 
     let b = Rc::new(Cons(10, RefCell::new(Rc::clone(&a))));
 
-    println!("a rc count after b creation = {}", Rc::strong_count(&a));
-    println!("b initial rc count = {}", Rc::strong_count(&b));
+    println!("a rc count after b creation = {}", Rc::strong_count(&a)); // a=2
+    println!("b initial rc count = {}", Rc::strong_count(&b)); // b=1
     println!("b next item = {:?}", b.tail());
 
     if let Some(link) = a.tail() {
@@ -60,10 +74,10 @@ fn main() {
     //    instance of Rc<T> instance is cleaned up.
     //
     // 5. when you call Rc::downgrade, you get a smart pointer of type Weak<T>, and instead of
-    //    increasin the strong count, it increases the weak count by 1, and this count is tracked
-    //    by the Rc<T> as well, the difference is weak count doesnt have to be 0 for data to be dropped
+    //    increasing the strong count, it increases the weak count by 1, and this count is tracked
+    //    by the Rc<T> as well, the difference is: weak count doesnt have to be 0 for data to be dropped
     //
-    //    for the Weak<T> value to be references and used, it must exist, so calling .upgrade() by
+    //    for the Weak<T> value to be referenced and used, it must exist, so calling .upgrade() by
     //    an instance of Weak<T> returns an Option<Rc<T>> so, either Some() or None which means the
     //    value is still there or its already dropped.
     //
@@ -78,7 +92,7 @@ fn main() {
         value: 5,
         children: RefCell::new(vec![Rc::clone(&leaf)]),
     });
-    // we have a problem, we can access leaf from branch but not branch from leaf but we want to,
+    // we have a problem, we can access leaf from branch but not branch from leaf as we want, so
     // here is how we would do the relationship
     let leaf = Rc::new(Node {
         value: 3,

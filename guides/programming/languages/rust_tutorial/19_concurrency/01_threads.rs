@@ -17,7 +17,7 @@ use std::thread;
 use std::time::Duration;
 
 fn main() {
-    // 3. we can fix the issue of this thread to not run by storing the result of thread::spawn
+    // 3. we can fix the issue of this thread that may not run by storing the result of thread::spawn
     //    inside a variable, the return type of thread::spawn is JoinHandle<T> on which you can call
     //    .join() method to be sure the "main" thread will not exit until this thread finishes
     let handle = thread::spawn(|| {
@@ -49,7 +49,7 @@ fn main() {
     // without this block, "main" thread will finish and quit the program execution which means
     // all the other threadss will be dropped out;
     //
-    // .unwrap() basically will if thread ended successfully or will panic in case of errors
+    // .unwrap() basically returns the value if thread ended successfully or will panic in case of errors
     handle.join().unwrap();
 
     // 6. using threads will often be on par with using "move" for closures since threads cannot

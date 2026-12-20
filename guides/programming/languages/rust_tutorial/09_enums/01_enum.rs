@@ -4,15 +4,17 @@
 //
 // 1. if you dont specify any type inside () after the kind name, it will be a numeric literal,
 //    by default startiing from 0, V4 = 0, V6 = 1
-// 2. you can make any kind start from any value you want, so if you type V4 = 6, V6, then,
-//    V4 = 6, V6 = 5 or V2 = 5, V4, V6 = 3 then V2 = 5, V4 = 6, V6 = 3
+// 2. you can make any kind start from any value you want
 // 3. enum variants are not seen outside enum scope so they dont pollute namespace in file
+// 4. you can assign with "=" only primitive types which are compatible with repr of enum
 enum IpAddrKind {
     V4,
     V6,
 }
+// enums are usually named in camelase EnumName
+// enum fields are usually camelase FieldName
 
-// there is an advantage of an enum is that what if you dont know the data yet, but know its type ?
+// there is an advantage of an enum about what if you dont know the data yet, but know its type ?
 struct IpAddr {
     kind: IpAddrKind,
     address: String,
@@ -31,7 +33,6 @@ enum IpAddr3 {
     V4(u8, u8, u8, u8),
     V6(String),
 }
-// so by now you should understand that you kind have any data type inside an enum, struct, enum, .etc
 
 // here is a more complex example
 enum Message {
@@ -46,10 +47,9 @@ impl Message {
     fn message_call(&self) {
        // 1. here, self actaully is the value from the enum, its not a struct instance where you can,
        //    access enums kinds, its the kind itself as a value, self == Message, not Message::KindType,
-       //    which means you could do *self = Message::Quit; even though self passed was Message::Move
        // 2. if let quit = Message::Quit, then quit.message_call() will invoke the value Message::Quit,
        //    gave to let quit, which in our case is 0
-       // 3. you could change the self inside a method with dereferencing it making self mutable,
+       // 3. you could change the self inside a method with dereferencing it by making self mutable,
        //    so if you pass self as Message::Quit and inside you do *self = Message::ChangeColor(0,0,0),
        //    then self becomes Message::ChangeColor variant instead of Message::Quit, its a powerful tool,
        //    but dangerous since your logic is now kind of confusing but it depends on what you need
@@ -131,7 +131,7 @@ fn main() {
     // 1. y: Option<i8> | None where Option<i8> is found by Some(value)
     // 2. you cannot use an option until you find out its absence or presence
     //
-    // how do you handle presence/absence of option ? match patter / if let construction 
+    // how do you handle presence/absence of option ? match pattern / if let construction 
         
 }
 

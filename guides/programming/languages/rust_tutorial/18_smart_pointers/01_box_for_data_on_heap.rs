@@ -10,7 +10,7 @@
 //      2. when you have a large amount of data and you want to transfer ownership but you dont want
 //         to copy data
 //      3. when you want to own a value, and you only care that its a type that implements some
-//         trait rather than beign of a specific type
+//         trait rather than being of a specific type
 
 use crate::List::{Cons, Nil};
 use crate::List2::{Cons as Cons2, Nil as Nil2};
@@ -18,11 +18,12 @@ use crate::List2::{Cons as Cons2, Nil as Nil2};
 fn main() {
     // 1. b is a pointer which points to data on the heap which has value "5"
     let b = Box::new(5);
-    // 2. b itself is accessed as it woul be on the stack
+    // 2. b itself is accessed as it would be on the stack
     println!("b = {b}");
-    // 3. here, both Box(pointer on the stack) and data on the heap will be deallocated
+    // 3. both Box(pointer on the stack) and data on the heap will be deallocated when they go out
+    //    of scope
 
-    // 1. won work, the size is unknown, you could do this infininte amount of times,
+    // 1. will not work, the size is unknown, you could do this infininte amount of times,
     //    compiler has no way to know how much into recursion you will go.
     let list = Cons(1, Cons(2, Cons(3, Nil)));
     // 2. but if you place data on the heap and have a pointer to it, compiler sees the pointer,

@@ -26,14 +26,14 @@ fn main() {
             break counter;
         }
 
-        // 1. you cant return from a loop with an expression like this since loop return type,
-        //    is always ()
+        // 1. you cant return from a loop with an expression like this since loop return type is always ()
         // 5 // error
 
         // 1. since you can use "return" inside a loop, the only thing it will do is,
         //    stop the loop and exit not only the loop but also the function its within,
         //    in our case "main"
         // return;
+        // 2. you can return something with return though, like  return 5 if function return type allows
     };
     println!("Result is: {result}");
 

@@ -1,12 +1,14 @@
 // 1. key concurrency concepts that are embedded inside the language and not in std is:
 //      std::marker::Send and std::marker::Sync
 
-// 2. Send trait indicates that ownership of values of the type implementing Send can
-//    be transfered between threads. Almost every type in rust implements it but not all, for
-//    example Rc<T> dont.
+// Send: it is safe to move ownership of a value of this type to another thread.
+//       almost every type is Send. Rc<T> is not, because its reference count is
+//       non-atomic and could be corrupted if clones lived on different threads.
 
-// 3. Sync trait means taht it is safe for the type implementing Sync to be referenced from multiple
-//    threads: Any type T implements Sync if &T implements Send. All primitive types implement Sync;
-//    RefCell<T>, *Cell dont implement Sync
+// Sync: it is safe for multiple threads to hold a shared reference (&T) to a
+//       value of this type at the same time, so T is Sync if and only if &T is Send.
+//       primitives and Mutex<T> are Sync.
+//       *Cell<T> and RefCell<T> are not, because they allow mutation through &T without any synchronization.
+//       (Rc<T> is neither Send nor Sync.)
 
-// 4. manually implementing new concurrent type not made with Send an Sync involves unsafe rust code.
+// manually implementing new concurrent type not made with Send an Sync involves unsafe rust code.

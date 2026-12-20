@@ -17,7 +17,7 @@
 
 6. a rust project with cargo usually consists of:
    1. src/ foleder which should rely all your source files
-   2. and all other files kile readme/license/config files/anything else not being source files
+   2. and all other files like readme/license/config files/anything else not being source files
    
 6.1 if you have a project done without cargo you just put your source files inside a src/ folder,
     and create a cargo.toml file with needed settings or just "cargo init" and you will get a cargo.toml
@@ -50,7 +50,7 @@
 7.1 usually, you will include a crate inside your Cargo.toml [dependencies] block so you can use it,
     inside your project: 
     [dependencies]
-    rand = "0.8.5"    crate_name = "version"
+    rand = "0.8.5"
     1. (version is based on semverg.org semantic),
        "0.8.5" is shorthand for "^0.8.5" which means at least 0.8.5 but below 0.9.0
     2. after you include a dependency:
@@ -61,7 +61,7 @@
        4. then it compiles the project itself with the new dependencies
        5. any subsequent builds will reuse the downloaded and compiled crate only if your code also changes
 
-7.2 another imiportant thing is on first "cargo build" it creates a Cargo.lock which hass some,
+7.2 another important thing is on first "cargo build" it creates a Cargo.lock which hass some,
     information but the important one is that it has the exact versions of your dependencies specified,
     so that if you have a version "0.8.5" which means at least "0.8.5" but below "0.9.0" and then,
     you decide to build without a Cargo.lock, it will try to download "0.8.6" if its available,

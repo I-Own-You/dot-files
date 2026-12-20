@@ -4,7 +4,7 @@
 //    same data in memory
 
 // 3. mutex - mutual exclusion which means only a single thread is allowed to access some data
-//            at any given time.
+//            at any given time
 // 3.1 to access data in a mutex, a thread must signal that it want to acquire mutexes lock
 // 3.2 mutex lock - data structure that is part of the mutex that keeps track of who currently
 //                  has exclusive access to the data.
@@ -70,7 +70,6 @@ fn main() {
         //    which means Send trait is not implemented for Rc<T> type...
         let handle = thread::spawn(move || {
             let mut num = counter.lock().unwrap();
-
             *num += 1;
         });
         handles.push(handle);
@@ -99,12 +98,18 @@ fn main() {
         let counter = Arc::clone(&counter);
         // 6. here we move the pointer copy
         let handle = thread::spawn(move || {
-            // 7. here we acquire the lock on mutext by using the pointer copy to original mutex
+            // 7. here we acquire the lock on mutex by using the pointer copy to original mutex
             //
-            // notice the fact that we make our mutex "mutable" even though its definition is
-            // immutable, this means Mutex<T> provides "interior mutability" as RefCell<T> smart
-            // pointer and all *Cell structs
+            // Arc<T> only gives us shared (&) access to the Mutex, never &mut.
+            //
+            // Mutex provides "interior mutability": lock() takes &self but returns back a guard that lets us
+            // mutate the inner value, with exclusivity enforced at runtime by the lock.
+            //
+            // "mut" on "num" is only because *num += 1 needs &mut on the guard itself the Mutex is not made mutable.
+            //
             let mut num = counter.lock().unwrap();
+            // *num += 1 atually calls deref_mut which requires &mut on its defintion
+            // *num itself calls deref trait only
             *num += 1
         });
         // 8. here, we store our threads for future usage

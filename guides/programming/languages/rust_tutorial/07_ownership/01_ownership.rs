@@ -68,14 +68,15 @@ fn main() {
     //    be valid for future use ("=" will act as a Copy trait)
     //
     // 2. types that implement Copy trait:
-    //    1. any group of scalar values can implement Copy
-    //    2. tuples if containing types that can implement Copy (so scalar)
+    //    1. any group of scalar values
+    //    2. tuples if containing types are scalars
     //
     //    you can check the docs for more
     //
     // 3. types that cannot implement Copy trait
-    //    1. a resource
-    //    2. requires allocation
+    //    1. a resource (someting a value owns that must be released exactly once when the value
+    //       goes away: file handle, network socket, lock guard, db  conneciton, heap memory)
+    //    2. requires allocation (which is a resouce since it holds the heap data and releases once)
     //    3. implement Drop trait
 
     // 1. passing a value to a function have similar mechanics as passing a value to a variable:
@@ -93,6 +94,10 @@ fn main() {
     let s2 = String::from("hello"); // s2 comes into scope
     let s3 = takes_and_gives_back(s2); // s2 is moved into the function then return value of the,
                                        // function is moved into s3
+    // 2. the stack data can even stay the same, so pointer, size, capacity can all have same
+    //    address after each move, the heap data actually stays on the same address if capacity is
+    //    not surpassed, so the only important fact here is the "move" semantic which simply means
+    //    that the old container(variable) no longer has access to its value and should not be used
 
     // 1. for in loops take the ownership of data as well!! you would need a reference(borrow)
     //    the data to not lose data: for x in &data

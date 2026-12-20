@@ -1,7 +1,7 @@
-// 1. Rc<T> type keeps track of the number of references to a value to determine if the value,
-//    is still in use, if its 0, it can be cleaned up.
+// 1. Rc<T> type keeps track of the number of references to a value to determine if the value is still in use,
+//    or if its 0, so it can be cleaned up.
 
-// 2. Rc<T> is used when we need data on the heap for multiple parts of our program to read and when
+// 2. Rc<T> is used when we need data on the heap for multiple parts of our program to read and we
 //    dont know which part of the program will be the last to read, at compile time.
 
 // 3. Rc<T> is only for single-threaded programs, for multi-threaded programs there are other
@@ -38,7 +38,7 @@ fn main() {
     let a = Rc::new(Cons2(5, Rc::new(Cons2(10, Rc::new(Nil2)))));
     // 2. a, b, c now share ownership inside "a"
     //
-    //    a.clone() can be called isntead Rc::clone(&a), but convention says in our case we must
+    //    a.clone() can be called instead Rc::clone(&a), but convention says in our case we must
     //    call Rc::clone
     //
     // 2.1 reference count is incremented by 1 here, now its 2
@@ -46,7 +46,7 @@ fn main() {
     // 3. reference count is incremented by 1 here, now its 3
     let c = Cons2(4, Rc::clone(&a));
     // each copy of Rc, is not copying the entire data on the heap, its only increasing the
-    // reference count, so it should not be an runtime overhead.
+    // reference count, so it should not be a runtime overhead.
 
     // 4. you Rc has a lot of methods, you can print how many references you have, .etc
     //

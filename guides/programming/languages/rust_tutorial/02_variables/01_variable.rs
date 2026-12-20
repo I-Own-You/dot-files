@@ -13,5 +13,7 @@ fn main() {
     // 4. but if you give it a value, its ok
     no_value = 5;
     println!("{no_value}");
+
+    // variables are usually named in lowercase snake case
     
 }

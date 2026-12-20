@@ -7,7 +7,7 @@
 //           Err(E),
 //       }
 // 2.1 T is the type for the value return in case of no errors inside Ok()
-// 2.2 E is the type of the error which will be return in case of an error from Err()
+// 2.2 E is the type of the error which will be returned in case of an error from Err()
 
 use std::{
     fs,
@@ -32,7 +32,7 @@ fn main() {
         Err(error) => panic!("Problem opening the file: {error:?}"),
     };
 
-    // 1. if would want to do something specifically based on an error type, you can do it as well,
+    // 1. if you would want to do something specifically based on an error type, you can do it as well,
     //    since File::open() can produce an error based on different conditions
     let greeting_file_result = File::open("hello.txt");
     let greeting_file = match greeting_file_result {
@@ -86,14 +86,15 @@ fn read_username_from_file() -> Result<String, io::Error> {
 // 2. rust has a shortcut for the above function since ussing a lot of matches and checking each
 //    error is kind of tedious, its the "?" operator
 fn read_username_from_file_shortcut() -> Result<String, io::Error> {
-    // 1. "?" basically cotninue the workflow if the Result from the below statement is Ok() and
-    //    the Err() if an error occured and returns either value within Ok() or Err()
+    // 1. "?" basically cotninue the workflow if the Result is Ok()(by returning the value into our
+    //        variable) and return from the entire function if the result is Err()
     let mut username_file = File::open("hello.txt")?;
     let mut username = String::new();
-    // in our case, "?" here wont return outside of function since we have ";" at the end which
-    // basically makes it a statement and just discards the returned value
+    // 2. here we use "?" again, one thing to notice is that we have ";" at the end of the line,
+    //    which makes it a statement, so on success it will drop the value on success(Ok(T)) without
+    //    assigning to a variable as above, without ";" it would mean return the value(Ok(T))
     username_file.read_to_string(&mut username)?;
-    // this will be returned if no errors arived above
+    // this will be returned if no errors happened above
     Ok(username)
 
     // there is a difference between how "match" and "?" works:
@@ -103,33 +104,30 @@ fn read_username_from_file_shortcut() -> Result<String, io::Error> {
     //      1.1. when "?" calls "from", the error type received is converted into the error type
     //           defined in the return type of the current function
     //
-    //      this is useful in our case since we return io::Error but the above code can fail for
-    //      different reasons, but it will still be coverted into io::Error
+    //      2. this is useful in our case since we return io::Error but the above code can fail for
+    //         different reasons, but it will still be coverted into io::Error
     //
-    //      you can use "?" only if the function return type is Result<T, E>, Option<T, E>, a type that
-    //      implements "FromResidual", otherwise you it wont compile because "?" itslef returns
-    //      early from a function if "?" got Err() or Ok() if "?" is at the end of an expression
-    //      without ";" after and its the last expression inside a function
-    //      //
-    //      if "?" is part of an expression but not the last, it just returns the
-    //      value and its used as usually by the next handlers, either methods called on it or whatever
+    //      3. you can use "?" only if the function return type is Result<T, E>, Option<T, E>, a type that
+    //         implements "FromResidual" AND if you plan to return early or its the last expression
+    //         which will be returned, otherwise it wont compile
     //
-    //      "?" wont automaticcaly convert Result into Option or Option into Result, so you would
-    //      need to explicitly handle that, either with .ok() on a Result or .ok_or() on an Option
-    //      to convert them explicitly
+    //      4. if "?" is part of an expression but not the last, it just returns the
+    //         value and its used as usually by the next handlers, either methods called on it or whatever
     //
-    //      main() by default returns (), but you can make its return type something else, like
-    //      Result<(), E> where E would be your error you would like to return from main(), this is
-    //      mainly needed for returning something else than "0" when main() is finishing the program
-    //      since it follows the convention to return "0" if program finished successfully or some
-    //      other number if there were some errors
-    //      //
-    //      main() can return any type that implement "std::process::Termination" trait which contains
-    //      a function "report" that returns an "ExitCode"
+    //      5. "?" wont automaticcaly convert Result into Option or Option into Result, so you would
+    //         need to explicitly handle that, either with .ok() on a Result or .ok_or() on an Option
+    //         to convert them explicitly
+    //
+    //      6. main() by default returns (), but you can make its return type something else, like
+    //         Result<(), E> where E would be your error you would like to return from main(), this is
+    //         mainly needed for returning something else than "0" when main() is finishing the program
+    //         since it follows the convention to return "0" if program finished successfully or some
+    //         other number if there were some errors
+    //
+    //      7. main() can return any type that implement "std::process::Termination" trait which contains
+    //         a function "report" that returns an "ExitCode"
 }
-//
-// 3. you could make above function even shorted by skipping the return value of the File::open
-//    and usiing "?" on it
+
 fn read_username_from_file_even_shorter() -> Result<String, io::Error> {
     let mut username = String::new();
 
@@ -144,10 +142,6 @@ fn read_username_from_file_even_shorter() -> Result<String, io::Error> {
 fn read_username_from_file_std_version() -> Result<String, io::Error> {
     fs::read_to_string("hello.txt")
 }
-
-
-
-
 
 // this is an alterantive error hanlding using closures (discussed later) with no "match" which is clearer
 fn use_closures_to_handle_erorr() {

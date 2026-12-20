@@ -7,6 +7,8 @@ fn main() {
 
     // 1. you can initialize an array with the same value for all elements
     let c = [3; 5]; // [3, 3, 3, 3, 3]
+    // 2. you can specify a value and a type which array will have
+    let c = [3u8; 5]; // [3, 3, 3, 3, 3]
 
     // 1. you can access elements within an array by its index
     let first = a[0];

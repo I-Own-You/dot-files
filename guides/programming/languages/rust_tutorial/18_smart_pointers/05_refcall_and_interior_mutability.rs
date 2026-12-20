@@ -3,9 +3,9 @@
 //
 //    to do this, rust uses "unsafe" code which means we no longer rely on compiler safety
 
-// 2. we can use types that use inerior mutability only when only if we can ensure that borrowing
+// 2. we can use types that use interior mutability only if we can ensure that borrowing
 //    rules will be followed at runtime without compiler guaranteeing that.
-// 2.1 "unsafe" itself is wrappen in a safe api and outside "unsafe", type is still immutable
+// 2.1 "unsafe" itself is wrapped in a safe api and outside "unsafe", type is still immutable
 
 // 3. RefCell<T> represents single ownership over data
 // 3.1 how RefCel<T> differ from Rc<T> and Box<T> ?
@@ -56,7 +56,7 @@ fn main() {
         text: RefCell::new(String::from("a")),
     };
 
-    // 1. invoke the method which borrows there the mutable ref nad does its thing
+    // 1. invoke the method which borrows there the mutable ref and does its thing
     data1.push_new_data("a");
     //
     // 2. we cant access data just by "data1.text", since since "text" is RefCell<String>,
@@ -64,14 +64,15 @@ fn main() {
     //
     // 3. we must get the immutable reference for data with ".borrow()"
     println!("{}", data1.text.borrow());
-
+    let a = data1.text.borrow();
+    
     // 1. reference rules apply for RefCell<T> too, remember ? but just on runtime, lets break the
     //    rules and see compiler getting an error
     let first_mutable_borrow = data1.text.borrow_mut();
     // 2. on this line, we will have an error for breaking the rule for having more than 1 mutable
     //    reference at a time.
     // let second_mutable_borrow = data1.text.borrow_mut(); // error
-
+    
     // 1. we can combine Rc<T> and RefCell<T> to have multiple ownership over a data which can be
     //    mutated since Rc<T> cannot mutate data because it would break the rule for single mutable reference
     let value = Rc::new(RefCell::new(RcAndRefCell {

@@ -8,6 +8,8 @@ struct User {
     email: String,
     sign_in_count: u64,
 }
+// structs are usually named in camelcase StructName
+// struct fields are usually lowercase snake case field_name
 
 #[derive(Debug)]
 struct User2 {
@@ -16,7 +18,7 @@ struct User2 {
 
 fn main() {
     // this is how you define a user struct instance:
-    //    1.you need the field names
+    //    1. you need the field names
     //    2. values for field names
     //    3. you cant omit the field name so the order of defining doesnt matter
     let user1 = User {
@@ -29,6 +31,14 @@ fn main() {
     // to access a field from a struct isntance we use "." between variable containing the,
     // struct instance and its field name
     user1.email;
+
+    // 1. you can destructure a struct into variables:
+    //      1. username and email fields are moved even though only username variable is created
+    //      2. variable name should be a valid fied name from the structure
+    //      3. you either specify all fields and create variables (which probably are not needed) or
+    //         specify ".." after the necessary fields so you just omit them
+    //      4. if you need a new name you just do field_name: new_name
+    // let User {username, ..} = user1;
 
     // if a struct instance is mutable, you can change it by the same "." and just assign new data;
     // you cannot have a specific field of a struct be mutable, the whole instance should be mutable;
@@ -47,6 +57,13 @@ fn main() {
         email: String::from("another_email"), // we need another email in this instance
         sign_in_count: user1.sign_in_count,
     };
+    // by the way, in the above example you did username: user1.username in a variable which has,
+    // let user3 = User, hmmmm, the "=" moves ownership right ? but is a struct, not a variable,
+    // so it means user1.username ownership is moved towards user3.username, user1.username cant be used anymore,
+    // but user1.email can, since user3.email got a new String type, user1.active and user1.sign_in_count,
+    // are not moved since they are scalar type and implement Copy trait so they can be used as well,
+    // so the user1 variable itself is not moved, only its .username field is moved,
+    
     // but above syntax is kind of tedious no ? what if we just update whatever fields we need,
     // and then just assign the rest with the values from other struct ? you can, its called:
     // "struct update syntax":
@@ -57,23 +74,16 @@ fn main() {
         // ..struct_instance_name
         ..user3
     };
-    // by the way, in the above example you did username: user1.username in a variable which has,
-    // let user3 = User, hmmmm, the "=" moves ownership right ? but is a struct, not a variable,
-    // so it means user1.username ownership is moved towards user3.username so cant be used anymore,
-    // but user1.email can, since user3.email got a new String type, user1.active and user1.sign_in_count,
-    // are not moved since they are scalar type and implement Copy trait so they can be used as well,
-    // so the user1 variable itself is not moved, only its .username field is moved,
-    //
-    // let user4 = user3; would move user3 entirely as a variable not struct fields
-    //
     // ..user3 above moved all its struct fields it could as well, so user3.username cannot be used,
     // but user3.email, user3.active, user3.sign_in_count can be used.
+    
+    // let user4 = user3; would move user3 entirely as a variable not struct fields
 
     // rust gives you the ability to create "tuple struct" where you dont have struct field names,
     // and only specify types:
     //
     // these 2 variables are of different types although have same structure inside,
-    // so a function that would take Color type wont take Point type, theis rules apply,
+    // so a function that would take Color type wont take Point type, this rules apply,
     // for struct instances as well.
     let black = Color(0, 0, 0);
     let origin = Point(0, 0, 0);
@@ -81,8 +91,6 @@ fn main() {
     // a simple tuple but you need to put in fron the actual type you destructure since the tuple structure,
     // on the right iss not enough.
     let Point(x, y, z) = origin; // x,y,z are now of i32 type, not Point type
-    // you can also access values inside a tuple structure by index as you would with a simple tuple
-    black.0;
 
     // rust also allows you to have a unit-like struct, it has no fields and needs no values,
     // to be defined with:
@@ -93,10 +101,10 @@ fn main() {
 
     // if you try to print a structure, it wont, because println macro can print only types,
     // that implement Display trait, struct dont implement them
-    println!("{user1}"); // error
+    // println!("{user1}"); // error
     // we could use a Debug trait(gives useful info for debugging code) by specifying :? inside { }
     // but its again an error since our struct doesnt implement Debug trait
-    println!("{user1:?}");
+    // println!("{user1:?}");
     // so what we can do ? actaully Rust gives us a way to opt in for a debug information,
     // by specifying a derivative above our struct like so: #[derive(Debug)] where "derive" is an
     // attribute, and "Debug" is the trait.
@@ -119,12 +127,7 @@ fn main() {
     // rust has a lot of traits you can use other than Debug;
     // rust has a lot of attributes you can use other than derive;
     //
-    // but there is a way to implement custom traits on your own which is discussed later
-    
-    // also, if you intent to use &str instead of String, this would require addition of 
-    // "lifetime" feature of russt, its not about ownership or borrowing, its about,
-    // how long should a reference live, since it must have a lifetime and be valid,
-    // its discussed in a later chapter.
+    // but there is a way to implement custom traits on your own which is discussed later    
 }
 
 struct Color(i32, i32, i32);

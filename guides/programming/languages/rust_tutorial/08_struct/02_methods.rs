@@ -3,7 +3,7 @@
 //             2. first parameter of a method is always "self" which is the instance the method,
 //                is created for (struct, enum, trait object)
 
-// 2. you cannot implementd methods for structures outside current crate, workaround is implementing
+// 2. you cannot implement methods for structures outside current crate, workaround is implementing
 //    traits for it, if its suitable.
 
 #[derive(Debug)]
@@ -93,7 +93,7 @@ fn main() {
 
     println!(
         "The area of the rectangle is {} square pixels.",
-        rect1.area()
+        rect1.area(),
     );
 
     let rect2 = Rectangle {

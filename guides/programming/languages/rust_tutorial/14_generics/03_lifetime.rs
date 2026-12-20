@@ -5,23 +5,24 @@
 // 2.1 most of the time lifetiimess are implicit and inferred
 // 2.2 we must annotate lifetimes when the lifetimes of the references could be related in a few
 //     different ways
-// 2.3 annotatin the relationship is done through generic lifetime parameter to ensure that
+// 2.3 annotating the relationship is done through generic lifetime parameter to ensure that
 //     the reference we are using will be valid at runtime
 
-// 3. rust has a concept for comipler "lifetime ellision" when compiler can infer the lifetime of
+// 3. rust has a concept for compiler "lifetime ellision" when compiler can infer the lifetime of
 //    references, its not something a programmer should follow but the compiler can address and
 //    infer without needing to explicitly set a lifetime, and when it cant, you must set it explicitly.
 //
 // 3.1 "input lifetime" - lifetime on parameters
 // 3.2 "output lifetime" - lifetime on return value
 //
-// there are 3 rules, 1 is applied on "input lifetimes", 2 and 3 on "output lifetimes", they apply
-// to function signatures and impl blocks
+// there are 3 rules, 1 is applied on "input lifetimes", 2 and 3 on "output lifetimes",
+// these rules apply to function signatures and impl blocks
 //
 // RULES:
 //
-//        1. compiler assigns a lifetime parameter to each parameter that is a refernce, which means
-//           1 parameter -> 'a, 2 parameters -> 'a, 'b where &'a first_param, &'b second_param, .etc
+//        1. compiler assigns a lifetime parameter to each parameter that is a refernce, which means:
+//           one parameter -> 'a,
+//           more parameters(2 in our case) -> 'a, 'b where &'a first_param, &'b second_param, .etc
 //
 //        2. if there is only one "input lifetime" parameter, its lifetime is assigned to all
 //           "output lifetime" parameters
@@ -38,7 +39,7 @@ fn main() {
     } // x here is dropped
     //   but r scope is in main() not inside this block, so it lives but points now to dead x
     //   reference which is an error, so lifetime of "r" is longer than "x"
-    println!("r: {r}");
+    println!("r: {r}"); // error
 
     // 2. another example
     let string1 = String::from("abcd");
@@ -72,7 +73,9 @@ fn main() {
     // 1. lifetime for a struct field which points to a reference
     let novel = String::from("abcd");
     let i = ImportantExcerpt {
-        // this basically means an instance of this struct cannot outlive "novel" data
+        // this basically means an instance of this struct cannot outlive "novel" data,
+        // thought its only this field, you cannot use the variable of this struct instance anymore,
+        // even if you had other fields which borrowed nothing
         part: &novel,
     };
 
@@ -119,7 +122,7 @@ fn single_lifetime_longest<'a>(x: &'a str, y: &str) -> &'a str {
 
 // 1. returning a reference from a function means you must have a lifetime bound to a parameter
 //    lifetime, if its not, it must be referred to a local object created withing the function, but
-//    a reference to a local object means "dangling" reference sine the object is destroyed after
+//    a reference to a local object means "dangling" reference since the object is destroyed after
 //    the function call ends.
 //
 //    lifetimes are always about connecting parameters lifetime to return values.
@@ -140,7 +143,7 @@ impl<'a> ImportantExcerpt<'a> {
         3
     }
 }
-// 3. another example were now the method takes 2 parameters, by 1 rule of ellision, they both have
+// 3. another example where now the method takes 2 parameters, by 1 rule of ellision, they both have
 //    a lifetime assigned, the 2 rules cannot apply, but the 3 can, since we have "&" near self,
 //    the return value of the method is assigned the lifetime of &self, so its actually -> &' str
 impl<'a> ImportantExcerpt<'a> {

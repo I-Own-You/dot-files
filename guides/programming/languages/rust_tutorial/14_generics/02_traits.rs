@@ -25,6 +25,7 @@
 trait Summary {
     fn summarize(&self) -> String;
 }
+// traits are usually named camelcase TraitName
 
 struct NewsArticle {
     headline: String,
@@ -47,7 +48,6 @@ struct Random {
 // 1. this is how you implement a trait
 impl Summary for NewsArticle {
     // basically define the function declaration with the same name, parameters (and its type) and reutn type
-    // with an implementation
     //
     // notice that we have & and self, so its kind of the same as defining a method;
     // you call such functions as methods;
@@ -80,11 +80,11 @@ trait DefaultSummary {
 //     function definition with a default implementation, if you would have another function
 //     declaration beside the default implementation, you would need to define it inside { }
 impl DefaultSummary for NewsArticle {}
-// 3. did you understand why this is commented ? because SocialPost already has implemented the
-//    Summary trait which already has "summary" function which SocialPost implemented earlier above,
-//    and in this case it would have 2 sources of truth, the default one which is implemented inside
-//    the trait itself and the one it implemented separately so compiler cannot compile because it
-//    doenst know what to choose.
+// 3. did you understand why this is commented(line after 3.2 comment)?
+//    because SocialPost already has implemented the Summary trait which already has "summary" function
+//    which SocialPost implemented earlier above, and in this case it would have 2 sources of truth,
+//    the default one which is implemented inside the trait itself and
+//    the one it implemented separately so compiler cannot compile because it doenst know what to choose.
 //
 // 3.1 actually NewsArticle also has the SocialPost problem, but we dont have an object of
 //   NewsArticle type inside main() which calls .summarize() method, if we would, its an error as well
@@ -92,6 +92,7 @@ impl DefaultSummary for NewsArticle {}
 // 3.2 usually you will not implement traits which have same name functions or even default
 //   implementation and same name function, you will usually just override the function inside the
 //   original Summary trait and add { } body with its logic
+//
 // impl DefaultSummary for SocialPost {} // error
 
 // 1. you can override even a default implementation and when you call it, it will invoke your
@@ -102,7 +103,7 @@ impl DefaultSummary for Random {
     }
 }
 
-// 1. you can call functions within the same trait which either if it has defualt implementation or not
+// 1. you can call functions within the same trait which either has defualt implementation or not
 //
 // here, it doesnt have a default implementation, so it will call the implemented function from the
 // type which implements this trait
@@ -111,7 +112,7 @@ trait Summary2 {
 
     fn summarize2(&self) -> String {
         // we call the function within this trait with "self.func_name"
-        // it will call the below implementation of SocialPost which impementes Summary2 trait and
+        // it will call the below implementation of SocialPost which implementes Summary2 trait and
         // implements the "summarize_author" function
         format!("(Read more from {}...)", self.summarize_author())
     }
@@ -150,12 +151,12 @@ fn main() {
 }
 
 // 1. and this is how you can pass a type that implements some trait into a function
-// 2. notice & neat "impl", without it, we "move" the type and datat is dropped
+// 2. notice & near "impl", without it, we "move" the type and data is dropped
 fn notify(item: &impl Summary) {
     println!("Breaking news! {}", item.summarize());
 }
 //
-// 1. an example of "trait bound", basically we can pass any type that implementd "Summary" trait
+// 1. an example of "trait bound", basically we can pass any type that implements "Summary" trait
 fn notify2<T: Summary>(item: &T) {
     println!("Breaking news! {}", item.summarize());
 }

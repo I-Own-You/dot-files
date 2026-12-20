@@ -1,15 +1,14 @@
 // 1. generics - definitons for items like functions, structs, .etc which can be used on
 //               multiple data types
 
-// 1. T type goes inside <> between function name and (
-//
-// 2. this T type is actually the type which will be inferred from parameter,
+// 2. we usually use a capital letter, like T,
+//    T type is actually the type which will be inferred from parameter,
 //    and you need it before the parameter so that compiler knows how many generic types
 //    does this function has.
 //
-// 3. types can be used on parameters as types of parameters and as return types
+// 3. types can be used on parameters and function return type
 //
-// 4. pay attention to the fact that we retunr & for T
+// 4. pay attention to the fact that we return & for T
 fn largest<T>(list: &[T]) -> &T {
     let mut largest = &list[0];
 
@@ -18,8 +17,7 @@ fn largest<T>(list: &[T]) -> &T {
         // operator because not all types can implement ">"
         //
         // we would need to implement std::cmp::PartialOrd trait on types to achieve this or
-        // just restrict what types can our function take, like:
-        //                                                       <T: std::cmp::PartialOrd>
+        // just restrict what types can our function take, like: <T: std::cmp::PartialOrd>,
         // this would mean only types that implement std::cmp::PartialOrd trait can be passed into function
         if item > largest {
             largest = item;
@@ -30,7 +28,6 @@ fn largest<T>(list: &[T]) -> &T {
 }
 
 // 1. here how you define a generic struct
-// 2. the type must be the same for both fields
 struct Point<T> {
     x: T,
     y: T,
@@ -38,15 +35,14 @@ struct Point<T> {
 // 3. we can have generic methods as well
 //
 // 4. generic methods without concrete type are defined for all types, but if you have a concrete
-//    type, like imple<f32> Point<32>, this will work only for f32 types and the generic one will not work
+//    type, like impl<f32> Point<32>, this will work only for f32 types and the generic one will not work
 impl<T> Point<T> {
     fn x(&self) -> &T {
         &self.x
     }
 }
 
-// 1. we can have multiple types defined and use them, this fixes the above problem where
-//    you must have only 1 type for both fields
+// 1. we can have multiple types defined and use them
 struct Point2<X1, Y1> {
     x: X1,
     y: Y1,

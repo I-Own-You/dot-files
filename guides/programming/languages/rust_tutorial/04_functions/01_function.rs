@@ -24,6 +24,7 @@ fn main() {
 fn my_func() {
     println!("hey!");
 }
+// functions are usually named in lowercase snake case
 
 // 1. funcitonss can have parameters(you cant omit the type of a parameter)
 fn func_with_param(nr: i32) {
@@ -47,7 +48,7 @@ fn func_with_params(nr: i32, label: char) {
 //    but you also can return earlier with "return" keyword
 fn five() -> i32 { // return type is mandatory if you return from a function which you assign as:
                    // fn func_name(params) -> type
-    // this line is an expression: no ";" at the end and is as swell a final expression
+    // this line is an expression: no ";" at the end and is also a final expression
     5
 }
 
@@ -57,6 +58,9 @@ fn ret_none() {
 }
 
 // 1. this is how you can take a tuple as a paramter
+// 2. if you would want for example to take only the first and last value from a tuple of 3 vlues,
+//    you would do this: (x, _, z): (i32, i32, i32), the middle one needs a type specified anyway,
+//    but it should be the right one, not whatever you want
 fn take_tuple(my_tuple: (i32, i32, i32)) -> i32 {
     my_tuple.0 + my_tuple.1
 }

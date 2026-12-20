@@ -18,7 +18,7 @@ fn main() {
     let y = MyBox::new(x);
     // 2. we cant use "*" since we need to implement "Deref" on MyBox<T>;
     // *y = 5;
-    // 3. since we defined "Deref" on MyBox, we now can use "*"
+    // 3. since now we defined "Deref" on MyBox, we now can use "*"
     let c = *y;
     //
     // 4. actually, under the hood, rust does *(y.deref()), why with "*" in front ?
@@ -88,6 +88,5 @@ fn hello(text: &str) {
 // 4. rust also provides "DerefMut" trait to override "*" on mutable references
 
 // 5. rust does "deref coercion" in 3 cases:
-//      1. &T to &U when T: Deref<Target=U>
-//      2. &mut T to &mut U when T: DerefMut<Target = U>
-//      3. &mut T to &U when T: Deref<Target = U>
+//      1. (&T / mut &T) to &U when T: Deref<Target=U>
+//      2. &mut T to &mut U when T: DerefMut<Target=U>

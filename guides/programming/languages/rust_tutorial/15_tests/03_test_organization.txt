@@ -4,14 +4,16 @@
 
 3. each file inside "tests/" is a separate "crate"
 
-4. inside each file from "tests/" you dont need a separate module with #[cfd(test)] sinc rust
+4. inside each file from "tests/" you dont need a separate module with #[cfd(test)] since rust
    treats "tests/" specially and run code inside thse files only when you do "cargo test"
 
 5. to run a specific integration test function you do:
-    cargo test integration_test_function_name // specific function from integration test file is run
+    cargo test --test integration_test_function_name // (it looks within all files inside tests/ for this name)
 
 5.1 to run all integration tests functions from a file within "tests/" you do:
-    cargo test --test integration_test_file_name // all test functions will be run from this file
+    cargo test --test integration_test_file_name // only tests/"integration_test_file_name".rs functions will run
+    cargo test --test integration_test_file_name some_name // only tests with "some_name" in its name from
+                                                           // tests/"integration_test_file_name".rs will run
 
 6. if you define a file within "tests/" and inside you define a function without #[test] its still
    considered a test function and will be tested even if we created this file and this function

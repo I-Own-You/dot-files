@@ -13,9 +13,9 @@ fn main() {
     let v3 = vec![1, 2u8, 3]; // Vec<u8> implicit
 
     // 1. you can access vector elements in 2 ways: by index, by .get() method
-    let third = &v2[2]; // third2: &i32 reference to third element inside vector (address in memory)
-    //                             this is useful to borrow if data may be droped
-    let third2 = v2[2]; // third2: i32, just copied into third2
+    let third = &v2[2]; // &i32 reference to third element inside vector (address in memory)
+    //                          this is useful to borrow if data may be droped
+    let third2 = v2[2]; // i32, just copied into third2
     let third2 = v2.get(2); // third2: Option<&i32>, either there is value or not
     match third2 {
         Some(value) => println!("{value}"),
@@ -68,7 +68,8 @@ fn main() {
     // 2. there is a problem with the enum variants and matching, what if you dont know
     //    if you will be exhausting all the variants or dont want to ?
     //
-    //    if the above is true, then you will "object traits" discussed later
+    //    if the above is true, then you will need "object traits" discussed later which lets you
+    //    have inside a vector everytihng that implements a trait 
 }
 
 enum DiffVecType {

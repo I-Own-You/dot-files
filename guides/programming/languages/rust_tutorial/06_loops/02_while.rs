@@ -10,5 +10,6 @@ fn main() {
         number -= 1;
     }
 
-    println!("LIFTOFF!!!");
+    // 1. although you can assign a while loop to a variable like let a = while cond {} you cant
+    //    return any value from it so the type is alwasy (), no point in doing so
 }

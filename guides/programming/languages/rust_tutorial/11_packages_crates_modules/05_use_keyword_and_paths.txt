@@ -1,9 +1,9 @@
 1. use - way of creating a shortcut for data instead of accsessing it through full path
 
-2. use - works only on the same scope, so if you have 2 modules where 1 module uses something 
-         from the 2 module and you make a shortcut like "use crate::first_module::something;"
-         and then you try to use it inside the 2 module, even if everything in 1 module is public,
-         you will not be able to use it since scope is different, because the 2 module
+2. use - works only on the same scope, so if you have 2 modules where one module uses something 
+         from the second module and you make a shortcut like "use crate::first_module::something;"
+         and then you try to use it inside the second module, even if everything in first module is public,
+         you will not be able to use it since scope is different, because the second module
          created its scope with mod second_module { } but "use" is on the same scope as 
          "second_module" and inside "second_module" is another scope
 
@@ -26,7 +26,7 @@
    and now other crates can do "module::another_module::something()" or "use module::another_module"
 
 6. "std" itself is shipped with rust language, this is why its not under [dependencies] inside Cargo.toml
-   but usign something from it outside of "prelude" implicit imports you need to import it with "use"
+   but using something from it outside of "prelude" implicit imports you need to import it with "use"
    or direct usage "std::"
 
 7. if you have a lot of imports from the same path or sub-path, you can use the "nested import" technique:
@@ -39,7 +39,7 @@
    use std::io;
    use std::io::Write;
    // above becomes a single import
-   use std::io::{self, Write};
+   use std::io::{self, Write}; // self here is std::io itself, so you can use it thorugh "io"
    
 8. there is also the "glob" importing where you import everything from some module:
     use std::collectins::*;

@@ -3,10 +3,10 @@
 //    without even returning it back from the function ? yep, a reference to the value.
 
 // 1. reference - pointer where we can access the data on that address, but the data itself,
-//                is owned by some other variable, how it differs from a poniter ?
+//                is owned by some other variable, how it differs from a pointer ?
 //                it should always have a valid address and value through the lifetime of it
 
-// 2. reference are immutable by default (you can uses mut on them)
+// 2. reference are immutable by default (you can use mut on them)
 
 // 3. act of creating a reference "&" is called: borrowing;
 //    you take something which is not yours and when ready, you give it back
@@ -80,9 +80,7 @@ fn dangle() -> &String { // error, we try to return something that will be dropp
 } // s goes out of scope and is dropped, so its memory goes away.
 
 
-
-
-// data race:
-//     1. two or more pointers access the same data at the same time.
-//     2. at least one of the pointers is being used to write to the data.
-//     3. theres no mechanism being used to synchronize access to the data.
+// also, if you intent to use &str instead of String, this would require addition of 
+// "lifetime" feature of russt, its not about ownership or borrowing, its about,
+// how long should a reference live, since it must have a lifetime and be valid,
+// its discussed in a later chapter.

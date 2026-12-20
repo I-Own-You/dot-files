@@ -45,7 +45,7 @@ fn main() {
     let key_name = String::from("Ana-Key");
     let key_value = String::from("Ana");
     // drop(key_name); // will cause error, key_name is gone but used inside map2
-    map2.insert(&key_name, &key_value);
+    map2.insert(&key_name, &key_value); // key_name and key_value are not moved here so you can use them below
 
     // 1. since a hash map can have only 1 unique key, inserting the same key with some value,
     //    will basically erase the previous value and store new one

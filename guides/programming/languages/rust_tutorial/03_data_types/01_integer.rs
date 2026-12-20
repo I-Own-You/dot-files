@@ -46,7 +46,7 @@ fn main() {
     let result = 1 / 5.0; // error
 
     // 1. if you dont provide a type to a variable but you have ssome numeric literals,
-    //    on the left and one of them has a type like 5i16, the variable type will be infered,
+    //    on the right and one of them has a type like 2i16, the variable type will be infered,
     //    to i16, works for all numeric types
     let what_is_the_type = 5 * 2i16;
     

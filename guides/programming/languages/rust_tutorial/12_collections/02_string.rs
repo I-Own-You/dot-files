@@ -3,7 +3,7 @@
 // 2. rust has only 1 core string type: str
 // 2.1 String is actually a collection provided by the std library which can grow/shrink/owned,
 // 2.2 and yes, String is stored on the heap
-// 2.3 and String is also utf8 encoded as &str is
+// 2.3 and String is also utf8 encoded
 
 // 3. when you refer to string, you either refer to &str or String
 
@@ -16,7 +16,7 @@ fn main() {
     let mut s = String::new(); // its empty for now
 
     // 2. if you have initial data, you can use .to_string() method on any type that
-    //    implements Display trait because all string literals implement them
+    //    implements Display trait and string literals implement them
     let data = "abcd";
     let str1 = data.to_string();
     let str2 = "abcd".to_string(); // also works
@@ -37,6 +37,15 @@ fn main() {
     let hello = String::from("Olá");
     let hello = String::from("Здравствуйте");
     let hello = String::from("Hola");
+
+    // tip: .to_string and ::from on string literals perform the same in terms of speed, to_string
+    //      is used on types that implement Display trait, ::from only on &str
+    //
+    //      the usual way is like this:
+    //          1. you have a String and want a deep copy?                                .clone()
+    //          2. you have a &str and need an owned String?                              String::from / .to_string()
+    //          3. you have another type that implements Display and want it as text?     .to_string() / format!("{data}")
+    //          4. you have a String and want &str ?                                      &var / &var[..] / .as_str()
 
     // 1. you can push into String with push_str or push
     let mut str5 = String::from("ab");
@@ -63,8 +72,16 @@ fn main() {
     //
     //     so its kind of not that easy to spot behaviour when using "+" for string
     //
-    //     tip: "+" operator is more efficient than copying a string.
-    let s1 = String::from("Hello, ");
+    //     tip: "+" operator is more efficient than copying a string, why ? because 
+    //          s1 + &s2 means bytes from s2 are copied into bytes(at the memory address)
+    //          from the s1(even though s1 is moved) so you dont need to copy s1 and s2,
+    //          only s2 is copied into s1(mem addr is the same) and now s3 holds the memory
+    //          s1 used to hold(but now is moved).
+    //          s3 = s1.clone() + &s2 would be less performant since you copy s1 entirely
+    //          (this is the casae where you want s1 preserved so you pay the price for performance)
+    //     tip: "+=" internally uses push_str which basically borrows as mutable reference
+    //          so no "move" is performed
+    let mut s1 = String::from("Hello, ");
     let s2 = String::from("world!");
     let s3 = s1 + "-" + &s2; // note s1 has been moved here and can no longer be used, 
     //                          result: Hello, -world!
@@ -86,7 +103,8 @@ fn main() {
     //
     // 2. but rust allows you to look at string from its language perspective in 3 ways:
     //    for example indian word: नमस्ते”
-    //    1. bytes: [224, 164, 168, 224, 164, 174, 224, 164, 184, 224, 165, 141, 224, 164, 164, 224, 165, 135]
+    //    1. bytes: [224, 164, 168, 224, 164, 174, 224, 164, 184,
+    //               224, 165, 141, 224, 164, 164, 224, 165, 135]
     //    2. scalar value(char): ['न', 'म', 'स', '्', 'त', 'े'] 4 and 6 are diacritics, not even
     //                                                        symbols we would need to think of
     //    3. grapheme clusters(letters basically): ["न", "म", "स्", "ते"]
@@ -108,10 +126,10 @@ fn main() {
         println!("{b}"); // will print bytes one by one
     }
     for chr in "Здравствуйте - kek".chars() {
-        println!("{chr}"); // will print as chars, so a valid utf8 symbol range
+        println!("{chr}"); // will print as chars, so a valid utf8 symbol range (graphene cluster)
     }
     // 
-    // what about getting letters ? we know chars have diacritics, they are not useful right ?
+    // what about getting scalar values ? we know chars have diacritics, they are not useful right ?
     // implementing a functionality for letters is hard, so you sould look into crates.io for it
     
 }

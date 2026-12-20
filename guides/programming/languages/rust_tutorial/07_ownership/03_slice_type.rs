@@ -13,7 +13,7 @@ fn main() {
     // 1. to fix above issue, Rust provides slices
     // 2. internally, slice data stores:
     //    1. starting position (which is the start index inside [])
-    //    2. length of the slice (which is the end index - start index inside [])
+    //    2. length of the slice (which is the end index)
     //
     //    there is obviously a pointer that points to the underlying string under the hood,
     //    which points at the base memory address of the string + start index, like s + 0 or s + 6,
@@ -25,7 +25,7 @@ fn main() {
     let world = &s[6..11]; // 6 start (inclusive), 11 end
     // 3. you can drop the start index and it will default to 0
     let start_default = &s[..5];
-    // 4. you cant drop the end index as well and it will default to string.len()
+    // 4. you can drop the end index as well and it will default to string.len()
     let end_default = &s[0..];
     // 5. you can even drop both start/end indexes to take a slice of whole string
     let whole_string = &s[..];
@@ -42,7 +42,7 @@ fn main() {
     s.clear(); // error, but only because you use the slice above in a function below
     println!("{word}"); // but if you comment this, or never use the immutable slice referencing 
                         // then s.clear() above wont produce error
-    // 2. so the impoetant thing here is:
+    // 2. so the important thing here is:
     //     1. rust disallows mutable reference(s.clear) and the immutable reference (in our case slice)
     //        from existing at the same time, its illogical to remove something which is tracked by
     //        other something which cannot be even changed (even if it can be changed, it wont work)
@@ -65,7 +65,7 @@ fn main() {
     // string literal usage
     let my_string_literal = "hello world";
     let word = first_word_slice_literal(&my_string_literal[0..6]); // & is needed for new slice
-    let word = first_word_slice_literal(&my_string_literal[..]);
+    let word = first_word_slice_literal(&my_string_literal); // works with & since its already a slice
     let word = first_word_slice_literal(my_string_literal); // works without & since its already a slice
     let word = first_word_slice_literal(&my_string_literal[..]); // same as above in case of a
                                                                  // literal itself

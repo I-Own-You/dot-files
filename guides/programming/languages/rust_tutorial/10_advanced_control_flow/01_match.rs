@@ -1,4 +1,4 @@
-// 1. match - allows you to compare a value against a series of patters and execute code based,
+// 1. match - allows you to compare a value against a series of patterns and execute code based,
 //            on a matched pattern
 
 // 2. patterns - can be literal values, variable names, wildcards, and many other things (discussed later)
@@ -6,7 +6,7 @@
 // match power is that compiler(at compile time) confirms that all pattersn can be handled
 
 // the way it works is it takes the value and matches agains every pattern until it finds the
-// right pattern and passes the value into that code block where you can use
+// right pattern and passes the value into that code block where you can use it
 
 enum Coin {
     Penny,
@@ -28,7 +28,7 @@ fn main() {
 fn value_in_cents(coin: Coin) -> u8 {
     // how match works here:
     // 1. match takes as a value an expression, in our case its coin which is of type Coin,
-    //    Coint itself is an enum which has 4 variants, these variants are the patterns we need,
+    //    Coin itself is an enum which has 4 variants, these variants are the patterns we need,
     //    to match against (their values and type)
     // 2. next, we have the match arms(branches) we test against
     // 3. then we have the pattern we test against on the left (the value of the pattern)

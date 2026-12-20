@@ -9,4 +9,6 @@ fn mai() {
     //    so constants are usually the hardcoded values which never change and usually put,
     //    inside a place where only constatn relies and where you can make changes
     const THREE_HOURS_IN_SECONDS: u32 = 60 * 60 * 3;
+    
+    // constants are usually named in upper case snake case and capital
 }

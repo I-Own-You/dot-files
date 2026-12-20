@@ -1,4 +1,4 @@
-// 1. iterator patterns allows you to perform some task on a sequence of items in turn
+// 1. iterator patterns allows you to perform some task on a sequence of items
 
 // 2. iterator is responsible for the logic of iterating over each item and determining when the
 //    sequence has finished.
@@ -22,14 +22,14 @@ fn main() {
 
     // 1. all iterators implement a trait "Iterator" from std, it looks like this
     //              trait Iterator {
-    //                  type Item; // dont look here yet
+    //                  type Item; // dont look here yet(discussed later)
     //                  fn next(&mut self) -> Option<Self::Item>;
     //                  ...other code
     //              }
     // 2. this trait requires on all types to define only one method, "next" which must return one
     //    item at a time, wrapped inside Some(value) and if no more values, then None
 
-    // 1. we can even call .next() on our iterators, but it must mutable sine calling .next()
+    // 1. we can even call .next() on our iterators, but it must be mutable sine calling .next()
     //    changes the internal structure which keeps track of where in the sequence the data is.
     let v1 = vec![1, 2, 3];
     // .iter() actaully returns an immutable references to values of data
@@ -37,7 +37,7 @@ fn main() {
     // .into_iter() would take ownership of data and return owned values
     let mut v1_iter = v1.iter();
     v1_iter.next();
-    // the for loop behind the scenes takes the ownership and makes it mutable implicitly
+    // the for loop behind the scenes takes the ownership of the iterator and makes it mutable implicitly
 
     // 1. Iterator trait provides a lot of methods where a lot of them call "next()" which means
     //    they are "consuming adapters" which means they use the iterator up and exhaust it
@@ -55,7 +55,7 @@ fn main() {
     //
     //  the type of the variable in our case is Vec<_> so we omit the vector type, why ? because the
     //  .collect() method doesnt care about the result type, it cares about the type and data of the
-    //  iterator it was invoked on, in our case it goes from the original type "v1" which alreay
+    //  iterator it was invoked on, in our case it goes from the original type "v1" which already
     //  has a type, so .iter() and .map() already work on a known type so .collect() knows the type too
     //
     //  this way, you can chain a lot of iterators that return another iterator and so on, but
@@ -75,3 +75,5 @@ fn main() {
 // ierators in rust are 0-cost-abstractions under the hood, so choose whatever you like more, but
 // if you notice it takes too much time, still test a for loop version or anything else and adjust
 // as needed.
+//
+// under the hood, for loops are compiled using Iterator trait anyway

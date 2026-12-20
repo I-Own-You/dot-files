@@ -7,9 +7,9 @@
 
 // 3. closures can capture value within its scope (where they are defined) which functions cant do
 
-// 4. closures most of the time dont require you to annotate types of parameters or the return type;
+// 4. closures most of the time allow you to skip type of parameters/return;
 //    this works because most of the time closures are stored inside variablese and tossed around;
-//    because closures are usually small and inside a context, types are inferred most of the time;
+//    because closures are usually small and inside a context, types are usually inferred
 
 use std::{thread, time::Duration};
 
@@ -38,7 +38,7 @@ impl Inventory {
         // have a value, but if it has, closure will never be executed.
         //
         // another benefit of the closure is that it knows about "self" the type itself it workss on
-        // right now, it actaully "captures an immutable reference to current self Inventor instance",
+        // right now, it actaully "captures an immutable reference to current self Inventory instance",
         // and passes it to the closure.
         user_preference.unwrap_or_else(|| self.most_stocked())
     }
@@ -101,8 +101,8 @@ fn main() {
     // let n = example_closure(5); // error, we try Fn(i32) -> i32, but its already Fn(String) -> String
 
     // 1. closures can capture values from their environment in 3 ways:
-    //     1. borrowing immutability
-    //     2. borrowing mutability
+    //     1. borrowing immutable reference
+    //     2. borrowing mutable reference
     //     3. taking ownership
     //
     //     closure itself decides which one to take based on what it does with the value in the body
@@ -142,24 +142,26 @@ fn main() {
         .join()
         .unwrap();
 
-    // 1. closures automatically implemented any of these 3 traits depending on how closure body
-    //    handles the value: ( FnOnce(), FnMut(), Fn() )
+    // 1. closures automatically implement any of these 3 traits depending on how closure body
+    //    handles the value: ( Fn(), FnMut(), FnOnce() )
     //
     // RULES:
     //
-    //      1. "FnOnce()" applies to closures that can be called once, all closures implement it since
-    //         all closures can be called at least once. If a closure moves a value, it implements
-    //         only FnOnce trait, since its called only once.
+    //      1. "Fn()" applies to closures that dont "move", dont "mutate" captured values and also
+    //         closures that capture nothing from their environment. These closures usually can be
+    //         called multiple times without "mutating" their environment which is benefit for conccurency
     //
     //      2. "FnMut()" applies to closures that dont move captured values within their body but
-    //         could mutate the captures values. These closures can be called more than once.
+    //         could mutate the captured values. These closures can be called more than once.
     //
     //         IMPORTANT: "captured values" are anything inside | | and closure body, and some data
     //                    could be from environment but not inside | |, and its "captured as well".
     //
-    //      3. "Fn()" applies to closures that dont "move", dont "mutate" captured values and also
-    //         closures that capture nothing from their environment. These closures usually can be
-    //         called multiple times without "mutating" their environment which is benefit for conccurency
+    //      3. "FnOnce()" applies to closures that can be called once, all closures implement it since
+    //         all closures can be called at least once.
+    //         If a closure moves a value, it implements only FnOnce trait, since its called only once.
+    //
+    //
     //
 
     // tip: compiler automatically assigns "Fn()" traits to simple functions if its possible, which

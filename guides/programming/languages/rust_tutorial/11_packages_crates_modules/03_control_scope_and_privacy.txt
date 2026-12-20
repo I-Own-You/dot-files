@@ -6,12 +6,13 @@
        1. if you had mod my_module { }, it will look inside { } for the code
        2. in the file src/my_module.rs
        3. src/my_module/mod.rs
+2.1 modules are usually named in lowercase snake case: mod mod_name {}
 
 3. in any file that is not the "crate root" you can declare submodules
 3.1 inside "src/my_module.rs"(if you choose your module to be "src/my_module.rs" instead of 
     inline { } or "src/my_module/mod.rs") you declare "mod other_module;"
 3.2 the compiler will look for code in "other_module" in either directory named after the parent module,
-    so it means if "mod other_module;" submodule is deined inside "src/my_module.rs" or "src/my_module/mod.rs"
+    so it means if "mod other_module;" submodule is defined inside "src/my_module.rs" or "src/my_module/mod.rs"
     or "mod my_module {}" then code for "mod other_module;" submodule will be found either in these 3 places:
     1. "mod other_module {}"
     2. "src/my_module/other_module.rs"
@@ -47,8 +48,10 @@ summary:
                so you put your modules inside "src/bin/module_name.rs" and then "src/bin/module_name/"
                folder where different "*.rs" with logic relies, usually you will name your module folder,
                after the binary crate, "src/bin/server.rs" then its modules will be inside "src/bin/server/"
-               where "src/bin/server/*.rs" or just a single file server_module.rs where logic
-               relies.
+               where "src/bin/server/*.rs" or just a single file server_module.rs where logic relies but
+               this requires you to specify the path with #[path = "server/mod_name"] above the mod mod_name,
+               or even better, src/bin/server/main.rs, and inside src/bin/server/*.rs differnt modules and this
+               is actually a default and standard way of doing it
                
             2. if you need common modules for different crates, then you need "src/lib.rs" where you define
                which modules are available inside "src/" like "src/network.rs" or "src/network/" where inside
@@ -58,7 +61,7 @@ summary:
                you need this because "project_name::" is actaully refereing to the library "lib.rs",
                it cannot use "main.rs", its "binary crate"
 
-            3. if you need both common module and modules related to only your crate, you do both 1 and 2 step
+            3. if you need both common and modules related to only your crate, you do both 1 and 2 step
 
          
          3. "mod" already creats a module, so you need in your crate to just type "mod module_name;" and 
