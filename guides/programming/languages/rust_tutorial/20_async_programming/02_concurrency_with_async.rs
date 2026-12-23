@@ -174,3 +174,6 @@ fn main() {
     // the brilliant part about the code above is that we didnt created any OS thread for this as we
     // would create with thread::spawn
 }
+
+// there is a thing called STREAM, its basically futures one after the other, as an exmple our 
+// while loop which receives data thorugh receiver.recv()

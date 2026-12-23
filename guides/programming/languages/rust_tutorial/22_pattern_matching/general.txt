@@ -1,0 +1,21 @@
+1. pattern - describes the shape of data, rust compares a value against it,
+             if it matches, you can use the parts of the value
+
+2. a pattern is built from:
+     1. literals                  1, 'a', "hi"
+     2. destructuring             arrays, enums, structs, tuples
+     3. variables                 x
+     4. wildcard                  _
+     5. rest                      ..
+
+3. 2 kinds of patterns:
+     1. irrefutable - matches any possible value:   x, (a, b)
+     2. refutable   - can fail to match:            Some(x), 5
+
+4. where                             accepts
+     match branch                       refutable, the last one usually catches the rest
+     let                                irrefutable only
+     function/closure parameters        irrefutable only
+     for                                irrefutable only
+     if let / while let                 both (warning if irrefutable)
+     let ... else                       both (warning if irrefutable)

@@ -1,0 +1,8 @@
+advanced features - rarely needed, good to recognize them
+
+miri(rust interpreter) - finds undefined behaviour in unsafe code while the program runs (nightly only)
+                         rustup +nightly component add miri
+                         cargo +nightly miri run      (or: miri test)
+                         it checks only the code that actually runs: no error != no bug
+
+more: The Rustonomicon (unsafe), The Little Book of Rust Macros (macros)

@@ -201,7 +201,7 @@ fn returns_summarizable() -> impl Summary {
     }
 }
 
-// 1. there is also a technique called "blanket implementation" which basically means we can define
+// 1. there is also a technique called "blanket implementation"(supertrait) which basically means we can define
 //    functionality for a type which satisfies another trait
 // 
 // 1.1 for example, the .to_string() method, it works on numbers as well, not only on &str, why ?
@@ -213,3 +213,21 @@ fn returns_summarizable() -> impl Summary {
 //
 //     this is how internally it looks, basically any type which implements "Display" trait will
 //     implement "ToString" trait and have its functionality.
+//
+//     the sytnax actually looks different, in future chapters it will be discussed, in the meantime:
+//
+//                      trait OutlinePrint: fmt::Display {
+//                          fn outline_print(&self) {
+//                              let out = self.to_string(); // available thanks to Display
+//                              let line = "*".repeat(out.len() + 4);
+//                              println!("{line}\n* {out} *\n{line}");
+//                          }
+//                      }
+//
+//                      impl fmt::Display for Point {
+//                          fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+//                              write!(f, "({}, {})", self.x, self.y)
+//                          }
+//                      }
+//
+//                      impl OutlinePrint for Point {}

@@ -1,0 +1,23 @@
+1. attributes: #[x] applies to the next item, #![x] to the whole crate/module
+
+     #[allow(dead_code)]            silence the unused code warning
+     #![crate_name = "rary"]        for plain rustc, cargo uses Cargo.toml
+     #![crate_type = "lib"]
+
+2. conditional compilation
+     #[cfg(target_os = "linux")]    the item exists only on linux
+     cfg!(target_os = "linux")      a bool inside code, both branches must compile
+     #[cfg(any(a, b))] all(..) not(..)
+
+   custom condition: rustc --cfg some_condition main.rs
+   or a feature in Cargo.toml:   [features] fast = []
+     #[cfg(feature = "fast")]       cargo run --features fast
+
+3. build.rs (next to Cargo.toml) runs BEFORE the crate is compiled,
+   used to compile C code or generate files
+     fn main() {
+         println!("cargo::rerun-if-changed=build.rs");
+     }
+
+4. conventions: src/main.rs, src/lib.rs, src/bin/*.rs (extra binaries),
+   tests/, examples/, benches/

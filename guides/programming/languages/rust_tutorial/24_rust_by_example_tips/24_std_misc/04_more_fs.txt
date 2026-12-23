@@ -1,0 +1,10 @@
+1. use std::io::prelude::*;   imports the common IO traits (Read, Write, BufRead) at once
+
+2. PathBuf can be changed in place:
+     path.push("dir");   path.set_file_name("b.txt");   path.pop();
+
+3. symlinks depend on the OS:
+     std::os::unix::fs::symlink(from, to)
+     std::os::windows::fs::symlink_file(from, to)
+
+4. a type that owns a file can delete it in Drop, so cleanup cant be forgotten

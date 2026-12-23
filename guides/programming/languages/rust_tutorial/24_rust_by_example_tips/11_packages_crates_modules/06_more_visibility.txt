@@ -1,0 +1,16 @@
+1. finer visibility than "pub":
+     pub(crate)          visible in the whole current crate
+     pub(super)          visible in the parent module
+     pub(self)           same as private
+     pub(in crate::a)    visible only inside crate::a
+
+2. struct fields are private even if the struct is pub,
+   so outside code cant build it with { }, give it a pub fn new()
+
+3. raw identifiers - use a keyword as a name, useful with old editions or C:
+     fn r#try() {} // name of the function is try, "try" is reserved in rust, so its an escape
+     r#try();      // you invoke it like this
+
+4. using a library without cargo:
+     rustc --crate-type=lib rary.rs
+     rustc main.rs --extern rary=library.rlib

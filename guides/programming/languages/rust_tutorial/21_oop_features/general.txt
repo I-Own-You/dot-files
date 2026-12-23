@@ -1,0 +1,20 @@
+1. OOP - a way to model a program with objects, there is no single definition of it
+
+2. 3 things usually expected from an OOP language:
+     1. objects (data + methods)     - rust has it: struct/enum + impl
+     2. encapsulation (hide details) - rust has it: everything is private unless "pub"
+     3. inheritance                  - rust doesnt have it
+
+3. people want inheritance for 2 reasons:
+
+3.1 to reuse code - in rust use default trait methods
+
+3.2 polymorphism (different types used in the same place) - in rust use:
+     1. generics + trait bounds - one concrete type at a time, static dispatch
+     2. trait objects (dyn)     - many concrete types mixed, dynamic dispatch
+
+4. what to choose:
+     1. set of types is fixed and known          -> enum
+     2. others must be able to add their types   -> Box<dyn Trait>
+     3. one type per collection, any such type   -> generics
+     4. wrong state changes must not compile     -> a separate type for each state
