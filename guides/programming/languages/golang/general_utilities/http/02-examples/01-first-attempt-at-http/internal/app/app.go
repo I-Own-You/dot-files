@@ -54,7 +54,7 @@ func (app *App) Run() error {
 
 	select {
 	case err := <-errCh:
-		return fmt.Errorf("some error: %w", err)
+		return fmt.Errorf("listen: %w", err)
 	case <-ctx.Done():
 		stop()
 	}
@@ -66,7 +66,7 @@ func (app *App) Run() error {
 		if errors.Is(err, context.DeadlineExceeded) {
 			_ = server.Close()
 		}
-		fmt.Errorf("shutdown %w", err)
+		return fmt.Errorf("shutdown: %w", err)
 	}
 
 	log.Println("server closed successfully")
@@ -79,6 +79,11 @@ func (app *App) cfgSrv() *http.Server {
 
 	server := &http.Server{
 		Addr: cfg.HTTPAddr,
+		// without timeouts slow clients can hold connections forever
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      15 * time.Second,
+		IdleTimeout:       60 * time.Second,
 		Handler: middleware.Chain(app.mux,
 			middleware.Recovery,
 			middleware.RequestID,

@@ -25,7 +25,7 @@ func ConnectionDeadline() {
 
 		defer func() {
 			conn.Close()
-			close(sync) // read from sync shouldn't block due to early return
+			close(sync) // read from sync shouldnt block due to early return
 		}()
 
 		// 1. conn.SetDeadline() is a way to limit read/write on a connection
@@ -40,7 +40,7 @@ func ConnectionDeadline() {
 		buf := make([]byte, 1)
 		_, err = conn.Read(buf)
 
-		if errTimeout, ok := errors.AsType[net.Error](err); !ok && !errTimeout.Timeout() {
+		if errTimeout, ok := errors.AsType[net.Error](err); !ok || !errTimeout.Timeout() {
 			log.Fatalf("expected timeout error; actual: %v", err)
 		}
 
@@ -79,7 +79,7 @@ func ConnectionDeadline() {
 
 	buf := make([]byte, 1)
 	_, err = conn.Read(buf)
-	if errors.Is(err, io.EOF) {
+	if !errors.Is(err, io.EOF) { // we expect EOF: the server closed
 		log.Fatalf("expected server termination; actual: %v", err)
 	}
 }

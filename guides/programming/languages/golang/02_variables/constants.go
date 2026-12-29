@@ -12,11 +12,11 @@ import (
 const s string = "constant"
 const number = 0
 
-func constants() {
+func Constants() {
 	fmt.Println(s)
 
 	const (
-		e  = iota // 0, iota is reset to 0 if it encounters a constant declaration and increasez by 1
+		e  = iota // 0, iota starts at 0 in every const block and grows by 1 on each line
 		e1        // 1
 		e2        // 2
 	)
@@ -26,11 +26,11 @@ func constants() {
 	const n = 500000000
 
 	// constant expressions perform arithmetic with arbitrary precision
-	// (the limit is the memory of digits after the dot(.)  ).
+	// (the compiler must support at least 256 bits for untyped integer constants).
 	const d = 3e20 / n
 	fmt.Println(d)
 
-	// a constant has no type until it’s given one, such as by an explicit conversion.
+	// an untyped constant has no fixed type until it’s given one, such as by an explicit conversion.
 	// this is why they have *untyped { type }* like untyped float,
 	// but float isnt a valid type, float32 or float64 is, applied to all supported types for constants
 	fmt.Println(int64(d))

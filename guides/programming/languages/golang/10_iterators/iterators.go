@@ -7,12 +7,12 @@ import (
 
 // iterators are a way to push/pull values out of a container of any user defined type
 
-// func(yield func() bool)     // this is the first yield function variant
-// func(yield func(V) bool)    // this is the second yield function variant
-// func(yield func(K, V) bool) // this is the third yield function variant
+// func(yield func() bool)     // no values:  for range it
+// func(yield func(V) bool)    // one value:  for v := range it
+// func(yield func(K, V) bool) // two values: for k, v := range it
 
 // type Seq[V any] func(yield func(V) bool)        // newly added type
-// type Seq2[K, V any] func(yield func(K, V) bool) // newly added type for map types
+// type Seq2[K, V any] func(yield func(K, V) bool) // for pairs (key/value, index/value)
 
 type Set[E comparable] struct {
 	m map[E]struct{}
@@ -24,9 +24,9 @@ func New[E comparable]() *Set[E] {
 
 // All() method here returns an iterator, iter.Seq type
 func (s *Set[E]) All() iter.Seq[E] {
-	// 1. the yield function is used to test if it should keep giving the value or return
-	// 2. return false/nothing - stops giving values
-	// 3. return true - continues giving values
+	// 1. the iterator calls yield once for every value
+	// 2. yield returns false when consumer stopped (break/return), the iterator MUST return
+	// 3. yield returns true when consumer wants more
 	return func(yield func(E) bool) {
 		for key := range s.m {
 			if !yield(key) {
@@ -41,9 +41,8 @@ func PrintAllElements[E comparable](s *Set[E]) {
 	//    which needs a function to be passed, this works because "range" from for loop
 	//	  generates it for you.
 	// 2. internally "range" looks at the right expression and if it
-	//	  finds a function signature like "func(some_name func(place_holder)) bool" then it knows
+	//	  finds a function signature like "func(yield func(V) bool)" then it knows
 	//	  to interpret it as iterator and even provide a function in case you didnt give one
-	//	  as in this example you didnt
 	for v := range s.All() {
 		fmt.Println(v)
 	}
@@ -57,7 +56,7 @@ func PrintAllElements[E comparable](s *Set[E]) {
 func main() {
 
 	a := New[int]()
-	
+
 	a.m[0] = struct{}{}
 	a.m[1] = struct{}{}
 	a.m[2] = struct{}{}
@@ -66,7 +65,7 @@ func main() {
 	// a.All()( /* here would be the function that would have the logic which would return true/false */ )
 	// PrintAllElements(a)
 
-	// simple exmple of an iterator
+	// simple example of an iterator
 	myIter := func(yield func(v int) bool) {
 		for v := range 10 {
 			if !yield(v) {
@@ -100,9 +99,9 @@ func filterOdd(v int) bool {
 // iter.Pull here returns 2 functions, next and stop (however you call them).
 //
 // first function is responsible for returning the value and a boolean meaning there are or are not any more values.
-// second funciton is responsile for stopping the future pulling of values when you dont need them anymore.
+// second function is responsible for stopping the future pulling of values when you dont need them anymore.
 func EqSeq[E comparable](s1, s2 iter.Seq[E]) bool {
-	// next1 will return value/signal if there are valueus left
+	// next1 will return value/signal if there are values left
 	// stop1 will cancel the future pulling of values even if there are values to retrieve
 	next1, stop1 := iter.Pull(s1)
 	defer stop1() // will explain the defer keyword later
@@ -119,3 +118,6 @@ func EqSeq[E comparable](s1, s2 iter.Seq[E]) bool {
 		}
 	}
 }
+
+// the standard library works with iterators too: maps.Keys, maps.Values, slices.Values,
+// slices.Collect, slices.Sorted(maps.Keys(m)) (sorted keys of a map), strings.SplitSeq

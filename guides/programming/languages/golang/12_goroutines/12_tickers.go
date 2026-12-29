@@ -17,7 +17,7 @@ func tickers() {
 		for {
 			// we use select to await the values at intervals
 			select {
-			// once done, it exits the thread
+			// once done, it exits the gorotuine
 			case <-done:
 				return
 			// t is a timestamp in this case from ticker.C channel that is filled from time.NewTicker above

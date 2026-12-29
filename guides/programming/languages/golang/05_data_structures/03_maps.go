@@ -9,9 +9,16 @@ func MapsDataStructure() {
 	// you can use make to create a map, map([key-type]value-type)
 	// keys of maps can be only of comparable type
 	m := make(map[string]int)
+	// comparable type: (booleans, numbers, strings, pointers, channels,
+	//					 arrays of comparable types(NOT SLICES), structs whose fields are all comparable types)
+	//
+	// this is also possible, though redundant:
+	// 											var nilMap map[int]int = map[int]int{1: 1}
+	// 											nilMap := map[int]int{1: 1}
 
-	// you can also have a declaration only, its nil by default (the zeroed value of map is nil),
-	// it means you cant work with it until intialized either with map literal or make.
+	// you can also have a declaration only, its nil by default
+	// you can read, len, range and delete on a nil map, but WRITING to it panics,
+	// so initialize with a literal or make before writing.
 	var nilMap map[int]int
 	fmt.Println("nil_map", nilMap, "nil?:", nilMap == nil)
 
@@ -37,7 +44,7 @@ func MapsDataStructure() {
 	_, isKeyPresent := m["k2"]
 	fmt.Println("prs:", isKeyPresent)
 
-	// len(map) returns the key/value pairs
+	// len(map) returns the number of key/value pairs
 	fmt.Println("len:", len(m))
 
 	// delete removes a key/value pair
@@ -58,7 +65,7 @@ func MapsDataStructure() {
 		fmt.Println("n == n2")
 	}
 
-	// you can implement a set by making keys as values and values as bools
+	// you can implement a set by using the keys as the elements and bools (or struct{}) as values
 	attended := map[string]bool{
 		"Ann": true,
 		"Joe": true,
@@ -74,5 +81,7 @@ func MapsDataStructure() {
 
 // 2. structs as values inside map dont have to pass the struct name, only map[string]sruct{}{"my-key": { }}
 
-// 3. if you have struct type as value, you cant take memory address of it, you need to put it somewhere,
-//    like a variable or something, do what you need, and then reassign it to the key of the map
+// 3. a map element is not addressable: m[k].field = 1 does not compile. copy it into a variable,
+//    change it, assign it back (or store pointers: map[string]*T).
+
+// 4. maps are NOT safe for concurrent writes, the program crashes. guard with a sync.Mutex or whatever

@@ -2,53 +2,43 @@ package main
 
 import "fmt"
 
-// struct - typed collection fo fields, its useful for grouping data to form a record
+// struct - typed collection of fields, its useful for grouping data to form a record
 
 type person struct {
-	// in memory, the struct is just a contiguous block of memory which has its length for every field like:
-	// name will take 8 bytes (since my pc is 64 bit)
-	// age will take 8 bytes (since my pc is 64 bit)
-	// overall size of struct is 16 bytes, but because of alignment of memory it could take more.
+	// in memory, a struct is a contiguous block holding its fields in the declared order.
+	// on 64 bit: name (string header: pointer + length) = 16 bytes, age = 8 bytes, total 24.
 	name string // field
 	age  int    // field
 	//
-	// alignment - basically means filling the memory in blocks, for example you have
+	// alignment - each field starts at an address that is a multiple of its alignment,
+	// the gaps are filled with padding, and Go does NOT reorder fields for you:
 	//
-	// doesItPass bool
-	// truckRoad int32
-	// overallRoad float64
+	//   doesItPass  bool     1 byte + 7 padding
+	//   overallRoad float64  8 bytes
+	//   truckRoad   int32    4 bytes + 4 padding   total => 24 bytes
 	//
-	// here, doesItPass needs 1 byte, but truckRoad needs 4 bytes, but overallRoad even 8 bytes,
-	// it means, doesItPass will span over 8 bytes where 1 byte is his and the rest 7 is just filled, so that,
-	// overallRoad could fit within this contiguous memory, and now the struct looks like this:
+	// ordering from largest to smallest:
 	//
-	// doesItPass bool [1 byte]
-	// [7 bytes padded]
-	// truckRoad int32
-	// [4 bytes padded]
-	// overallRoad float64 [8 byte]
-	// now, our struct has 32 bytes, it only matters when performance is really hurt, otherwise not.
+	//   overallRoad float64  8 bytes
+	//   truckRoad   int32    4 bytes
+	//   doesItPass  bool     1 byte + 3 padding    total => 16 bytes
 	//
-	// to fix this, you need to specify the fields from largest to smalles, like this:
-	// overallRoad float64 [8 byte]
-	// truckRoad int32 [4 bytes]
-	// doesItPass bool [1 byte]
-	// [3 bytes padded] // still needed becaus doesItPass has 1 byte, but it needs to align to truckRoad
-	// but compiler can also do something else and need more or less so its kind of a hard topic.
+	// check with unsafe.Sizeof. only matters when you have huge amounts of these.
 }
 
 // constructs a new person with name, age fields
 // its also called *constructor function*
+// constructor usually has new/New name, not newStructName
 func newPerson(name string) *person {
 
 	p := person{name: name}
 	p.age = 42
 	return &p // its ok to return pointers to local variables in go because the garbage collector will track it,
-	//           without deallocation the memmory until the data is no longer referenced
+	//           without deallocation the memory until the data is no longer referenced
 }
 
 func StructDataStructure() {
-	// empty struct, variables point to the empty struct{}
+	// zero value of a struct: every field is zeroed (3 ways to write the same thing)
 	var myV person
 	fmt.Printf("myVVV: %v\n", myV)
 
@@ -58,14 +48,14 @@ func StructDataStructure() {
 	myVVV := person{}
 	fmt.Printf("myVVV: %v\n", myVVV)
 
-	// still 0, its a special case handled by compiler
-	// any other use, like value of key in map, chanel value, .etc will be 0 consumed memory
+	// struct{} takes 0 bytes, even 5 of them. thats why map[K]struct{} and chan struct{}
+	// are used for sets and signals
 	myVVVV := [5]struct{}{}
 	fmt.Printf("myVVVV: %v\n", myVVVV)
 
-	// creation of a struct, its an anonymous struct, becasue its not assigned to a variable
+	// a struct literal used directly, without storing it in a variable
 	fmt.Println(person{"Bob", 20})
-	// this would be invalid, you must define from original struct sequence order
+	// without field names you must follow the declared order, so this is invalid
 	// fmt.Println(person{20, "Bob"})
 
 	// you can also explicitly name the fields in any order, so not following the original struct sequence order
@@ -74,7 +64,7 @@ func StructDataStructure() {
 	// omitted fields will be zeroed within its type, age is int, so age = 0
 	fmt.Println(person{name: "Fred"})
 
-	// this way you can yield a pointer(address memmory) to the struct
+	// this way you can yield a pointer(address memory) to the struct
 	fmt.Println(&person{name: "Ann", age: 40})
 
 	// creation of a person through a constructor function which takes a name argument
@@ -91,7 +81,7 @@ func StructDataStructure() {
 	var _ *person = &s  // same as above but more explicit
 	fmt.Println(sp.age) // no need for (*sp).age, but you can use it if you want
 
-	// structs are mutable when referenced by memory, the s also changes because the sp hold a pointer to s
+	// when referenced through memory, the s also changes because the sp hold a pointer to s
 	// if it would be sp := s, sp would hove a copy of struct s, so different memory would mean they cant,
 	// change each other, but if struct has a pointer field, the pointer fields will have a pointer copy,
 	// so you can mutate data among all structs that are related.
@@ -101,9 +91,9 @@ func StructDataStructure() {
 	// if a struct type is only used for a single value, we don’t have to give it a name.
 	// the value can have an anonymous struct type.
 	//
-	// also, you cant assign a struct to another struct even if they both are identical, but,
-	// 1. you can if you convert them like struct1(struct2)
-	// 2. assign an anonymous struct to it with identical structure (but better dont do this)
+	// also, you cant assign between two different NAMED struct types even if they are identical, but:
+	// 			1. you can if you convert them like struct1(struct2)
+	// 			2. an anonymous struct with identical fields is assignable without conversion
 	dog := struct {
 		name   string
 		isGood bool

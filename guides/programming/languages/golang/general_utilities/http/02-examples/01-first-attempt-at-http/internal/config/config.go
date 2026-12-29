@@ -1,10 +1,13 @@
 package config
 
-import "os"
+import (
+	"cmp"
+	"os"
+)
 
 // 1. this file usually holds the config of whole project
 // 2. when config.go gets too big and has different parts of it associated with different locations
-//    in the project, you can create a seaprate server_config.go, user_config.go, .etc and then
+//    in the project, you can create a separate server_config.go, user_config.go, .etc and then
 //    create a struct here like:
 //
 //	  type Config struct {
@@ -23,7 +26,10 @@ type UsrCfg struct {
 }
 
 func LoadSrvCfg() SrvCfg {
+	// an empty Addr would mean port 80, so have a default
+	addr := cmp.Or(os.Getenv("HTTP_ADDR"), ":8080")
+
 	return SrvCfg{
-		HTTPAddr: os.Getenv("HTTP_ADDR"),
+		HTTPAddr: addr,
 	}
 }

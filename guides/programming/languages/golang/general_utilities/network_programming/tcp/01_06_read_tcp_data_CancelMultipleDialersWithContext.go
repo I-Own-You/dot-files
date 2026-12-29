@@ -61,7 +61,7 @@ func CancelMultipleDialersWithContext() {
 	// 3. we wait for all dialers
 	wg.Wait()
 
-	// 4. we close the chanells for dialers since they still receive data so they cannot send to it
+	// 4. we close the channels for dialers since they still receive data so they cannot send to it
 	close(res)
 
 	if ctx.Err() != context.Canceled {

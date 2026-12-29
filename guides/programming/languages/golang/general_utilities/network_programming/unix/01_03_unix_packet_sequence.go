@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 )
 
-// TestEchoServerUnixPacket shows how can u use unix packet sequnce (but its legacy nowadays),
+// TestEchoServerUnixPacket shows how can u use unix packet sequnce (rarely used, linux only),
 // the points is that this unix connection type discards unrequested data, you receive 50, but need 30,
 // OS discard 20.
 func TestEchoServerUnixPacket() {

@@ -7,7 +7,7 @@ import (
 	"sort"
 )
 
-// custom sorting makes us able to sort in different way than the default way
+// custom sorting makes us able to sort based on another logic
 
 func CustomSorting() {
 	fruits := []string{"peach", "banana", "kiwi"}
@@ -17,7 +17,7 @@ func CustomSorting() {
 		return cmp.Compare(len(a), len(b))
 	}
 
-	// call the sort.SortFunc() with our custom function to sort in place
+	// call the slices.SortFunc() with our custom function to sort in place
 	slices.SortFunc(fruits, lenCmp)
 	fmt.Println(fruits)
 
@@ -42,7 +42,7 @@ func CustomSorting() {
 	// convert array into slice to use sort.Slice()
 	// this type of sorting are easy for simple sorting
 	arr := [5]int{4, 2, 3, 1, 5}
-	sort.Slice(arr[:], func(i, j int) bool { // arr[:] converts
+	sort.Slice(arr[:], func(i, j int) bool {
 		return arr[i] < arr[j]
 	})
 
@@ -53,8 +53,10 @@ func CustomSorting() {
 		{Name: "ldsf", Age: 4},
 		{Name: "iosd", Age: 5},
 	}
-	// but note, the Sort() is not guaranteed to be stable and in many situations sort.SortFunc() is faster
+	// but note, sort.Sort is not stable (see sort.Stable / slices.SortStableFunc),
+	// and slices.SortFunc is usually faster
 	sort.Sort(ByAge(animals))
+	fmt.Println(arr, animals)
 }
 
 type Animal struct {

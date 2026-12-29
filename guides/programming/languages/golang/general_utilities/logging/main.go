@@ -9,12 +9,7 @@ import (
 	"log/slog"
 )
 
-// as of 2024, the slog package is the best for logging,
-// more here: https://go.dev/blog/slog.
-
-// go provides packages for simple log utilities like: log,
-// and for more structured logs: log/slog.
-// go read the package for better understanding just in case you need it.
+// go provides packages for simple log utilities like "log" and for more structured logs: "log/slog".
 
 func main() {
 
@@ -24,10 +19,10 @@ func main() {
 	// methods like log.Fatal* or log.Panic* will abort the program
 	log.Println("standard logger") // 2023/08/22 10:45:16 standard logger
 
-	// loggers can be configured with flags to set their output format.
-	// by default, the standard logger has the log.Ldate and log.Ltime flags set,
-	// and these are collected in log.LstdFlags.
-	// you can change its flags to emit time with microsecond accuracy, for example.
+	// 1. loggers can be configured with flags to set their output format.
+	// 2. by default, the standard logger has the log.Ldate and log.Ltime flags set,
+	//    and these are collected in log.LstdFlags.
+	// 3. you can change its flags to emit time with microsecond accuracy, for example.
 	log.SetFlags(log.LstdFlags | log.Lmicroseconds)
 	log.Println("with micro") // 2023/08/22 10:45:16.904141 with micro
 
@@ -50,14 +45,13 @@ func main() {
 
 	// this will write to the buf
 	buflog.Println("hello")
-
 	// this will show what was written in to buf
 	fmt.Print("from buflog:", buf.String())
 
-	// slog package provides a structured logger with json format,
-	// more: https://go.dev/blog/slog
+	// slog package provides a structured logger with json format
 	jsonHandler := slog.NewJSONHandler(os.Stderr, nil)
 	myslog := slog.New(jsonHandler)
+	// slog.SetDefault(myslog) makes it the default for slog.Info and the log package
 	myslog.Info("hi there")
 	// {
 	//   "time":"2023-08-22T10:45:16.904166391-07:00",

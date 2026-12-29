@@ -11,7 +11,7 @@ import (
 // ReadDataIntoFixBuffer shows an example do read/write interaction between connections
 func ReadDataIntoFixBuffer() {
 	payload := make([]byte, 1<<24) // 16 MB
-	// 1. .Read() basically a helper to fill with random byte data
+	// 1. rand.Read() is a helper to fill the slice with random bytes
 	_, err := rand.Read(payload)
 	if err != nil {
 		log.Fatal(err)
@@ -41,12 +41,12 @@ func ReadDataIntoFixBuffer() {
 		log.Fatal(err)
 	}
 
-	buf := make([]byte, 31<<19) // 512 KB
+	buf := make([]byte, 1<<19) // 512 KB
 
 	for {
 		n, err := conn.Read(buf)
 		if err != nil {
-			if errors.Is(err, io.EOF) {
+			if !errors.Is(err, io.EOF) { // EOF just means we got everything
 				log.Fatal(err)
 			}
 			break

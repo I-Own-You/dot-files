@@ -5,9 +5,9 @@ import (
 	"sync"
 )
 
-// for a complex state management we can use mutex to safely access data across multiple threads
+// for a complex state management we can use mutex to safely access data across multiple gorotuines
 
-// this container will hold a map of counters that we will update from multiple threads.
+// this container will hold a map of counters that we will update from multiple goroutines.
 // we also add a mutex to synchronize the access.
 // mutexes must not be copied, if you pass this struct somewhere, only by pointer
 type Container struct {
@@ -16,8 +16,7 @@ type Container struct {
 }
 
 func (c *Container) inc(name string) {
-	// here we lock the resources while a thread is using it, it will wait until
-	// all goroutines finishes before a deadlock if no goroutine unlocked it.
+	// only one goroutine can hold the lock, the others wait for Unlock()
 	c.mu.Lock()
 
 	// here we make sure we unlock the resources so we wont hang the program
@@ -33,7 +32,7 @@ func mutexes() {
 	var wg sync.WaitGroup
 
 	doIncrement := func(name string, n int) {
-		for i := 0; i < n; i++ {
+		for range n {
 			// here our function will increment our container map values
 			c.inc(name)
 		}
@@ -43,16 +42,16 @@ func mutexes() {
 
 	// here we add 3 to the wait group, because lower we invoke doIncrement 3 times
 	wg.Add(3)
-	// threads use in the function the common container, but since we use a mutex it will work as expected
+	// goroutines use in the function the common container, but since we use a mutex it will work as expected
 	go doIncrement("a", 10000)
 	go doIncrement("a", 10000)
 	go doIncrement("b", 10000)
 
-	// wait for the threads to finish
+	// wait for the goroutines to finish
 	wg.Wait()
 	fmt.Println(c.counters)
 }
 
 // starvation: when a goroutine waits for too long or never gets to run,
-// 			   in some case it could be ok(for delay only),
-//			   for example sync.RwMutex which prioritizes writers over readers lock.
+// 			   in some case it could be ok(for delay only).
+//			   for example in sync.RWMutex a waiting writer blocks NEW readers, so writers are not starved.

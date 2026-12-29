@@ -15,8 +15,7 @@ func SwitchCondition() {
 	case 1:
 		fmt.Println("one")
 		// fallthrough // this is a special keyword that lets you fallthrough to the next case
-		//                because in go, switch exits after first returned value / last executed statement
-		//				  inside a case.
+		//                because in go, only the first matching case runs, then the switch ends inside a case.
 	case 2:
 		fmt.Println("two")
 	case 3:
@@ -25,14 +24,18 @@ func SwitchCondition() {
 
 	switch time.Now().Weekday() {
 	// 1. you can have multiple case expressions which it will choose from
-	case time.Saturday, time.Sunday, 2:
+	case time.Saturday, time.Sunday:
 		fmt.Println("It's the weekend")
+	case 2: // time.Tuesday(), it works because the type we passed into switch is "time.Weekday", this is an alias
+		//	   to "int", so "2" here is casted into time.Weekday since "2" is a constant which has "untyped type"
+		//	   until the type is specified
+		println("dfsdf")
 	default:
 		fmt.Println("It's a weekday")
 	}
 
 	t := time.Now()
-	// 1. switch without a value defaults to switch true {...}
+	// 1. switch without a value defaults to switch true {...}, case values type should be bool, since "switch true"
 	switch {
 	case t.Hour() < 12:
 		fmt.Println("It's before noon")
@@ -42,7 +45,7 @@ func SwitchCondition() {
 
 	// a type switch, it compares the type instead of the value
 	whatAmI := func(i interface{}) {
-		// actually t will hold both type and value
+		// inside each case, t already has that case's concrete type
 		switch t := i.(type) {
 		case bool:
 			fmt.Println("I'm a bool", t) // bool
@@ -52,9 +55,7 @@ func SwitchCondition() {
 			fmt.Println("I'm an int")
 			fmt.Printf("t: %T\n", t)   // will print the type, int
 			fmt.Printf("t: %v\n", t*2) // so here will be the value, not the type
-			//                            if formatted as %T, but put t*2, t*2 is dropped,
-			//							  becasue type is not a value and int is printed
-			fmt.Println(t) // will print the value of t, not the type
+			fmt.Println(t)             // the value again
 		default:
 			fmt.Printf("Don't know type %T\n", t)
 		}

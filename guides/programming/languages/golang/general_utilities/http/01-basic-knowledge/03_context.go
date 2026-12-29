@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"net/http"
 	"time"
 )
@@ -11,7 +12,7 @@ import (
 // Context carries deadlines, cancellation signals,
 // and other request-scoped values across API boundaries and goroutines.
 
-// there is also separate package called context with similar things but for general context
+// this is the same context package from the context lesson
 
 func helloContext(w http.ResponseWriter, req *http.Request) {
 
@@ -41,7 +42,7 @@ func helloContext(w http.ResponseWriter, req *http.Request) {
 func ContextExample() {
 
 	http.HandleFunc("/hello", helloContext)
-	http.ListenAndServe(":8090", nil)
+	log.Fatal(http.ListenAndServe(":8090", nil))
 
 	// if the server is called, the cancelation of context depends on:
 	// 1. user connection, if its closed, cancelled

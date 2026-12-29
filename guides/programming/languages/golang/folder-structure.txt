@@ -1,3 +1,7 @@
+# NOT a template to copy. start with main.go + go.mod, add folders only when you need them.
+# official advice: https://go.dev/doc/modules/layout
+# only /internal and /vendor have special meaning to the go tool.
+
 typical folder structure:
   /myapp
   ├── /cmd                   # this folder contains all the executable folders (which contains executables)

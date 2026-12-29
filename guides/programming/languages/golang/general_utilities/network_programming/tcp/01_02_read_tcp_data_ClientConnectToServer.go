@@ -38,14 +38,14 @@ func ClientConnectToServer() {
 				for {
 					// 1. c.Read() blocks the execution until OS tells go process that inside OS buffer
 					//    it received data which is ready to be read
-					// 2. c.Read() doesnt read <= len(buf) which means it reads as much as it can from the OS
+					// 2. c.Read() reads at most len(buf), it takes as much as it can from the OS
 					//	  buffer at the moment, so it means OS buffer can have less than len(buf) but not more,
 					//    but it depends on the network type, in our case "tcp" works like this
 					// 3. "n" is the number of bytes read
 					n, err := c.Read(buf)
 					if err != nil {
-						if errors.Is(err, io.EOF) {
-							log.Fatal(err)
+						if !errors.Is(err, io.EOF) { // EOF = other side closed, normal
+							log.Print(err)
 						}
 						return
 					}

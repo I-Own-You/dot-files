@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// you can also get the time from epoch, its the time unix system started
+// you can also get the time since the Unix epoch: 1970-01-01 00:00:00 UTC
 
 func EpochFunctionality() {
 
@@ -18,8 +18,8 @@ func EpochFunctionality() {
 	fmt.Println("now.unixnanno:", now.UnixNano())
 
 	// here you can get the actual time, not seconds, miliseconds, nanoseconds, but date format
-	// here you pass the first argumetn as seconds passed since epoch,
-	// second argument is nanoseconds passed.
+	//
+	// first argument as seconds passed since epoch, second argument is nanoseconds passed.
 	fmt.Println(time.Unix(now.Unix(), 0))
 	fmt.Println(time.Unix(0, now.UnixNano()))
 	// difference between these 2 kind of identical forms have differences only in output:

@@ -6,7 +6,7 @@ import (
 )
 
 func RateLimiting() {
-	// you can implement rate limiting with go routines, channels and tickers,
+	// you can implement rate limiting with goroutines, channels and tickers,
 	// rate limiting is a constraint after certain actions
 
 	// simulate an allowed of 5 request
@@ -30,17 +30,17 @@ func RateLimiting() {
 	// here we simulate it
 	burstyLimiter := make(chan time.Time, 3)
 
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		// fill up the channel with values
 		burstyLimiter <- time.Now()
 	}
 
 	go func() {
-		// once in 200ms range in a separate thread
+		// once in 200ms range in a separate gorotuine
 		for t := range time.Tick(200 * time.Millisecond) {
 			// since our burstyLimiter has 3 values above filled up for instant non blocking burst requests,
 			// we need to fill up again with values after the first 3 requests are executed,
-			// its an infinite for of every 200ms in a separate thread
+			// its an infinite loop where every 200ms you get a timestamp
 			burstyLimiter <- t
 		}
 	}()

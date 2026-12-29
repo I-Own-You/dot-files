@@ -7,22 +7,27 @@ import "fmt"
 
 type ServerState int // this is our enum *abstract*
 
-//  1. iota is a special keyword used only inside const blocks and always starts from 0,
-//     but only if its put at the first const member, on other const members it will be:
-//     0 + const member placement, so you cannot use it to reset values, for that you need
-//  2. to reset or assign a value to a member you need "member = value", all members below
-//     it which didnt do "= value" will have that previous defined value
-//  3. you can define a type on a member and all members below it without a type defined will also,
-//     have it, by default the type of const members is "untyped int"
-//  4. if you dont have iota, you need to pass a value to the first member of enum and all
-//     the below members will have that value as well, the above ones without the value will
-//     be of untyped type which results in an error, only iota autoincrements next members
+// 1. iota only works inside const blocks, its value is the index of the line in the block (0, 1, 2...)
+// 2. a line without "= value" repeats the previous type and expression, thats why iota counts up
+// 3. the first line must have a value
+// 4. without iota, repeating lines just repeat the same value
 const (
 	StateIdle      ServerState = iota // iota is a special keyword of type untyped int(constant), 0
 	StateConnected                    // enums field with value 1
 	StateError                        // enums field with value 2
 	StateRetrying                     // enums field with value 3
 )
+
+// tip:
+//		1. start with "iota + 1" so a forgotten, zero value(which is not desired) is detectable
+// 		2. (or an Unknown member), so 0 state is intentional:
+// 															 type Status int
+// 															 const (
+// 															     Unknown Status = iota
+// 															     Pending
+// 															     Running
+// 															     Completed
+// 															 )
 
 // here we assign the consts to a map of ServerState key, string value
 var stateName = map[ServerState]string{
@@ -32,12 +37,15 @@ var stateName = map[ServerState]string{
 	StateRetrying:  "retrying",
 }
 
-// its often called a method that implments the Stringer interface.
+// its often called a method that implements the Stringer interface.
 // Stringer interface is defined by implementing the String() method
 // which basically gives you a possibility to, print the values in a certain way,
 // like default printable value for println, printf, .etc
 func (ss ServerState) String() string {
-	return stateName[ss]
+	if name, ok := stateName[ss]; ok {
+		return name
+	}
+	return fmt.Sprintf("ServerState(%d)", int(ss))
 }
 
 func EnumsDataStructure() {

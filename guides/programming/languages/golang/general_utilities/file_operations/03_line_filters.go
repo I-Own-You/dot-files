@@ -9,10 +9,12 @@ import (
 
 func ScannerExample() {
 
-	// scanner is a handy way to work with files, mainly for its tokenization way,
-	// its used to read by lines or read by words but has other options too.
-	// its not as efficient as buffio.reader/writer but nicer way for simple and easy things.
+	// 1. scanner is a handy way to work with files, mainly for its tokenization(filters)
+	// 2. its mainly used to read by lines/words but has other options too.
+	// 3. its not as efficient as buffio.reader/writer but nicer way for simple and easy things.
 	scanner := bufio.NewScanner(os.Stdin)
+
+	// a single line is limited to 64KB by default, see scanner.Buffer
 
 	// return false if end of the input or error
 	for scanner.Scan() {

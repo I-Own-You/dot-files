@@ -16,13 +16,13 @@
 
 5. linting:                         https://github.com/golangci/golangci-lint
 
-6. hot-relaod:                      https://github.com/air-verse/air
+6. hot-reload:                      https://github.com/air-verse/air
 
 7. build tool:                      
                 1. just -           https://github.com/casey/just (like cmake)
                 2. mise -           https://github.com/jdx/mise   (package version control mainly)
                 
-8. valiation:                       build myself
+8. validation:                       build myself
 
 9. testing:                         testing, httptest (go std packag)
 
@@ -32,7 +32,7 @@
 
 12. deployment:                     docker
 
-13. front/back communcation: grpc through https://connectrpc.com/
+13. front/back communication: grpc through https://connectrpc.com/
 
 14. security:
                 1. csrf - middleware
@@ -52,7 +52,7 @@
 
 19: user uploads: s3 / cdn
 
-20: statis assets: go embedding
+20: static assets: go embedding
 
 21: internationalization: https://github.com/nicksnyder/go-i18n
 

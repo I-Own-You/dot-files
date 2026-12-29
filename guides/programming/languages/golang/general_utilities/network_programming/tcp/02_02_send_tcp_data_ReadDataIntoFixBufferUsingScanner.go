@@ -20,7 +20,7 @@ func ReadDataIntoFixBufferUsingScanner() {
 	go func() {
 		conn, err := listener.Accept()
 		if err != nil {
-			log.Fatal(err)
+			log.Print(err)
 			return
 		}
 		defer conn.Close()
@@ -41,7 +41,7 @@ func ReadDataIntoFixBufferUsingScanner() {
 	//    io.Reader interface
 	scanner := bufio.NewScanner(conn)
 	// 2. by default, scanner splits data when it encounters \n, so we set it to split data by words,
-	//    so it will split data when it encounters whitespace or word-termination symbol like punctuation
+	//    so it splits on whitespace only, punctuation stays attached to the word
 	scanner.Split(bufio.ScanWords)
 
 	var words []string
@@ -60,9 +60,9 @@ func ReadDataIntoFixBufferUsingScanner() {
 	}
 
 	expected := []string{"The", "bigger", "the", "interface,", "the", "weaker", "the", "abstraction."}
-	if slices.Equal(words, expected) {
+	if !slices.Equal(words, expected) {
 		log.Fatal("inaccurate scanned word list")
 	}
 
-	log.Fatalf("Scanned words: %#v", words)
+	log.Printf("Scanned words: %#v", words)
 }

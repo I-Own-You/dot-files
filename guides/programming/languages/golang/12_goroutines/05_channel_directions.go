@@ -5,13 +5,13 @@ import "fmt"
 // when using channels as function parameters,
 // you can specify if a channel is meant to only send or receive values.
 
-// here, the pings paramter accepts a channel that will send a value, otherwise error
+// here, pings parameter accepts a send only channel, receiving from it does not compile
 func ping(pings chan<- string, msg string) {
 	pings <- msg
 }
 
-// pings parameter is for receiving a value, otherwise panic
-// pongs parameter is for sending values, otherwise panic
+// pings parameter is receive only
+// pongs parameter is send only (misuse is a compile error, not a panic)
 func pong(pings <-chan string, pongs chan<- string) {
 	msg := <-pings
 	pongs <- msg // pongs <- <-pings, would work also

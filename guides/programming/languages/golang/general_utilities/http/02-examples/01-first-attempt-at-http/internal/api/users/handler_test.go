@@ -1,6 +1,6 @@
 package users
 
-// this file is indented to have test related to its domain and specifically
+// this file is intended to have test related to its domain and specifically
 // handler.go file being tested, this is why its called handler_test.go
 
 import (
@@ -22,6 +22,6 @@ func TestUserCreate(t *testing.T) {
 	handler.Create(rec, req)
 
 	if rec.Code != http.StatusCreated {
-		t.Fatalf("expecteed 201, got %d", rec.Code)
+		t.Fatalf("expected 201, got %d", rec.Code)
 	}
 }

@@ -5,6 +5,8 @@ func main() {
 	// WriteToFiles()
 	// ScannerExample()
 	// FilePaths()
-	// directories()
-	TemporaryDirAndFile()
+	// Directories()
+	// TemporaryDirAndFile()
+	// EmbedDirective()
+	GenerateDirective()
 }

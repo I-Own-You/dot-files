@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"os"
@@ -50,7 +51,7 @@ func StreamingEchoServer(ctx context.Context, network string, addr string) (net.
 	return s.Addr(), nil
 }
 
-// TestEchoServerUnix uses the StreamingEchoServer server to start unix communcation between 2 connections
+// TestEchoServerUnix uses the StreamingEchoServer server to start unix communication between 2 connections
 func TestEchoServerUnix() {
 	dir, err := os.MkdirTemp("", "echo_unix")
 	if err != nil {
@@ -91,7 +92,9 @@ func TestEchoServerUnix() {
 	}
 
 	buf := make([]byte, 1024)
-	n, err := conn.Read(buf) // read once from the server
+	// a stream has no message boundaries, one Read may return only part of it,
+	// io.ReadFull reads until we have the 3 pings
+	n, err := io.ReadFull(conn, buf[:3*len(msg)])
 	if err != nil {
 		log.Fatal(err)
 	}

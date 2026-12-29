@@ -6,14 +6,15 @@ import (
 
 func ChannelBuffering() {
 
-	// a buffered channel with a capacity means no more than (N) values can be hold before the thred is blocked
+	// a buffered channel with a capacity means no more than (N) values can be hold before the goroutine is blocked
 	messages := make(chan string, 2)
 
 	messages <- "buffered"
 	messages <- "channel"
-	messages <- "hello" // this will cause panic, deadlock
+	// messages <- "hello" // blocks forever here: "fatal error: all goroutines are asleep - deadlock!"
+	//                       (a fatal error, recover() cannot catch it)
 
 	fmt.Println(<-messages)
 	fmt.Println(<-messages)
-	fmt.Println(<-messages) // this will also cause panic, deadlock
+	// fmt.Println(<-messages) // same deadlock, the buffer is empty
 }

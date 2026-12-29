@@ -2,11 +2,12 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"net/http"
 )
 
 // an http server is easy to write using net/http
-// each incoming request to a server is handled in a seaprate gorotuine
+// each incoming request to a server is handled in a separate goroutine
 
 // a fundamental concept in net/http servers is handlers.
 // a handler is an object implementing the http.Handler interface.
@@ -23,8 +24,8 @@ func hello(w http.ResponseWriter, req *http.Request) {
 // this handler does something a little more sophisticated by reading all the HTTP request headers and,
 // echoing them into the response body.
 func headers(w http.ResponseWriter, req *http.Request) {
-	for name, headers := range req.Header {
-		for _, h := range headers {
+	for name, values := range req.Header {
+		for _, h := range values {
 			fmt.Fprintf(w, "%v: %v\n", name, h)
 			// here, it doesnt mean the server is sending response everytime it writes to w,
 			// it actually stores what it writes into internal buffer and sends data when:
@@ -62,5 +63,8 @@ func HttpServer() {
 
 	// finally, we call the ListenAndServe with the port and a handler.
 	// nil tells it to use the default router we’ve just set up: "/hello", "/headers", "/kek"
-	http.ListenAndServe(":8090", nil)
+	// ListenAndServe always returns an error, never ignore it.
+	// for production use an http.Server with timeouts, see the 02-examples project.
+	// since Go 1.22 patterns can have methods and wildcards: "GET /users/{id}"
+	log.Fatal(http.ListenAndServe(":8090", nil))
 }

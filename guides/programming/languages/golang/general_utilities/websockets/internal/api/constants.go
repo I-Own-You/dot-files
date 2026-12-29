@@ -3,6 +3,8 @@ package api
 import "time"
 
 const (
-	timeout = 5 * time.Minute
-	// inactivity = 1 * time.Minute
+	writeTimeout   = 10 * time.Second
+	pongTimeout    = 60 * time.Second
+	pingInterval   = pongTimeout * 9 / 10 // must be shorter than pongTimeout
+	maxMessageSize = 4 << 10
 )

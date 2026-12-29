@@ -6,13 +6,14 @@ import (
 	"github.com/gorilla/websocket"
 )
 
-type connMutex struct {
+type client struct {
 	conn   *websocket.Conn
-	userId string
-	mutex  sync.Mutex
+	userID string
+	mutex  sync.Mutex // guards writes
+	done   chan struct{}
 }
 
 type UserPayload struct {
-	UserId string `json:"userId"`
+	UserId string `json:"userId"` // the RECIPIENT
 	Data   string `json:"data"`
 }

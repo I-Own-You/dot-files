@@ -28,7 +28,7 @@ func Logging() Middleware {
 	}
 }
 
-// Method ensures that url can only be requested with a specific method, else returns a 400 Bad Request
+// Method ensures that url can only be requested with a specific method, else returns a 405 Method Not Allowed
 func Method(m string) Middleware {
 
 	// Create a new Middleware
@@ -39,7 +39,8 @@ func Method(m string) Middleware {
 
 			// Do middleware things
 			if r.Method != m {
-				http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
+				w.Header().Set("Allow", m)
+				http.Error(w, http.StatusText(http.StatusMethodNotAllowed), http.StatusMethodNotAllowed)
 				return
 			}
 
@@ -49,7 +50,8 @@ func Method(m string) Middleware {
 	}
 }
 
-// Chain applies middlewares to a http.HandlerFunc
+// Chain applies middlewares to a http.HandlerFunc.
+// each one wraps the previous, so the LAST in the list is the outermost and runs first
 func Chain(f http.HandlerFunc, middlewares ...Middleware) http.HandlerFunc {
 	for _, m := range middlewares {
 		f = m(f)
@@ -63,5 +65,5 @@ func Hello(w http.ResponseWriter, r *http.Request) {
 
 func AdvncedMiddleware() {
 	http.HandleFunc("/", Chain(Hello, Method("GET"), Logging()))
-	http.ListenAndServe(":8080", nil)
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }

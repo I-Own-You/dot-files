@@ -1,29 +1,36 @@
 package main
 
-import "fmt"
+import (
+	"cmp"
+	"fmt"
+	"slices"
+)
 
-// a generic type
-// also, when you use it, you must instantiate it
+// a generic type, when you use it, you must instantiate it
 type myGenericType[K comparable, V any] map[K]V
 
-// error, type paramteres cant be used as types for a type itself
-// type genericType[A any] A
+// error, type parameters cant be used as type for a type itself
+// type genericType[A any] A // A in our case is the "type parameter"
 
 // generic type aliasess, both types are the same now
 type aliasMyGenericType[K comparable, V any] = myGenericType[K, V]
 
-// type aliases provide a easy way to define same types from different packages, as an example.
-type TFromDiffPkg = somePkg.TypeName
-type MapFromDiffPkg1[K comparable, V any] = someOtherPkg.MapType // will only work if its a regular type, not generic
-type MapFromDiffPkg2[K comparable, V any] = someOtherPkg.MapTypeGeneric[K, V]
+// type aliases are also a way to re-export types from other packages during refactors
+// (illustration only, these packages don't exist):
+//
+// type TFromDiffPkg = somePkg.TypeName
+// type MapFromDiffPkg[K comparable, V any] = someOtherPkg.MapTypeGeneric[K, V]
 
 // a function with generic type
+// this is also a union called a type constainnt, only int/float32/float64 are allowed
 func GenericMin[T int | float32 | float64](x, y T) T {
 	if x < y {
 		return x
 	}
 	return y
 }
+
+// interface{} and "any" are the same thing, any was introduced later, its basically an alias for interface{}
 
 func main() {
 
@@ -33,21 +40,23 @@ func main() {
 	fmt.Printf("x: %v\n", x)
 
 	// you can also drop the type here, in most cases the compiler will infer the type from type parameter of the,
-	// function, but it only works if you do have type paramteres, if you rely only on return type and dont have,
-	// type paramteres, it wont work.
+	// arguments. a type parameter that appears only in the return type cant be inferred.
 	y := GenericMin(2, 5)
 	fmt.Printf("y: %v\n", y)
 
-	// same process as above, and stores the function in fmin, you cant have only GeneriMin wihtout type thought,
-	// because you return the function, it must know ahead of time which type it will be, it wont work by calling,
+	// same process as above, and stores the function in fmin, you cant have only GenericMin without type,
+	// because a generic function value must be instantiated before you can store it, it wont work by calling,
 	// the function later with some types.
 	fmin := GenericMin[float64]
 	m := fmin(2.71, 3.14)
 	fmt.Printf("m: %v\n", m)
+
+	fmt.Println(Largest([]string{"a", "c", "b"}))
+	fmt.Println(Box{7}.Format("box #"))
 }
 
-// generic types can alos be used on types
-type Tree[T interface{}] struct {
+// generic types can be used on complex types
+type Tree[T any] struct {
 	left, right *Tree[T]
 	value       T
 }
@@ -65,14 +74,14 @@ var stringTree Tree[string]
 type Number interface {
 	int8 | int32 | ~string
 	// ~string means that any type which underlying type is string,
-	// so any custom types, like type myString string will also pass.
-	// but ~ can be used only in type sets,
+	// so any custom types, like "type myString string" will also pass.
+	// but ~ can be used only in type sets(union)
 }
 
 // you can also inline interface types constraint
 func myFunc[S interface{ ~[]E }, E interface{}](s S, nr E) {}
 
-// you can alos shorten the syntax S ~[]E
+// you can also shorten the syntax S ~[]E
 func myFuncShorter[S ~[]E, E interface{}](s S, nr E) {}
 
 // you can also shorten more, to the final idiomatic form, any is an alias for interface{}
@@ -93,8 +102,9 @@ func (p Point) String() string { return "" }
 
 func ScaleAndPrint(p Point) {
 	r := Scale(p, 2)
-	// here, the r returned from Scale is of type []int32, just a slice, a slice doesnt have any methods, error
-	fmt.Println(r.String())
+	// here, r is of type []int32, just a slice without methods, so this does not compile:
+	// fmt.Println(r.String())
+	fmt.Println(r)
 
 	newR := newScale(p, 2)
 	fmt.Println(newR.String())
@@ -117,7 +127,7 @@ type myInterface interface {
 	A()
 }
 
-// only myStruct implement myInterface because it has A() and most imporatnt it satisfies the type myStruct,
+// only myStruct implement myInterface because it has A() and most important it satisfies the type myStruct,
 // where myStruct2 is distinct type, so doesnt satisfy.
 type myStruct struct{}
 type myStruct2 struct{}
@@ -150,3 +160,34 @@ type AA int
 func (a AA) Add(b AA) AA {
 	return a + b
 }
+
+// the standard library already has what you usually need:
+//
+//	cmp.Ordered   constraint for everything that supports < >
+//	min, max      built-ins since Go 1.21 (no need for your own GenericMin)
+func Largest[T cmp.Ordered](s []T) (largest T, ok bool) {
+	if len(s) == 0 {
+		return largest, false
+	}
+	return slices.Max(s), true
+}
+
+// since Go 1.27 methods can declare their own type parameters.
+// (such methods cannot satisfy interface methods)
+type Box struct{ v int }
+
+func (b Box) Format[P ~string](prefix P) string {
+	return fmt.Sprintf("%s%d", prefix, b.v)
+}
+
+// interface methods cant have generic type parameters which, why ?
+//		because go doesnt know which version should it compile for a specific method since
+//		it could be "any", but the type which invokes the method could change, how go should
+//		decide if the method will be invoked only with Get[int] or Get[string], .etc ? its
+//		a problem, go would need to compile code for every version.
+//
+//		but wait, Get[int8 | int32] should not be a problem and compiler have to compile only int8/in32
+//		version of methods, right ? yes, but it means compiler will have "rules" what it can work with
+//		which means adding complexity to the language, so go team just dropped such a feature
+//
+// type Bad interface { Get[T any]() T }

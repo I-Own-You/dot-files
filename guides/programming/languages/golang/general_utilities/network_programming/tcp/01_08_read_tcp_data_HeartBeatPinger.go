@@ -165,7 +165,7 @@ func ProlongDeadlineUsingHeartBeat() {
 	for range 4 { // read up to four more pings
 		n, err := conn.Read(buf)
 		if err != nil {
-			if errors.Is(err, io.EOF) {
+			if !errors.Is(err, io.EOF) {
 				log.Fatal(err)
 			}
 			break

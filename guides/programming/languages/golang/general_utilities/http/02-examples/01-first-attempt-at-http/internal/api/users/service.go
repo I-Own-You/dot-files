@@ -3,7 +3,10 @@ package users
 import (
 	"context"
 	"errors"
+	"strings"
 )
+
+var ErrNameRequired = errors.New("name is required")
 
 // service files are for app logic (also called business logic of the app)
 
@@ -18,20 +21,12 @@ func NewService(repo *Repository) *Service {
 }
 
 func (s *Service) Create(ctx context.Context, name string) (User, error) {
+	name = strings.TrimSpace(name)
 	if name == "" {
-		return User{}, errors.New("name is required")
+		return User{}, ErrNameRequired
 	}
 
-	user := User{
-		ID:   len(s.repo.users) + 1,
-		Name: name,
-	}
-
-	if err := s.repo.Create(ctx, user); err != nil {
-		return User{}, err
-	}
-
-	return user, nil
+	return s.repo.Create(ctx, User{Name: name})
 }
 
 func (s *Service) Get(ctx context.Context, id int) (User, error) {

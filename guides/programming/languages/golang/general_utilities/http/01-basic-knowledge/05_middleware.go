@@ -25,5 +25,5 @@ func MiddleWareExample() {
 	http.HandleFunc("/foo", logging(foo))
 	http.HandleFunc("/bar", logging(bar))
 
-	http.ListenAndServe(":8080", nil)
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }

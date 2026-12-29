@@ -5,30 +5,34 @@ import (
 	"reflect"
 )
 
-// reflection(in computing): ability of a program to examine its own structure, particularly through types,
-// kind of metaprogramming
+// reflection(in computing): ability of a program to examine its own structure, particularly through types
+// 							 kind of metaprogramming
 //
 // reflection and interfaces are closely related.
 
 // reflection goes from interface value to reflection object:
-// a mechanism to examine the type and value pair stored inside an interface variable.
+// 		a mechanism to examine the type and value pair stored inside an interface variable.
 
 func main() {
-	var xVal float64 = 3.4
-	fmt.Println("type:", reflect.TypeOf(xVal)) // type: flaot64
-	// float64 is stored inside interface{} and then reflec.Typeof(x) unpacks x and recover type
+	xVal := 3.4                                // flaot64
+	fmt.Println("type:", reflect.TypeOf(xVal)) // type: float64
+	// what happens when you pass xVal to .TypeOf ?
+	// 		1. float64 from xVal is converted to an interface value "any"
+	//		2. then, it reads the dynamic type information from that interface
 
-	var xType float64 = 3.4
+	xType := 3.4                                           // float64
 	fmt.Println("value:", reflect.ValueOf(xType).String()) // value: <float64 Value>
-	// .String() was called because the fmt.Println() would shows the concrete value(3.4), because
-	//  fmt always gets the unerllying value
+	// .String() was called because the fmt.Println() would show the concrete value(3.4), because
+	//  fmt always gets the underlying value
 
-	var xKind float64 = 3.4
+	xKind := 3.4 // float64
 	vKind := reflect.ValueOf(xKind)
 	fmt.Println("type:", vKind.Type())                               // type: float64
 	fmt.Println("kind is float64:", vKind.Kind() == reflect.Float64) // kind is float64: true
-	//                                       .Kind() always return the original type(dropping static one)
-	//                                       static one is any custom, like type MyType int, MyType is cutsom
+	// 		.Kind() returns the underlying type category.
+	// 		For custom types, it returns the kind of their underlying type.
+	// 		Example: type MyType int -> Kind() returns reflect.Int,
+	// 		while Type() returns main.MyType.
 	fmt.Println("value:", vKind.Float()) // value: 3.4
 
 	// reflection goes from interface values to reflection objects and back again
@@ -38,7 +42,7 @@ func main() {
 
 	// you can change reflect values, but they must be settable
 	// settability: is determined by whether the reflection object holds the original item.
-	var xSet float64 = 3.4
+	xSet := 3.4                                     // float64
 	vSet := reflect.ValueOf(xSet)                   // we pass a copy of xSet to reflect.ValueOf, not the original item
 	fmt.Println("settability of v:", vSet.CanSet()) // settability of v: false
 	// vSet.SetFloat(7.1) // panic
@@ -53,7 +57,7 @@ func main() {
 
 	// Struct example with reflect
 	type T struct {
-		A int // they are exported because only exported fields of a structure is settable
+		A int // they are exported because only exported fields of a structure are settable
 		B string
 	}
 	t := T{23, "skidoo"}

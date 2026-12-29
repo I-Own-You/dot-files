@@ -5,6 +5,7 @@ import "fmt"
 // var declarations are typyically used for variables which need to be initialized with default value of its type
 // := declarations are typically used for variables that have explicit values defined
 
+// variable outside functions are also called global, they live during the entire program execution
 var a, b = 1, true
 var c, d int = 3, 4
 
@@ -34,7 +35,7 @@ func VariableDeclaration() {
 	fmt.Printf("a13: %v\n", a13)
 
 	// even though there is a variable defined with the same name in global scope,
-	// you can shadow it by definig new one in local scope
+	// you can shadow it by defining new one in local scope, a := "initial" would work as well
 	var a = "initial" // type is inferred from value
 	fmt.Println(a)
 
@@ -49,8 +50,9 @@ func VariableDeclaration() {
 
 	// shorthand for declaring+initializing a variable, type is inferred, this syntax can be used only in functions
 	f := "apple"
-	// not quite same as above because the type is given, its string, the above is inferred from "apple" constant
-	var f_copy string = "apple"
+	// exactly the same as above, just written the long way: the untyped constant "apple"
+	// defaults to string. use the long form when you want a non default type: var x int64 = 1
+	var fCopy string = "apple"
 	fmt.Println(f)
-	fmt.Println(f_copy)
+	fmt.Println(fCopy)
 }

@@ -66,6 +66,8 @@ func UseUDPWithDial() {
 		log.Fatal(err)
 	}
 
+	// a "connected" UDP socket only receives from the dialed address,
+	// the interloper packet was discarded by the OS, so this read times out
 	_, err = client.Read(buf)
 	if err == nil {
 		log.Fatal("unexpected packet")

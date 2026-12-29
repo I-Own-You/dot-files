@@ -1,7 +1,8 @@
 package main
 
 func main() {
-	// stringss()
+	// Stringss()
+	// SpecialSemantic()
 	// StringFunctions()
 	// StringFormatting()
 	// TextTemplates()

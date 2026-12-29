@@ -38,8 +38,7 @@ func (c circle) perim() float64 {
 // here, its a general interface that can call any method from any struct that implements it
 func measure(g Geometry) {
 	fmt.Println(g)
-	// one thing you must remember that interface is valueless but when it decouples
-	// (takes the object) and works on it
+	// an interface value holds a (concrete type, value) pair, calls go to the concrete method
 	fmt.Println(g.area())
 	fmt.Println(g.perim())
 }
@@ -53,54 +52,25 @@ func StructureWithMethodsAndInterfaces() {
 	measure(r)
 	measure(c)
 
-	// you can also have anonymous interfaces as parameters, return values, assigned to variables.
+	// you can also have anonymous interfaces as parameters / return values / assigned to variables.
 	//
-	// if a method implements with a reciever pointer and it is guarded by an anonymous interface,
-	// you must return the memmory address instead, not the struct copy, it wont handle for you as before.
-	//
-	// interface as return types:
+	// METHOD SETS (important):
+	//   a value T has only the methods with value receivers,
+	//   a pointer *T has both value and pointer receiver methods.
+	// so if age() has a pointer receiver, only the pointer satisfies interface{ age() int }:
 	//
 	// type example struct{}
-	// func (r *example) age() int { // pointer reciever
-	// 	return 2
+	// func (r *example) age() int { return 2 }
+	// func alo() interface{ age() int } {
+	// 	return &example{} // returning example{} would not compile
 	// }
-	// func alo() interface {
-	// 	age() int
-	// } {
-	// 	var a = example{}
-	// 	return &a // wont handle for you the dereferencing, must return the memmory
-	// }
-	// 	var b = alo()
-	// 	fmt.Printf("b.age(): %v\n", b.age())
-	//
-	// interface as parameter type:
-	//
-	// type myStruct struct{}
-	// func (r myStruct) age() {}
-	// func myFunc(a interface {
-	//		age() int
-	// }) { }
-	//
-	// interface as anonymous type:
-	//
-	// type display struct{}
-	// func (d *display) Display() string {
-	// 	return "Displaying"
-	// }
-	// var i interface {
-	// 	Display() string
-	// }
-	// i = &display{}
-	// if d, ok := i.(interface {
-	// 	Display() string
-	// }); ok {
-	// 	fmt.Println(d.Display())
-	// }
+
+	nilInterfaceTrap()
 
 	// you can also have a slice of type interface with structs in it
 	// Geometry(rect{5,10}) is done automatically, when placing values of Geomtry type interface,
 	// but its working only because the values in []Geomtry interface slice do implement this interface,
-	// if you remove the methods from eiter rect or circle, it will throw an error.
+	// if you remove the methods from either rect or circle, it will throw an error.
 	var figures = []Geometry{rect{5, 10}, circle{3}, rect{}, circle{}}
 	for _, figure := range figures {
 		someValue := figure.area() + figure.perim()
@@ -151,3 +121,19 @@ type B interface {
 	kek()
 	A
 }
+
+// tips:
+// /	1. an interface is nil only if BOTH its type and value are nil.
+// /	2. a nil pointer stored in an interface is NOT a nil interface.
+// /	3. same thing when returning a nil *MyError as error, so return a plain nil.
+func nilInterfaceTrap() {
+	var r *rect // nil pointer
+	var g Geometry = r
+	fmt.Println(r == nil, g == nil) // true false
+}
+
+// 4. compile time check that a type implements an interface
+var (
+	_ Geometry = rect{}
+	_ Geometry = circle{}
+)

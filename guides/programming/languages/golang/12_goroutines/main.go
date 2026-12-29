@@ -18,5 +18,6 @@ func main() {
 	// RateLimiting()
 	// AtomicOperations()
 	// mutexes()
-	StatefulGoroutines()
+	// StatefulGoroutines()
+	MoreSync()
 }

@@ -6,26 +6,28 @@ import (
 )
 
 // you can create (dynamic content / customized output) with the text/template package.
-// there is also html/template for html purposes with better security
+// for HTML output ALWAYS use html/template, it escapes values and prevents XSS.
+// Execute returns an error, check it in real code
 
 func TextTemplates() {
 
 	// here you create a template
 	t1 := template.New("t1")
 	// here you define how template will look and also where the value will be placed: {{.}}
-	t1, err := t1.Parse("Value is {{.}}\n")
-	// panic if some errors occured
+	t1, err := t1.Parse("Value: {{.}}\n")
+	// panic if some errors occurred
 	if err != nil {
 		panic(err)
 	}
 
-	// you can alternatively use template.Must(), it will panic in case of an error
+	// you can alternatively use template.Must(), it will panic in case of an error.
+	// parsing again replaces the template body
 	t1 = template.Must(t1.Parse("Value: {{.}}\n"))
 
 	// this is how you execute your templates to write the output you choose
-	t1.Execute(os.Stdout, "some text") // Value is some text
-	t1.Execute(os.Stdout, 5)           // Value is 5
-	t1.Execute(os.Stdout, []string{    // Value is [Go, Rust, C++, C#]
+	t1.Execute(os.Stdout, "some text") // Value: some text
+	t1.Execute(os.Stdout, 5)           // Value: 5
+	t1.Execute(os.Stdout, []string{    // Value: [Go, Rust, C++, C#]
 		"Go",
 		"Rust",
 		"C++",

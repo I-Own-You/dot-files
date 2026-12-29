@@ -11,15 +11,14 @@ type myError struct {
 }
 
 func (e *myError) Error() string {
-	// return e.something + " " + e.err.Error() // its bad, becasue err field could be nil, so go will panic
+	// return e.something + " " + e.err.Error() // its bad, because err field could be nil, so go will panic
 	if e.err != nil { // good, we check that the error exists
 		return e.something + " " + e.err.Error()
 	}
 	return e.something
 }
 
-// this is the method under the hood of error interface that uses erorrs.Is to unwrap errors in nested/chaind errors
-// the unwrapped erorrs also can have this method
+// Unwrap lets errors.Is and errors.As walk the chain down to the wrapped error
 func (e *myError) Unwrap() error { return e.err }
 
 type argError struct {
@@ -40,14 +39,17 @@ func ff(arg int) (int, error) {
 	return arg + 3, nil
 }
 
-func main() {
+func CustomErrors() {
 
 	_, err := ff(42)
+	// errors.As finds the first error in the chain that matches the target type.
+	// the target must be a non-nil POINTER to the variable: errors.As(err, &ae).
+	// passing ae itself (a nil pointer) panics.
 	var ae *argError
-	// here errors.As finds the first error in err's tree that matches target, and if one is found,
-	// sets target to that error value and returns true. otherwise, it returns false.
-	// target must be a non-nil pointer to an error type or interface
-	if errors.As(err, ae) {
+	if errors.As(err, &ae) {
+		// since Go 1.26 there is a generic, type safe version:
+		//
+		//	if ae, ok := errors.AsType[*argError](err); ok { ... }
 		fmt.Println(ae.arg)
 		fmt.Println(ae.message)
 	} else {
@@ -55,5 +57,7 @@ func main() {
 	}
 }
 
-// you can also have your Error type and implement all those methods from erorrs.Is, erorrs.As, .etc,
+// you can also have your Error type and implement all those methods from errors.Is, errors.As, .etc,
 // and go will use your implementation and not the builtin
+
+// errors.Join(err1, err2) combines several errors, errors.Is/As check all of them.

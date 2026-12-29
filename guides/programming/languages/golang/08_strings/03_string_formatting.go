@@ -33,13 +33,13 @@ func StringFormatting() {
 	// %b, binary representation
 	fmt.Printf("bin: %b\n", 14)
 
-	// %c, prints the character coresponding to the 33 integer number
+	// %c, prints the character corresponding to the 33 integer number
 	fmt.Printf("char: %c\n", 33)
 
 	// x, will encode the number into hexa decimal representation
 	fmt.Printf("hex: %x\n", 456)
 
-	// floating numbers also have way, for basic float number use %f
+	// for basic float number use %f
 	fmt.Printf("float1: %f\n", 78.9)
 
 	// %e or %E, is for scientific version of a number like 1.234000e+08
@@ -53,15 +53,15 @@ func StringFormatting() {
 	// it puts quotes around the whole string and preserve special characters like newline, tabs, quotes, .etc
 	fmt.Printf("str2: %q\n", "\"string\"")
 
-	// %x renders a string in base16, it basically concatenates the decimal representation of each byte symbol
+	// %x renders a string in base16, two hex digits for every byte
 	fmt.Printf("str3: %x\n", "hex this")
 
-	// %p you can see the representation of a pointer, nil or  memmoery address
-	// if you would omit the & in p, it would print the source code snippet of GO for struct
+	// %p you can see the representation of a pointer, nil or  memory address
+	// %p needs a pointer, without & you get an error note: %!p(main.point={1 2})
 	fmt.Printf("pointer: %p\n", &p)
 
 	// you can specify width of representation by adding a number between % and format verb
-	// the value will be aligned to right and the left if remains will be padded with spaces
+	// the value will be aligned to right and left will be padded with spaces if enough space remains after shift
 	fmt.Printf("width1: |%6d|%6d|\n", 12, 345)
 
 	// also you could specify the decimal representation in combination with width syntax, %{n}.{n}verb
@@ -76,6 +76,10 @@ func StringFormatting() {
 	fmt.Printf("width4: |%6s|%6s|\n", "foo", "b")
 	// left justify
 	fmt.Printf("width5: |%-6s|%-6s|\n", "foo", "b")
+
+	// you can also pad with 0 if enough space remains after width shift
+	fmt.Printf("%06s", "alo") // 000alo
+	fmt.Printf("%06d", 2)     // 000002
 
 	// fmt.Sprintf() formats and returns the formatted string instead of printing to stdout,
 	// so we can use it later as a variable to print or whatever

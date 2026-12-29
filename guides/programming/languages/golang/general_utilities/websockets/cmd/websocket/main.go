@@ -3,17 +3,17 @@ package main
 import (
 	"log"
 	"net/http"
+	"time"
 	"websockets/internal/api"
 )
 
+// run from the websockets folder: go run ./cmd/websocket
 func main() {
-	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
-	http.HandleFunc("/", api.MainPage)
-	http.HandleFunc("/ws", api.HandleWS)
-	// its kind of bad, but probably it must be like that, by 1 it can open a lot,
-	// but bursting it kind of breaks(idk, maybe thats right, dont have knowledge yet),
-	// i will let this be like this anyway, i wont fix it, i dont have the desire nor,
-	// do i have the task for it.
-	http.HandleFunc("/create", api.HandleCreate)
-	log.Fatal(http.ListenAndServe(":3000", nil))
+	mux := http.NewServeMux()
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+	mux.HandleFunc("GET /{$}", api.MainPage)
+	mux.HandleFunc("GET /ws", api.HandleWS)
+
+	server := &http.Server{Addr: "localhost:3000", Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	log.Fatal(server.ListenAndServe())
 }

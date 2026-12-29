@@ -1,9 +1,9 @@
 1. you have a string, like var myString = "hello"
 2. myString consists of a []byte slice
 3. that slice has numbers within it because byte is alias for uin8
-4. because your string is of simple latin utf8 characters, they have only 1 byte each
-   you can easily get the the rune(character) from a string with rune(myString[0]) or []rune(myString...)
-   or with for range structure.
+4. because these are plain ASCII characters, each one is exactly 1 byte,
+   so rune(myString[0]) works. it does NOT work for multi byte characters,
+   there you use []rune(myString) or for range.
 5. now, there are utf8 characters that span across multiple bytes, so now you have to retrieve not only 1 byte,
    and it must be accurate. for range and utf8.RuneCountInString() handles it.
 
@@ -32,34 +32,19 @@
    3. you remove the 1110(front) from the first byte 11100000 // 00000
    3.1 you remove the 10(front) from the second byte 10111000 // 111000
    3.2 you remove the 10(front) from the third byte 10101010  // 101010
-   4. you combine them = 0000 + 111000 + 101010 = 0000111000101010
-   5. you transform the binary format into hexadecimal (because its more readable for unicode, hexadecimal is the standard for unicode to represent)
-   6. 0000111000101010 => 0xE2A(0x0E2A,because unicode has ranges) //each hexa digit is 4 bits, here is 12 bits
-   7. U+0x0E2A => â // U+ specifically tells we look for a unicode character
+   4. you combine them = 0000 + 111000 + 101010 = 0000111000101010 (16 bits)
+5. write it in hex, 4 bits per digit: 0000 1110 0010 1010 = 0x0E2A
+6. so the code point is U+0E2A => ส   (U+ means "unicode code point")
 
-   also, the hexadecimal representation like U+0E2A is abstract, here 4 digits = 4*4=16, 2 bytes
-   when you convert U+0E2A into utf8, it would have 3 bytes, so dont confuse
+the code point U+0E2A is just a number (it fits in 2 bytes), its UTF-8 form takes 3 bytes,
+dont confuse the two.
 
-   how to reconstruct from hexa again into binary and then all bytes sequence of the character ?
-   1. 0x0E2A = 0000111000101010 // from hexa into binary again
-   2. 0000111000101010 = 00001110 00101010 // separate into bytes
-   3. recreate the bytes that represented the character before combining:
-   3.1 0x0E2A fits into 3 bytes unicode range like so U+0800 - U+FFFF
-   3.2 so the character had 3 bytes
-   3.3 the schema for 3 bytes is:
-                                  first byte:  1110xxxx
-                                  second byte: 10xxxxxx
-                                  third byte:  10xxxxxx
-   3.4 we take the first byte from 2 step which is 00001110 and prepend the first byte schema from 3.3 step
-   3.4.1 first byte:  111000000 // (1110, added in front)_0000_(1110, removed from the back)
-   3.5 we take the second byte from the  step 2 which 00101010 and prepend the second byte schema from 3.3 step
-   3.5.1 second byte: 10001010 // (10, added in front)_001010_(10, removed from the back)
-   3.6 we take again the second byte from the step 2 which is 00101010
-       and prepend the second byte schema from 3.3 step, but not for the full byte, but only for the last 6 bits,
-       because there is no 3 byte from the step 2, we again take the second byte, but because we construct
-       the third byte(which is next, logically), we take only the 6 last bits because 2 were already used by the
-       previous byte(secon byte construction).
-   3.6.1 third byte: 10101010 // (10, added in front)_101010_(we didnt remove anything because we used the 6 bits
-                                                              which means we added 2(in front) bits + 6 bits = 8)
-   3.7 combine bytes constructed from 3.4.1, 3.5.1, 3.6.1 = [11100000, 10001010, 10101010]
-   3.8 the result from 3.7 step represents the bytes that formed the character
+and back again, from code point to bytes:
+1. 0x0E2A is in the range U+0800 - U+FFFF, so it needs 3 bytes
+2. the 3 byte schema is: 1110xxxx 10xxxxxx 10xxxxxx   (16 x's)
+3. split the 16 bits of 0x0E2A into 4 + 6 + 6: 0000 111000 101010
+4. put them into the x's:
+   first byte:  1110 + 0000   = 11100000
+   second byte: 10   + 111000 = 10111000
+   third byte:  10   + 101010 = 10101010
+5. result: [11100000, 10111000, 10101010], the same bytes we started with

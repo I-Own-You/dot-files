@@ -16,8 +16,11 @@ func CommandLineArguments() {
 	// separate the program argument which starts the builded program
 	argsWithoutProg := os.Args[1:]
 
-	// accessing a cli argument
-	arg := os.Args[3]
+	// accessing a cli argument, check the length first or it panics
+	arg := ""
+	if len(os.Args) > 3 {
+		arg = os.Args[3]
+	}
 
 	fmt.Println(argsWithProg)
 	fmt.Println(argsWithoutProg)

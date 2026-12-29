@@ -7,54 +7,43 @@ import (
 
 // a goroutine is a lightweight thread execution
 
-// 1. go has its own thread scheduler which works on os thread scheduler (without us)
-//    in fact, it has a thread pool which reuses goroutines so our programm could stay more efficient because
-//    every goroutine costs resources(memory) + context switch time,
-// 2. it basically works with network pool,
-//    but when it comes to file, then, it probably will create a separate real OS thread since only network pool
-//    async work is implemented by the operating systems, (windows probably has for files), but the thread will,
-//    anyway go to the thread pool again to be reused
-// 3. thread pool is also named (local runing queue) for go thread and (global runing queue) for real OS threads
-// 4. if a core from cpu no longer has goroutines to work, it could steal some from other core which has some,
-//    and help it with work, or it could steal from (global os threads if there are goroutines)
-// 5. context switch happens at go program level(go scheduler), not on pc hardware, so our cpu thinks we are,
-//    doing CPU bound work, but its really an IO bound work, so this means we dont really need a lot of OS threads,
-//    we can have little but a lot in go app because of the go scheduler which does io bound work,
-//    which means we have go scheduler at go application level which does all the work which minimizes the need of,
-//    real OS threads and real OS context switches, this is why golang is ideal for IO bound operations.
-// 6. how threads change priority and switches the context ? its through system events
+// the Go scheduler is called G-M-P:
+//   G = goroutine, M = OS thread, P = "processor", the permission to run Go code.
+// 1. there are GOMAXPROCS Ps (by default the number of CPUs), each with a local run queue,
+//    plus one global run queue. many goroutines are multiplexed on few threads.
+// 2. a P with nothing to do steals goroutines from other Ps or takes from the global queue.
+// 3. network IO goes through the netpoller: the goroutine is parked, the thread runs others.
+// 4. a blocking syscall (like most file IO) blocks its thread, but the P is handed to
+//    another thread so other goroutines keep running.
+// 5. switching goroutines happens in user space, much cheaper than an OS thread switch,
+//    this is why Go is great for IO bound work.
+// 6. goroutines are preempted, a busy loop cannot hog a P forever.
 
-// each gorouitne has a default of 2kylobytes of stack on its own, if goroutine surpasses this,
-// the stack will grow, it means if in your goroutines you have for example a lot of variables which,
-// surapssed 2kb of memory, stack will grow.
+// each goroutine starts with a small stack (2KB) which grows (and shrinks) as needed
 
-// os threads for example have a default of 1mb of default stack memory
+// OS threads by comparison usually reserve megabytes of stack
 
 func f(from string) {
-	for i := 0; i < 3; i++ {
+	for i := range 3 {
 		fmt.Println(from, ":", i)
 	}
 }
 
 func goroutines() {
-	// this is executed in the main thread of the application
-	// this would be executed the first, because its in the main thread of the application (synchronous code)
+	// a normal call, runs in the current (main) goroutine and finishes before we continue
 	f("direct")
 
-	// this way you start a goroutine, its basically starting executing in a separate thread of application
-	// this would start in another thread, but would be executing alongside the sync code
+	// "go" starts a new goroutine that runs concurrently (not necessarily on a new thread)
 	go f("goroutine")
 
-	// also executin in another thread
-	// this would start also in another thread, but would be executing alongside the sync code and other goroutines
+	// goroutines from anonymous functions work too, their output order is not guaranteed
 	go func(msg string) {
 		fmt.Println(msg)
 	}("going")
 
+	// sleeping to wait is only for simple things, use channels or a WaitGroup for complex tasks
 	time.Sleep(time.Second)
 	fmt.Println("done")
-	// the results here would be first everyting from sync code at first, but if it takes too long and the
-	// async code (in another threads) is done, they would be returned earlier than sync code
-	
-	// so its a concurrent execution, all processes are interleaved and returned on ready state
+
+	// when main returns, all other goroutines are killed
 }

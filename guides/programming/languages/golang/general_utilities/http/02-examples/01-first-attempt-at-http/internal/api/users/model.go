@@ -6,6 +6,6 @@ package users
 // 3. if there are a lot of "interfaces" in multiple files they are put inside internal/interfaces/ folder
 
 type User struct {
-	ID   int
-	Name string
+	ID   int    `json:"id"`
+	Name string `json:"name"`
 }

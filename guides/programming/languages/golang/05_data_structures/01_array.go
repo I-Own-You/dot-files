@@ -4,13 +4,12 @@ import "fmt"
 
 func ArrayDataStructure() {
 
-	// in Go, an array is a numbered sequence of elements of a specific length
-	// slices thought are more common, so arrays are useful in specific scenarios
+	// in Go, an array is a numbered sequence of elements of a specific length.
+	// slices are more common, so arrays are useful only if length should be a constant
 
 	// basic array of fixed 5 length with default values for the array type,
-	// [5]int so array will be [0,0,0,0,0]
 	var a [5]int
-	fmt.Println("emp:", a)
+	fmt.Println("emp:", a) // [0,0,0,0,0]
 
 	// this way you can set a value
 	a[4] = 100
@@ -39,8 +38,8 @@ func ArrayDataStructure() {
 
 	// multi dimensional arrays
 	var twoD [2][3]int
-	for i := 0; i < 2; i++ {
-		for j := 0; j < 3; j++ {
+	for i := range 2 {
+		for j := range 3 {
 			twoD[i][j] = i + j
 		}
 	}
@@ -54,17 +53,13 @@ func ArrayDataStructure() {
 	fmt.Println("2d: ", twoD)
 
 	// IMPORTANT:
-	// you are iterating over a for VALUE version not POINTER one, what does it mean ?
-	// 1. here, nums is a copy of original nums, not real one, so if you would nums[index] = someValue,
-	// 2. then inside this for loop you try if nums[index] == someValue, it would not work, because,
-	// 3. it changed the original array, but you operate on copy values (i, v), v - copy here
-	// 4. 
-	//	  1.range basically copies the array and work on it rather than the original array;
-	//	  2. so you should be aware of this, because copying things can become performance overhead if you
-	//	     have a really large array
-	//	  3. compiler can optimize it and not do a physical copy of an array if it can
+	// "for i, v := range nums" over an ARRAY iterates over a copy of the whole array:
+	// 1. writing nums[1] = 10 inside the loop changes the original,
+	// 2. but v still comes from the copy, so you see the old value.
+	// 3. copying a really large array costs performance, range over &nums or nums[:] to avoid it.
 	//
-	// this behaviour is specific only to arrays, not slices.
+	// ranging over a slice copies only the slice header, the elements are shared,
+	// so there you WOULD see the new value.
 	nums := [3]int{0, 1, 2}
 	for i, v := range nums {
 		// original nums is updated, the copy inside this for-range is not

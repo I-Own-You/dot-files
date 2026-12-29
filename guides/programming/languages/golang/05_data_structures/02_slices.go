@@ -12,27 +12,27 @@ func SlicesDataStructure() {
 	// like arrays but more powerful
 	// slices are build on top of array type but with additional features
 	// slice is a descriptor to the underlying array: pointer to the array, length, capacity
-	// capacity is the length of the underlying array, which is reallocated if its surpassed
+	// capacity counts from the first element of the slice to the end of the underlying array,
+	// if append goes past it, a new bigger array is allocated
 
 	// unitialized slices equals nil, and has length = 0
 	// initial slice capacity is equal to its length, here is 0
-	// it means you cant work with it until intialzied or created thorugh make() function
+	// a nil slice is still usable: len, range and append all work on it, only indexing panics
 	var s []string
 	fmt.Println("uninit:", s, s == nil, len(s) == 0)
 
 	// you can initialize a slice with initial length, values within will be also zeroed of its type
-	// make() allocates an array, and returns a slice that reffers to the array (under the hood)
+	// make() allocates an array, and returns a slice that refers to the underyin array,
 	// initial slice capacity is equal to its length, here is 3
 	s = make([]string, 3)
 	fmt.Println("emp:", s, "len:", len(s), "cap:", cap(s))
 
-	var s1 []string
 	// make() also accepts a third parameter which will be the capacity of the slice,
 	// its mainly for optimization, so now the capacity is 10, and length 3,
 	// it means when your len(array) == capacity, and append one more element,
-	// the slice is reallocated and copied to a new memmory adddress,
+	// the slice is reallocated and copied to a new memory address,
 	// the element is appended and the capacity is increased, so be cautious
-	s1 = make([]string, 3, 10) // ["", "", ""], even though the capacity is 10
+	s1 := make([]string, 3, 10) // ["", "", ""], even though the capacity is 10
 	fmt.Println("emp:", s1, "len:", len(s1), "cap:", cap(s1))
 
 	// this way you can set a value
@@ -48,22 +48,25 @@ func SlicesDataStructure() {
 	// append() function appends a new element to a slice and returns a new slice,
 	// it could be 1, 2 elements or a slice with slice_name... form.
 	// if the slice has enough capacity it will be resliced to have the new elements,
-	// if it doesnt, the slice is reallocated, copied, elements/slice added and capacity increased.
-	// append() doesnt mutate the slice used as the argument, append(slice, "a"), slice is not mutated
-	// which means append(slice, element) will return a new slice and not mutate the slice
+	// if it doesnt, the underying array is reallocated, copied, elements/slice added and capacity increased.
+	//
+	// tip:
+	// 		1. append() returns a new slice header, so ALWAYS assign the result.
+	// 		2. if there is enough capacity, append writes into the SAME underlying array,
+	// 		   so other slices sharing that array can see (or lose) elements.
 	s = append(s, "d")
 	s = append(s, "e", "f")
 	s = append(s, s...)
 	fmt.Println("apd:", s)
 
 	// as a special case, it is legal to append a string to a byte byte_slice, like this:
-	var b1 = []byte{byte('h')}
-	var byte_slice = append(b1, "world"...)
+	b1 := []byte{byte('h')}
+	byteSlice := append(b1, "world"...)
 
 	// []byte("hello") converts "hello" into byte slice, its also called an anonymous slice, like []int{1,2,3}
-	var byte_slice1 = append([]byte("hello"), "world"...)
-	fmt.Printf("slice: %v\n", byte_slice)
-	fmt.Printf("byte_slice1: %v\n", byte_slice1)
+	byteSlice2 := append([]byte("hello"), "world"...)
+	fmt.Printf("slice: %v\n", byteSlice)
+	fmt.Printf("byte_slice1: %v\n", byteSlice2)
 
 	c := make([]string, len(s))
 	// you can copy elements from a slice into a slice, copy(to, from)
@@ -90,16 +93,16 @@ func SlicesDataStructure() {
 	l = s[:5]
 	fmt.Println("sl2:", l)
 
-	// get a slice from(included), so s[2], s[3], ... s[len(s)-1](last element)
+	// get a slice from(included), so s[2], s[3], til last element(included)
 	l = s[2:]
 	fmt.Println("sl3:", l)
 
-	// a copy of a slice, it still reffers to s, its not a copy
+	// a copy of a slice, it still refers to s, its not a copy
 	l1 := s[:]
 	fmt.Printf("l1: %v\n", l1)
-	// a slice copy from an array
-	var arr1 = [3]int{1, 2, 3}
-	var slice1 = arr1[:]
+	// a slice that views an array (not a copy)
+	arr1 := [3]int{1, 2, 3}
+	slice1 := arr1[:]
 	fmt.Printf("slice1: %v\n", slice1)
 
 	// you can declare and initialize a slice also
@@ -114,32 +117,32 @@ func SlicesDataStructure() {
 
 	// creation of multi dimensional slices
 	twoD := make([][]int, 3)
-	for i := 0; i < 3; i++ {
-		innerLen := i + 1
-		twoD[i] = make([]int, innerLen)
-		for j := 0; j < innerLen; j++ {
-			twoD[i][j] = i + j
+	for i := range 3 {
+		row := make([]int, i+1)
+		for j := range len(row) {
+			row[j] = j
 		}
+		twoD[i] = row
 	}
 	fmt.Println("2d: ", twoD)
 
 	d := []byte{'a', 'b', 'c', 'd'}
 	// will not copy data from d slice, it will create a slice that points to d, so its efficient
 	e := d[2:] // e == []byte{'c', 'd'}
-	// becasue it points to the original slice, modification will occur in both d and e
-	e[1] = 'a' // e == []byte{'c', 'a'} ,d == []byte{'a', 'b', 'c', 'a'}
-	// but if you extend the created slice, and its capacity is surapassed,
+	// because it points to the underlying array, modification will occur in both d and e slices
+	e[1] = 'a' // e == []byte{'c', 'a'}, d == []byte{'a', 'b', 'c', 'a'}
+	// but if you extend the created slice, and its capacity is surpassed,
 	// it wont point anymore to the old slice
 	e = append(e, 'e') // e == []byte{'c', 'a', 'e'}, d remains the same
 	// now changing its elements wont reflect in the original slice,
 	// because a new array was allocated and slice points to it
 	e[0] = 'a' // e == []byte{'a', 'a', 'e'}, d == []byte{'a', 'b', 'c', 'a'} // 'c' remained the same
 
-	// you can grow a slice with : operator until the capacity treshhold, going beyong will cause an error
+	// you can grow a slice with : operator until the capacity threshold, going beyond will cause an error
 	// example: a[4] will not work, len(a) == 3, a = a[:cap(a)], len(a) == 5, a[4] will work
-	var a = make([]int, 3, 5) // a == [0,0,0]
-	a = a[:cap(a)]            // a == [0,0,0,0,0]
-	a = a[:cap(a)+1]          // error
+	a := make([]int, 3, 5) // a == [0,0,0]
+	a = a[:cap(a)]         // a == [0,0,0,0,0]
+	// a = a[:cap(a)+1]       // panics: slice bounds out of range
 
 	// you can use clear function for map/slice, here for slice, it means it will make all values within
 	// the length of the slice to become its zeroed type, a is []int with 5 len, so [0,0,0,0,0].
@@ -148,13 +151,14 @@ func SlicesDataStructure() {
 	// capacity/length remains the same though.
 	clear(a)
 
-	// there is also a technique but dont use it because its kind of easy to screw
-	origS := []int{0, 1, 2, 3, 4} // [0, 1, 2, 3, 4]
-	// you kind of make the capacity smaller for a new slice but the referencing is still the same,
-	// but as you see below, [1:3:3], the length is 3, capacity also 3, which is kind of ugly,
-	// knowning the fact that the slice has only 2 elements instead of 3, becaus of [1:3].
-	newS := origS[1:3:3]               // [1, 2], len: 3, cap: 3
-	fmt.Println(&origS[1] == &newS[0]) // true
+	// the "full slice expression" s[low:high:max] also limits capacity:
+	// len = high - low, cap = max - low
+	origS := []int{0, 1, 2, 3, 4}
+	newS := origS[1:3:3]               // [1, 2], len: 2, cap: 2
+	fmt.Println(&origS[1] == &newS[0]) // true, still the same array
+	// this is useful: the next append on newS must reallocate, so it cannot overwrite origS[3] by accident
+	newS = append(newS, 99)
+	fmt.Println(origS, newS) // [0 1 2 3 4] [1 2 99]
 
 	moreTricksAboutSlicesHere := "https://go.dev/wiki/SliceTricks"
 	fmt.Println(moreTricksAboutSlicesHere)
@@ -163,19 +167,22 @@ func SlicesDataStructure() {
 
 var digitRegexp = regexp.MustCompile("[0-9]+")
 
-func FindDigits(filename string) []byte {
-	b, _ := os.ReadFile(filename)
-	return digitRegexp.Find(b) // its bad, it returns a slice that points to the underlying array b,
-	//                                where b points to the underlying array
-	//                                of os.ReadFile() which could be very big
-	//                                and garbage collector wont free it because its pointed by our return
+func FindDigits(filename string) ([]byte, error) {
+	b, err := os.ReadFile(filename)
+	if err != nil {
+		return nil, err
+	}
+	// its bad: the returned slice points into b, which could be very big,
+	// 			and the garbage collector cant free it while our result is alive
+	return digitRegexp.Find(b), nil
 }
-// fix this:
-func CopyDigits(filename string) []byte {
-	b, _ := os.ReadFile(filename)
-	b = digitRegexp.Find(b)
-	c := make([]byte, len(b))
-	copy(c, b) // now you have a new slice which points to its array
-	//                   rather than the original os.ReadFile() array which could be very big
-	return c
+
+// fix:
+func CopyDigits(filename string) ([]byte, error) {
+	b, err := os.ReadFile(filename)
+	if err != nil {
+		return nil, err
+	}
+	// slices.Clone gives a new small array, so the big one can be freed
+	return slices.Clone(digitRegexp.Find(b)), nil
 }

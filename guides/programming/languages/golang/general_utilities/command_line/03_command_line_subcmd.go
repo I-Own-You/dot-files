@@ -21,7 +21,6 @@ func CommandLineSubCommands() {
 	}
 
 	switch os.Args[1] {
-
 	case "foo":
 		fooCmd.Parse(os.Args[2:])
 		fmt.Println("subcommand 'foo'")

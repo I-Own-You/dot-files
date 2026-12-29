@@ -12,10 +12,10 @@ import (
 func RegularExpressions() {
 
 	// test if a match is found
-	match, _ := regexp.MatchString("p()ch", "peach")
+	match, _ := regexp.MatchString("p([a-z]+)ch", "peach")
 	fmt.Println(match)
+	// above we had used a string pattern directly to achieve some regexp simple task
 
-	// above we had used a string pattern directly to achieve some regexp simple task,
 	// for more complex regexp you will need to compile an optimized regexp struct
 	r, _ := regexp.Compile("p([a-z]+)ch")
 

@@ -52,7 +52,7 @@ func TryPing() {
 		dur := time.Since(start)
 		if err != nil {
 			fmt.Printf("fail in %s: %v\n", dur, err)
-			if errTimeout, ok := errors.AsType[net.Error](err); !ok && !errTimeout.Timeout() {
+			if errTimeout, ok := errors.AsType[net.Error](err); !ok || !errTimeout.Timeout() {
 				os.Exit(1)
 			}
 		} else {

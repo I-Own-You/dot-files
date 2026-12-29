@@ -1,3 +1,3 @@
-curl -i -X POST localhost:{port}/users \
--H 'Content-Type: application/json' \
---json {json_data}
+#!/usr/bin/env sh
+# usage: ./user.sh [name] [port]
+curl -i "localhost:${2:-8080}/users" --json "{\"name\": \"${1:-Ana}\"}"

@@ -14,10 +14,13 @@ func TestUserCreate(t *testing.T) {
 	srvCfg := app.cfgSrv()
 
 	server := httptest.NewServer(srvCfg.Handler)
-	server.Config.Addr = srvCfg.Addr
 	defer server.Close()
 
 	resp, err := http.Post(server.URL+"/users", "application/json", strings.NewReader(`{"name": "Ana"}`))
+
+	if err == nil {
+		defer resp.Body.Close()
+	}
 
 	// 1. t.Run() is used when you want want subtests which will run no matter if other failed because
 	//    now, if some test fails, no code below it executes.
@@ -30,7 +33,7 @@ func TestUserCreate(t *testing.T) {
 
 	// t.Run("try user creation", func(t *testing.T) {
 	if resp.StatusCode != http.StatusCreated {
-		t.Fatalf("expecteed 201, got %d", resp.StatusCode)
+		t.Fatalf("expected 201, got %d", resp.StatusCode)
 	}
 	// })
 }

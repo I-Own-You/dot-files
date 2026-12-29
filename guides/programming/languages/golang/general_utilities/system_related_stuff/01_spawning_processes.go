@@ -2,12 +2,16 @@ package main
 
 import (
 	"fmt"
-	"io"
 	"os/exec"
+	"strings"
 )
 
 // exec package provides working with different non-go processes, like subcommands that would be useful for go.
-// we do this when we need an external process accessible to a running Go process.
+
+// useful when we need an external process accessible to a running Go process.
+
+// 1. use exec.CommandContext to kill a process on timeout.
+// 2. never build a "bash -c" string from user input (command injection).
 
 func SpawningProcesses() {
 	dateCmd := exec.Command("date")
@@ -33,13 +37,14 @@ func SpawningProcesses() {
 
 	grepCmd := exec.Command("grep", "hello")
 
-	grepIn, _ := grepCmd.StdinPipe()
-	grepOut, _ := grepCmd.StdoutPipe()
-	grepCmd.Start()
-	grepIn.Write([]byte("hello grep\ngoodbye grep hello"))
-	grepIn.Close()
-	grepBytes, _ := io.ReadAll(grepOut)
-	grepCmd.Wait()
+	// the simple way to feed input. (StdinPipe/StdoutPipe are for streaming,
+	// there check every error and read all output BEFORE calling Wait)
+	grepCmd.Stdin = strings.NewReader("hello grep\ngoodbye grep hello")
+
+	grepBytes, err := grepCmd.Output()
+	if err != nil {
+		panic(err)
+	}
 
 	fmt.Println("> grep hello")
 	fmt.Println(string(grepBytes))

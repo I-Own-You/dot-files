@@ -5,12 +5,16 @@ package users
 import (
 	"context"
 	"errors"
+	"sync"
 )
 
 var ErrNotFound = errors.New("user not found")
 
+// every request runs in its own goroutine, so the map MUST be guarded
 type Repository struct {
-	users map[int]User
+	mu     sync.RWMutex
+	users  map[int]User
+	nextID int
 }
 
 func NewRepository() *Repository {
@@ -19,13 +23,22 @@ func NewRepository() *Repository {
 	}
 }
 
-func (r *Repository) Create(ctx context.Context, user User) error {
+// Create assigns the ID: like a database, the repository owns it
+func (r *Repository) Create(_ context.Context, user User) (User, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	r.nextID++
+	user.ID = r.nextID
 	r.users[user.ID] = user
 
-	return nil
+	return user, nil
 }
 
-func (r *Repository) Get(ctx context.Context, id int) (User, error) {
+func (r *Repository) Get(_ context.Context, id int) (User, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+
 	user, ok := r.users[id]
 	if !ok {
 		return User{}, ErrNotFound

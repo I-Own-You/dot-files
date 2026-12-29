@@ -3,7 +3,7 @@ package main
 import "fmt"
 
 // here, ival takes a copy of the value,
-// and not the memmory address variable itself(if a variable has been passed)
+// and not the memory address variable itself(if a variable has been passed)
 func zeroval(ival int) {
 	ival = 0
 }
@@ -13,8 +13,23 @@ func zeroptr(iptr *int) {
 	*iptr = 0
 }
 
+func appendOne(s []int)  { _ = append(s, 1) }
+func appendPtr(s *[]int) { *s = append(*s, 1) }
+func setFirst(s []int)   { s[0] = 100 }
+
 func main() {
-	// go supports pointers that let you pass referenes to values and records
+	nums := []int{0}
+	appendOne(nums)
+	fmt.Println(nums) // [0]
+	appendPtr(&nums)
+	setFirst(nums)
+	fmt.Println(nums) // [100 1]
+
+	// since Go 1.26 new() also accepts a value
+	p := new(42) // pointer to an initialized int
+	fmt.Println(*p)
+
+	// go supports pointers that let you pass references to values and records(struct field values)
 
 	i := 1
 	fmt.Println("initial:", i) // 1
@@ -23,7 +38,7 @@ func main() {
 	zeroval(i)
 	fmt.Println("zeroval:", i) // 1
 
-	// here, because of the &, the memmory address of the variable is sent, so it will be modified
+	// here, because of the &, the memory address of the variable is sent, so it will be modified
 	zeroptr(&i)
 	fmt.Println("zeroptr:", i) // 0
 
@@ -35,30 +50,15 @@ func main() {
 	fmt.Printf("value of variable ptrI: %v\n", *ptrI)
 }
 
-// 1. variables passed into functions without explicit "&":
-//       1. maps: copy of pointer
-//       2. slices: copy of pointer
+// EVERYTHING in go is passed by value. what differs is what the value contains:
 //
-//       3. arrays:
-//			1. copy of value
-//		    2. if it has pointers inside, copy of them are passed:
-//				1. without dereferncing you change only the copy
-//				2. with dereference you change the underlying data
+//   map, channel, func:  a pointer to the runtime data => changes are visible to the caller
+//   slice:               a header (pointer, len, cap)  => element changes are visible,
+//                        append is NOT (the caller keeps its old len), return the new slice
+//   interface:           a (type, data pointer) pair
+//   array, struct:       the whole thing is copied. pointer fields inside still point
+//                        to the same data, so writing through them is visible
 //
-//       4. structs:
-//			1. copy of value
-//			2. if it has pointer fields:
-//				1. without dereferncing you change only the copy
-//				2. with dereference you change the underlying data
+//	 pointer themselves are passed by a copy of them which point to the underlying data
 //
-//       5. channels: copy of pointer
-//       6. interfaces: copy of pointer
-//       7. functions: copy of pointer
-//
-//		 summary:
-//       	1. everything in golang passes by value.
-//		 	2. copy of pointer does not allow changing the variable itself, you need the actual pointer,
-//			   not copy
-//			3. slices and map - can change data through copy pointer
-//		 	3.1 copy pointers inside array/struct can change data through copy pointer, but you need
-//				explicit dereferncing("*" in front) or you will alter the copy pointer
+// to change the callers variable itself, pass a pointer to it.

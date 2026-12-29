@@ -30,7 +30,7 @@ func GoTCPConnObjectDetails() {
 	go func() {
 		serverTCPConn, err := listener.AcceptTCP()
 		if err != nil {
-			log.Fatal(err)
+			return // the listener was closed when the function returned
 		}
 		defer serverTCPConn.Close()
 	}()

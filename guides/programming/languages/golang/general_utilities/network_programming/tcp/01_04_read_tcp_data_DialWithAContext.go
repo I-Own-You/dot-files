@@ -18,7 +18,7 @@ func DialWithAContext() {
 	var d net.Dialer // DialContext is a method on a Dialer
 	// 1. control helps do some action after creating a network connection but before dialing it
 	d.Control = func(_, _ string, _ syscall.RawConn) error {
-		// 2. sleep long enough to reach the context's deadline.
+		// 2. sleep long enough to reach the contexts deadline.
 		time.Sleep(5*time.Second + time.Millisecond)
 		return nil
 	}

@@ -5,7 +5,7 @@ import (
 )
 
 func plus(a int, b int) int {
-	return a + b // you must always return if you function has an explicit return type
+	return a + b // you must always return if your function has an explicit return type
 }
 
 // if all parameters have the same type, they can be aligned
@@ -18,15 +18,16 @@ func vals() (int, int) {
 	return 3, 7
 }
 
-// you can define variables inside return braces, their default values will be its zeroed type, they are like,
+// you can name the results in the signature, their default values will be its zeroed type, they are like,
 // regular variables defined inside a function, but not so convenient in real world.
 // usually you return when 2+ values are returned and also for better naming for clarity.
 func anotherFunc() (a int, b int) {
-	return a, b
-
+	return a, b // "return" also works, but hurts readability in long functions
+	// return // this also return a,b since they are in returned expression which is also called "naked return"
+	//			 but only use such returns for short functions with meaningful name, not plain a,b
 }
 
-// its called a variadic function, it can take more than 1 parameters without specifying all parameters variables.
+// its called a variadic function, it can take more than 1 parameter without specifying all parameters variables.
 // nums will be []int type, a slice. you can operate with it as you would with a slice.
 // you can also have parameters before they will be packed into a slice, like: func sum(a int, nums ...int) {},
 // but the packed parameters must be the final parameter.
@@ -62,10 +63,8 @@ func myFunc() func() {
 	// func myFunc2() {} // function inside function is not allowed
 	// but anonymous function assigned to variables are allowed
 	a := func() {}
-	// you could return it
+	// you could return the variable, or return an anonymous function directly: return func() {}
 	return a
-	// or you could return the anonymous function itself without variable
-	return func() {}
 }
 
 func main() {
@@ -89,13 +88,13 @@ func main() {
 	sum(1, 2)
 	sum(1, 2, 3)
 
-	// you can also unpack a slice and use it in a variadic functionnums := []int{1, 2, 3, 4}
+	// you can also unpack a slice and use it in a variadic function
 	nums := []int{1, 2, 3, 4}
 	sum(nums...)
 
 	// here we call intSeq which return an anonymous function.
 	// nextInt forms a closure which captures all its internals, in this case the variable i,
-	// which will update every time we will call nextInt() because of ++i, return i
+	// which will update every time we will call nextInt() because of i++
 	nextInt := intSeq()
 	fmt.Println(nextInt()) // 1
 	fmt.Println(nextInt()) // 2
@@ -110,8 +109,8 @@ func main() {
 	// call the recursive function
 	fmt.Println(fact(7))
 
-	// you can also have a function type, which is just an anonymous function not initialized
-	var fib func(n int) int // nil, as zeroed value of func type is nil
+	// you can declare a variable of a function type first. this is needed for recursive closures
+	var fib func(n int) int
 	// here you assign an anonymous function to a variable of anonymous function type with same signature as above
 	// you could also do this fib = fact, if fact has the same signature as fib
 	fib = func(n int) int {
@@ -123,13 +122,13 @@ func main() {
 	// and call it
 	fmt.Println(fib(7))
 
-	// anonymously executed functoin
+	// anonymously executed function
 	var AnonFunc = func(a int, b int) int {
 		return a + b
 	}(1, 2) // or you could remove the invocation (1,2) and invoke it with AnonFunc(1,2)
 	fmt.Printf("AnonFunc: %v\n", AnonFunc) // here AnonFunc will be the execution result of anonymous function
 
-	// you can have nested functios in anonymous function, they must be also anonymous
+	// you can have nested functions in anonymous function, they must be also anonymous
 	outerFunc := func(x int) func(y int) int {
 		// Inner anonymous function
 		innerFunc := func(y int) int {

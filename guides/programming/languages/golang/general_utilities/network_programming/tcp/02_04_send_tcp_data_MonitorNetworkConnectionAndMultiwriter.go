@@ -55,7 +55,7 @@ func MonitorNetworkConnection() {
 		// 2. here is where actions are done, r.Read(b) is the action where the connection passed to
 		//    io.TeeReader(r, w) reads data and writes to writer in our case monitor
 		n, err := r.Read(b)
-		if err != nil && errors.Is(err, io.EOF) {
+		if err != nil && !errors.Is(err, io.EOF) {
 			monitor.Println(err)
 			return
 		}
@@ -65,7 +65,7 @@ func MonitorNetworkConnection() {
 		w := io.MultiWriter(conn, monitor)
 		// 4. here is when the writers will start the process of receiving data
 		_, err = w.Write(b[:n])
-		if err != nil && errors.Is(err, io.EOF) {
+		if err != nil && !errors.Is(err, io.EOF) {
 			monitor.Println(err)
 			return
 		}

@@ -24,6 +24,7 @@ func EmbeddedStructure() {
 		base: base{
 			num: 1,
 		},
+		// num: 1 will do the same without explicit base: base { }
 		str: "some name",
 	}
 
@@ -41,10 +42,12 @@ func EmbeddedStructure() {
 	}
 
 	// 1. co embeds base
-	// 2. base implements "describe" method
 	// 3. base implements describer interface with methods inside
 	// 4. base methods are co methods as well
 	// 5. co implements describer interface as well
 	var d describer = co
 	fmt.Println("describer:", d.describe())
 }
+
+// embedding is composition, not inheritance: a container(our struct) is NOT a base(embedded struct),
+// you cant pass a container where a base is expected, only co.base.

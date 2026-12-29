@@ -2,13 +2,13 @@ package main
 
 import "fmt"
 
-// also, when you see a number after a type it basically means the amount of bits, so
+// when you see a number after a type it basically means the amount of bits, so
 // int32 = 32 bits = 4 bytes ( 1 byte == 8 bits)
 // float64 = 64 bits = 8 bytes
 // .etc
 
-// default value of a type basically means the compiler initializes the memory for that variable,
-// but it will be zero of its type, string = "", int = 0, map[str]int = nil, .etc
+// default value of a type basically means Go always initializes the memory for that variable
+// with the zero value of its type, string = "", int = 0, map[str]int = nil, .etc
 
 func main() {
 	// capacity:        1 byte
@@ -20,17 +20,17 @@ func main() {
 	// 1. string is just a sequence of bytes under the hood.
 	// 2. the size of a string in Go is composed of two parts:
 	//	   1. Header: contains a pointer to the string data and its length.
-	//	   2. Data: The actual string data.
+	// capacity: 16 bytes
 	// default: ""
 	// possible values:
-	//     1. raw string: `example\n`, here \n wont be parsed, it goes as it is, and \,n are seaparte bytes
+	//     1. raw string: `example\n`, here \n wont be parsed, it goes as it is, "\" and  "n" are seaparte bytes
 	//     2. interpreted string: "fadsfads", "%s al", "\x02", "\n" .etc.
 	var b string
 	fmt.Printf("b: %v\n", b)
 
 	// 1. rune is an alias for int32 in all ways.
 	// 2. its used to distinguish between rune types and int32 values.
-	// 3. rune types are decimal values that denote hexadecimal unicode code point of a symbol.
+	// 3. a rune holds a unicode code point (just a number).
 	// capacity:         4 byte
 	// default value:    0
 	// possible values: -2_147_483_648 ~ 2_147_483_647   (-2^31 ~ 2^31 - 1)
@@ -48,21 +48,21 @@ func main() {
 	// 1. 6-7 decimal digits precision. (typically 7)
 	//capacity:         4 bytes
 	//default value:    0
-	//possible values: (1.4 * 10^-45 ~ 3.4 * 10^38)
+	//possible values: magnitude ~1.4e-45 to ~3.4e38 (positive or negative), plus 0, ±Inf, NaN
 	var e float32
 	fmt.Printf("e: %v\n", e)
 
 	// 1. 15-17 decimal digits precision. (typically 15)
 	// capacity:         8 bytes
 	// default value:    0
-	// possible values: (5.0 * 10^-324 ~ 1.8 * 10^308)
+	// possible values: magnitude ~4.9e-324 to ~1.8e308 (positive or negative), plus 0, ±Inf, NaN
 	var e1 float64
 	fmt.Printf("e1: %v\n", e1)
 
 	// 1. complex{64,128} is the set of all complex numbers with float{32,64} real and imaginary parts.
-	// capacity:        flaot32/float64 both parts
+	// capacity:        float32/float64 both parts
 	// default values:  (0+0i)
-	// possible values: flaot32/float64 both parts
+	// possible values: float32/float64 both parts
 	var f complex64
 	var f1 complex128
 	fmt.Printf("f: %v\n", f)
@@ -76,7 +76,7 @@ func main() {
 	var g int
 	fmt.Printf("g: %v\n", g)
 
-	// capacity:        uint32/uint64
+	// capacity:        4 or 8 bytes
 	// default value:   0
 	// possible values: uint32/uint64
 	var g1 uint
@@ -91,9 +91,9 @@ func main() {
 	// 4. uintptr is not a pointer, it is not safe to use it as a real pointer, even though it can hold one
 	// 5. if the garbage collector runs, the actual memory location might change, making the uintptr value invalid.
 	// 6. always prefer real pointers (*T) unless working in low-level scenarios.
-	// capacity:        uinptr32/uintptr64
+	// capacity:        uintptr32/uintptr64
 	// default:         0
-	// possible values: uinptr32/uintptr64
+	// possible values: uintptr32/uintptr64
 	var g2 uintptr
 	fmt.Printf("g2: %v\n", g2)
 
@@ -111,7 +111,7 @@ func main() {
 
 	//capacity:         2 byte
 	//default value:    0
-	//possible values: -32_768 ~ 32_767   (0 ~ 2^8 - 1)
+	//possible values: -32_768 ~ 32_767   (-2^15 ~ 2^15 - 1)
 	var g5 int16
 	fmt.Printf("g5: %v\n", g5)
 
@@ -141,30 +141,27 @@ func main() {
 
 	//capacity:        8 byte
 	//default value:   0
-	//possible values: 0 ~ 18_446_744_073_709_551_615   (0 ~ 1^64 - 1)
+	//possible values: 0 ~ 18_446_744_073_709_551_615   (0 ~ 2^64 - 1)
 	var g10 uint64
 	fmt.Printf("g10: %v\n", g10)
 
-	decimal := 10 // if you can use "_" between digits to make it more readable, like 10_000
-	octal_v1 := 07 // 0 in front of a decimal means the number is octal but
-	//			   variable "octal" will still hold the decimal represenation of "07"
-	//			   0-7 didigts are allowed after the first 0
-	octal_v2 := 0o2 // this is also octal, if you put lower capital "o" between 0 and a digit
-	octal_v3 := 0O2
+	decimal := 10_235 // usually, if you have a big number, you will use "_" between numbers
+	octalV1 := 07     // 0 in front of a decimal means the number is octal but
+	//			         variable will still hold the decimal representation of "07"
+	//			         0-7 digits are allowed after the first 0
+	octalV2 := 0o2 // this is also octal, if you put "o/O" between 0 and a digit
 	//
-	hexa_v1 := 0xA80F // 0x in front of digits means the number is hexa but
-	//				  variable "hexa" will still hold the decimal representation of "0xA80F"
-	//				  0-9 and A-F are allowed in hexa
-	hexa_v2 := 0XA80F
+	hexa := 0xA80F // 0(x/X) in front of digits means the number is hexa but
+	//				    variable "hexa" will still hold the decimal representation of "0xA80F"
+	//				    0-9 and A-F are allowed in hexa
 	//
-	binary_v1 := 0b1001 // 0b in front of digits means the number is a binary number but
-	//					 variable "binary" will still hold the decimal representation of "1001"
-	//					 0-1 digits are allowed in a binary number
-	binarY_v2 := 0B1001
-	fmt.Println(decimal, octal_v1, octal_v2, octal_v3, hexa_v1, hexa_v2, binary_v1, binarY_v2)
+	binary := 0b1001 // 0(b/B) in front of digits means the number is a binary number but
+	//					variable "binary" will still hold the decimal representation of "1001"
+	//					0-1 digits are allowed in a binary number
+	fmt.Println(decimal, octalV1, octalV2, hexa, binary)
 
 	// default: nil
-	var m interface{}
+	var m interface{} // usually you wil use "any" isnteadd of "interface{}"
 	fmt.Printf("m: %v\n", m)
 	// any is alias for interface{}
 	var h any
@@ -183,7 +180,7 @@ func main() {
 	// 1. you can have any signature of the function, with parameters, its types, return values, and its types
 	// default: nil
 	var k func()
-	fmt.Printf("k: %v\n", k)
+	fmt.Println("k == nil:", k == nil) // funcs can only be compared to nil
 
 	// default value: {}
 	// capacity: 0
@@ -191,14 +188,16 @@ func main() {
 	fmt.Printf("l: %v\n", l)
 
 	// array
-	// default: []
+	// default: [] here, because the length is 0
 	// if it would have a length, it would be [0, 0, .etc]
 	var arr [0]int
+	fmt.Println("arr:", arr)
 
 	// slice
 	// default: nil
 	// if it would have a length, it would be [0, 0, .etc]
 	var slice []int
+	fmt.Println("slice:", slice, slice == nil)
 }
 
 // this is a custom defined type, the underlying type is int

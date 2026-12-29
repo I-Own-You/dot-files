@@ -7,7 +7,7 @@ import (
 
 // slices pkg has sort implementations for builtin and user defined types
 
-func sorting() {
+func Sorting() {
 
 	strs := []string{"c", "a", "b"}
 	// sorting functions are generic and work for any ordered built-in type

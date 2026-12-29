@@ -14,8 +14,8 @@ func ClosingChannels() {
 			// here it will forever loop to get values from jobs:
 			// 1. j: will be the value.
 			// 2. more: a bool meaning:
-			//		1. true -  channel is not closed and there are values or there are values
-			//	    2. false - channel is closed and there are no values in it
+			//		1. true -  there are values but chanel could be either closed or not
+			//	    2. false - there are no values and chanel is closed
 			j, more := <-jobs
 			if more {
 				fmt.Println("received job", j)
@@ -42,13 +42,12 @@ func ClosingChannels() {
 
 	// when you receive from a closed channel without values:
 	// the first argument will be zero value of channel type, the second argument a bool false.
-	// so any receiving from a closed channel wont block the thread because its closed, no values and empty
+	// so any receiving from a closed channel wont block the gorotuine because its closed, no values and empty
 	_, ok := <-jobs
 	fmt.Println("received more jobs:", ok)
 }
 
 // tip:
-// 1. if you close a buffered channel, you STILL can receive all values and then v, ok := <-chan
-//    will give you the zeroed value of channel type and ok will be false.
-// 2. if you close an unbuffered channel while the value is sent into it in some goroutine,
-//    then go will panic because you cant send values into channels which are closed.
+// 		1. if you close a buffered channel, you STILL can receive all values and then v, ok := <-chan where
+// 		   v will be the value and ok will be true
+// 		2. sending on a closed channel panics, closing a closed / nil channel panics.

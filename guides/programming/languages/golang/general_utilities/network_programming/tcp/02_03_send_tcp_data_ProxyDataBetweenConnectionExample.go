@@ -71,8 +71,8 @@ func ProxyDataBetweenConnectionRealExample() {
 					buf := make([]byte, 1024)
 					n, err := conn.Read(buf)
 					if err != nil {
-						if errors.Is(err, io.EOF) {
-							log.Fatal(err)
+						if !errors.Is(err, io.EOF) {
+							log.Print(err)
 						}
 						return
 					}
@@ -84,8 +84,8 @@ func ProxyDataBetweenConnectionRealExample() {
 						_, err = conn.Write(buf[:n])
 					}
 					if err != nil {
-						if errors.Is(err, io.EOF) {
-							log.Fatal(err)
+						if !errors.Is(err, io.EOF) {
+							log.Print(err)
 						}
 						return
 					}

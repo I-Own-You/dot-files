@@ -32,7 +32,8 @@ func WorkerPools() {
 	for j := 1; j <= numJobs; j++ {
 		jobs <- j
 	}
-	// close jobs channel, indicating our job is done
+	// close jobs channel, indicating our job is done, if we dont close the channel, it would harm as,
+	// since our 3 workers need a way to return from them and not get a deadlock since "jobs" is not closed
 	close(jobs)
 
 	// this operation will block to receive the value
@@ -43,7 +44,7 @@ func WorkerPools() {
 	}
 
 	// why this is important ?
-	// because the worker specifically has a 1s sleep, and since we give 5 jobs, it would take 5s,
-	// but we have 3 instances of workers that operate on the same channel in different threads,
-	// so they will share and operate conccurently and will terminate the work faster
+	// because the worker specifically has a 1s sleep, and 5 jobs one after another would take 5s,
+	// but we have 3 instances of workers that operate on the same channel in different goroutines,
+	// so they will share and operate concurrently and finish in about 2s
 }
