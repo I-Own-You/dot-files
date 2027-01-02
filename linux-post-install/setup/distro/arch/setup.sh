@@ -78,6 +78,8 @@ paru bridge-utils
 sudo systemctl start libvirtd # you need to do this everytime you will use virt-manager
 sudo usermod -aG libvirt $USER # exit and enter again into user
 
+#TODO: look into pacman-contrib, paccache to do an automatic pacman cache eraser
+
 # git config
 ssh-keygen -t ed25519
 eval "$(ssh-agent -s)"
